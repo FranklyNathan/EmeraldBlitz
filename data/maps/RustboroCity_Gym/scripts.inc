@@ -1,5 +1,10 @@
 RustboroCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_Gym_EventScript_SetLeaderVariant
 	.byte 0
+
+RustboroCity_Gym_EventScript_SetLeaderVariant::
+	setvar VAR_RUSTBORO_GYM_MAP_VARIANT, 0
+	end
 
 RustboroCity_Gym_EventScript_Roxanne::
 	setvar VAR_FORCEANIM, 1

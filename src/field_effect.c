@@ -2722,6 +2722,8 @@ static void FieldCallback_TeleportWarpIn(void)
     FreezeObjectEvents();
     gFieldCallback = NULL;
     gObjectEvents[gPlayerAvatar.objectEventId].invisible = TRUE;
+    // Arrive facing the leader, not the way we were facing in the old gym.
+    SetObjectEventDirection(&gObjectEvents[gPlayerAvatar.objectEventId], DIR_NORTH);
     CameraObjectFreeze();
     CreateTask(Task_TeleportWarpIn, 0);
 }

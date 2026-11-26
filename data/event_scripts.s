@@ -1148,6 +1148,80 @@ EventScript_GymExitBlocked::
 	delay 2
 	end
 
+@ Teleport field move. VAR_TELEPORT_CURRENT_GYM is set by the C field move to
+@ the gym the player is standing in, so the reroll never picks the same gym.
+@ VAR_RESULT reports success to the caller: TRUE sets the dynamic warp, FALSE
+@ leaves the player where they are (7 badges = no unbeaten gym to move to).
+EventScript_TeleportToRandomGym::
+	setvar VAR_RESULT, FALSE
+	goto_if_ge VAR_BADGE_COUNT, 7, EventScript_TeleportGymDone
+EventScript_TeleportGymRoll::
+	random 8
+	goto_if_eq VAR_RESULT, VAR_TELEPORT_CURRENT_GYM, EventScript_TeleportGymRoll
+	switch VAR_RESULT
+		case GYM_ID_RUSTBORO, EventScript_TeleportGymRustboro
+		case GYM_ID_DEWFORD, EventScript_TeleportGymDewford
+		case GYM_ID_MAUVILLE, EventScript_TeleportGymMauville
+		case GYM_ID_LAVARIDGE, EventScript_TeleportGymLavaridge
+		case GYM_ID_PETALBURG, EventScript_TeleportGymPetalburg
+		case GYM_ID_FORTREE, EventScript_TeleportGymFortree
+		case GYM_ID_MOSSDEEP, EventScript_TeleportGymMossdeep
+		case GYM_ID_SOOTOPOLIS, EventScript_TeleportGymSootopolis
+	goto EventScript_TeleportGymDone
+
+EventScript_TeleportGymRustboro::
+	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, EventScript_TeleportGymRoll
+	goto_if_eq VAR_RUSTBORO_GYM_MAP_VARIANT, 1, EventScript_TeleportGymRustboroViola
+	setdynamicwarp MAP_RUSTBORO_CITY_GYM, 5, 19
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymRustboroViola::
+	setdynamicwarp MAP_RUSTBORO_CITY_GYM_VIOLA_EDITION, 5, 19
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymDewford::
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_DEWFORD_TOWN_GYM, 5, 27
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymMauville::
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_MAUVILLE_CITY_GYM, 4, 20
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymLavaridge::
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_LAVARIDGE_TOWN_GYM_1F, 13, 18
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymPetalburg::
+	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_PETALBURG_CITY_GYM, 4, 111
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymFortree::
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_FORTREE_CITY_GYM, 15, 24
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymMossdeep::
+	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_MOSSDEEP_CITY_GYM, 6, 35
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymSootopolis::
+	goto_if_set FLAG_DEFEATED_SOOTOPOLIS_GYM, EventScript_TeleportGymRoll
+	setdynamicwarp MAP_SOOTOPOLIS_CITY_GYM_1F, 8, 25
+	goto EventScript_TeleportGymFound
+
+EventScript_TeleportGymFound::
+	setvar VAR_RESULT, TRUE
+	end
+
+EventScript_TeleportGymDone::
+	setvar VAR_RESULT, FALSE
+	end
+
 EventScript_WarpHomeRustboro::
 	lockall
 	addvar VAR_BADGE_COUNT, 1

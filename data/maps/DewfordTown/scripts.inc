@@ -127,8 +127,8 @@ DewfordTown_EventScript_Briney::
 	waitmessage
 	multichoicedefault 21, 6, MULTI_BRINEY_ON_DEWFORD, 2, FALSE
 	switch VAR_RESULT
-	case 0, DewfordTown_EventScript_ChoosePetalburg
-	case 1, DewfordTown_EventScript_ChooseSlateport
+	case 0, DewfordTown_EventScript_ChooseSlateport
+	case 1, DewfordTown_EventScript_ChoosePetalburg
 	case 2, DewfordTown_EventScript_CancelSailSelect
 	case MULTI_B_PRESSED, DewfordTown_EventScript_CancelSailSelect
 	end

@@ -4202,6 +4202,40 @@ static bool8 MonNeedsHealing(struct Pokemon *mon)
     return FALSE;
 }
 
+// Teleport is a one-time field move per evolutionary line. The saved flag is
+// shared by every member of a line, so evolving after use does not refresh it.
+static bool8 TryGetTeleportUsageFlag(u16 species, u16 *flag)
+{
+    switch (species)
+    {
+    case SPECIES_ABRA:
+    case SPECIES_KADABRA:
+    case SPECIES_ALAKAZAM:
+        *flag = FLAG_ABRA_USED_TELEPORT;
+        return TRUE;
+    case SPECIES_RALTS:
+    case SPECIES_KIRLIA:
+    case SPECIES_GARDEVOIR:
+    case SPECIES_GALLADE:
+        *flag = FLAG_RALTS_USED_TELEPORT;
+        return TRUE;
+    case SPECIES_SMEARGLE:
+        *flag = FLAG_SMEARGLE_USED_TELEPORT;
+        return TRUE;
+    case SPECIES_ELGYEM:
+    case SPECIES_BEHEEYEM:
+        *flag = FLAG_ELGYEM_USED_TELEPORT;
+        return TRUE;
+    case SPECIES_ESPURR:
+    case SPECIES_MEOWSTIC_M:
+    case SPECIES_MEOWSTIC_F:
+        *flag = FLAG_ESPURR_USED_TELEPORT;
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
     bool32 canStopEvo = TRUE;
@@ -4216,17 +4250,10 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     }
     if (MonKnowsMove(&mons[slotId], MOVE_TELEPORT))
     {
-        u16 species = GetMonData(&mons[slotId], MON_DATA_SPECIES);
-        bool32 used = FALSE;
+        u16 teleportFlag;
+        bool8 lineUsed = TryGetTeleportUsageFlag(GetMonData(&mons[slotId], MON_DATA_SPECIES), &teleportFlag);
 
-        if (species == SPECIES_RALTS || species == SPECIES_KIRLIA || species == SPECIES_GARDEVOIR || species == SPECIES_GALLADE)
-            used = FlagGet(FLAG_RALTS_USED_TELEPORT);
-        else if (species == SPECIES_ELGYEM || species == SPECIES_BEHEEYEM)
-            used = FlagGet(FLAG_ELGYEM_USED_TELEPORT);
-        else if (species == SPECIES_ESPURR || species == SPECIES_MEOWSTIC)
-            used = FlagGet(FLAG_ESPURR_USED_TELEPORT);
-
-        if (!used && GetMonData(&mons[slotId], MON_DATA_HP) != 0)
+        if ((!lineUsed || !FlagGet(teleportFlag)) && GetMonData(&mons[slotId], MON_DATA_HP) != 0)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FIELD_MOVES + FIELD_MOVE_TELEPORT);
     }
     if (MonKnowsMove(&mons[slotId], MOVE_SKETCH))
@@ -6462,13 +6489,9 @@ static void Task_HandleFieldMoveExitAreaYesNoInput(u8 taskId)
     case 0:
         if (sPartyMenuInternal->data[0] == FIELD_MOVE_TELEPORT)
         {
-            u16 species = GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SPECIES);
-            if (species == SPECIES_RALTS || species == SPECIES_KIRLIA || species == SPECIES_GARDEVOIR || species == SPECIES_GALLADE)
-                FlagSet(FLAG_RALTS_USED_TELEPORT);
-            else if (species == SPECIES_ELGYEM || species == SPECIES_BEHEEYEM)
-                FlagSet(FLAG_ELGYEM_USED_TELEPORT);
-            else if (species == SPECIES_ESPURR || species == SPECIES_MEOWSTIC)
-                FlagSet(FLAG_ESPURR_USED_TELEPORT);
+            u16 teleportFlag;
+            if (TryGetTeleportUsageFlag(GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SPECIES), &teleportFlag))
+                FlagSet(teleportFlag);
         }
         gPartyMenu.exitCallback = CB2_ReturnToField;
         Task_ClosePartyMenu(taskId);
@@ -10957,6 +10980,7 @@ static const u16 sSketchMovePool[] = {
     MOVE_LIGHT_SCREEN,
     //MOVE_MAT_BLOCK,
     MOVE_MILK_DRINK,
+    MOVE_MORTAL_SPIN,
     MOVE_NIGHT_DAZE,
     MOVE_OBSTRUCT,
     MOVE_PARTING_SHOT,
@@ -10964,7 +10988,6 @@ static const u16 sSketchMovePool[] = {
     MOVE_PERISH_SONG,
     MOVE_POWDER,
     MOVE_RAIN_DANCE,
-    MOVE_RAPID_SPIN,
     MOVE_REFLECT,
     MOVE_SHEER_COLD,
     MOVE_SNARL,
@@ -10980,6 +11003,7 @@ static const u16 sSketchMovePool[] = {
     MOVE_TAIL_WHIP,
     MOVE_TAILWIND,
     MOVE_TAUNT,
+    MOVE_TELEPORT,
     MOVE_TOXIC_SPIKES,
     MOVE_VOLT_SWITCH,
     MOVE_WATER_SPOUT,

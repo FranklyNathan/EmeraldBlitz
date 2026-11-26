@@ -1,5 +1,10 @@
 RustboroCity_Gym_Viola_Edition_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_Gym_Viola_Edition_EventScript_SetLeaderVariant
 	.byte 0
+
+RustboroCity_Gym_Viola_Edition_EventScript_SetLeaderVariant::
+	setvar VAR_RUSTBORO_GYM_MAP_VARIANT, 1
+	end
 
 RustboroCity_Gym_EventScript_Viola::
 	setvar VAR_FORCEANIM, 1

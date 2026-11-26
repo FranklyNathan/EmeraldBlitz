@@ -148,6 +148,21 @@
 #define VAR_RETURN_MAP                                   0x407F // Track where should the player warp to once they beat the gym leader
 #define VAR_STEP_DOWN                                    0x4080 // Make the player walk one additional tile down only when leaving a gym after a win
 #define VAR_ROUTE134_STATE                               0x4081 // Unused Var
+#define VAR_TELEPORT_CURRENT_GYM                         0x4081 // Scratch: gym index passed from the Teleport field move to its script
+
+enum GymId
+{
+    GYM_ID_RUSTBORO,
+    GYM_ID_DEWFORD,
+    GYM_ID_MAUVILLE,
+    GYM_ID_LAVARIDGE,
+    GYM_ID_PETALBURG,
+    GYM_ID_FORTREE,
+    GYM_ID_MOSSDEEP,
+    GYM_ID_SOOTOPOLIS,
+    GYM_ID_COUNT,
+    GYM_ID_NONE = 0xFF,
+};
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
 #define VAR_UNUSED_0x4083                                0x4083 // Unused Var
 #define VAR_BIRCH_LAB_STATE                              0x4084
@@ -242,6 +257,7 @@
 #define VAR_REGISTER_BIRCH_STATE                         0x40DA
 #define VAR_SOOTOPOLIS_GYM_LAYOUT                        0x40DB
 #define VAR_UNUSED_0x40DC                                0x40DC // Unused Var
+#define VAR_RUSTBORO_GYM_MAP_VARIANT                     0x40DC // 0 = Roxanne map, 1 = Viola map. Set on entering either Rustboro Gym map.
 #define VAR_GIFT_PICHU_SLOT                              0x40DD
 #define VAR_GIFT_UNUSED_1                                0x40DE // Var is written to, but never read
 #define VAR_GIFT_UNUSED_2                                0x40DF // Var is written to, but never read
@@ -281,7 +297,7 @@
 
 // Scott's TM shop. A 32-bit seed (0 = not yet rolled) fixes all 25 TMs he will
 // ever offer. VAR_SCOTT_TM_VISIT_STATE = (batch << 8) | badge count at last visit.
-// VAR id 0x40DC is no longer used.
+// VAR id 0x40DC now tracks the Rustboro Gym leader variant.
 #define VAR_SCOTT_TM_SEED_L                               0x4083
 #define VAR_SCOTT_TM_SEED_H                               0x408B
 #define VAR_SCOTT_TM_VISIT_STATE                          0x40B6
