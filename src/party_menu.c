@@ -10963,6 +10963,7 @@ static const u16 sSketchMovePool[] = {
     //MOVE_BUG_BITE,
     MOVE_CEASELESS_EDGE,
     MOVE_CHARM,
+    MOVE_DECORATE,
     MOVE_DESTINY_BOND,
     MOVE_DRACO_METEOR,
     MOVE_DOODLE,

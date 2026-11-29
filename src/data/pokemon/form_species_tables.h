@@ -795,6 +795,14 @@ static const u16 sTyranitarFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_LARVITAR
 
+#if P_FAMILY_SMEARGLE
+static const u16 sSmeargleFormSpeciesIdTable[] = {
+    SPECIES_SMEARGLE,
+    SPECIES_SMEARGLE_DECORATOR,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_SMEARGLE
+
 #if P_FAMILY_TREECKO
 static const u16 sSceptileFormSpeciesIdTable[] = {
     SPECIES_SCEPTILE,

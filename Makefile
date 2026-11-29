@@ -427,6 +427,13 @@ generated: $(AUTO_GEN_TARGETS)
 %.1bpp:     %.png  ; $(GFX) $< $@
 %.4bpp:     %.png  ; $(GFX) $< $@
 %.8bpp:     %.png  ; $(GFX) $< $@
+
+# Decorator Smeargle's overworld sheet uses the same 4x4 metatile tile order
+# as the in-game regular Smeargle follower sheet, so its frames render at
+# normal size while keeping the supplied artwork's exact pixels.
+graphics/pokemon/smeargle/decorator/overworld.4bpp: graphics/pokemon/smeargle/decorator/overworld.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
 %.gbapal:   %.pal  ; $(GFX) $< $@
 %.gbapal:   %.png  ; $(GFX) $< $@
 

@@ -2150,6 +2150,8 @@ static void FollowerSetGraphics(struct ObjectEvent *objEvent, u32 species, bool3
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = SpeciesToGraphicsInfo(species, shiny, female);
     ObjectEventSetGraphics(objEvent, graphicsInfo);
+    // Restart the animation so the new sheet is copied into VRAM immediately.
+    StartSpriteAnim(&gSprites[objEvent->spriteId], gSprites[objEvent->spriteId].animNum);
     objEvent->graphicsId = GetGraphicsIdForMon(species, shiny, female);
     if (graphicsInfo->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC) // Use palette from species palette table
     {
@@ -2190,6 +2192,8 @@ static void RefreshFollowerGraphics(struct ObjectEvent *objEvent)
     sprite->anims = graphicsInfo->anims;
     sprite->subspriteTables = graphicsInfo->subspriteTables;
     objEvent->inanimate = graphicsInfo->inanimate;
+    // Restart the animation so the new sheet is copied into VRAM immediately.
+    StartSpriteAnim(sprite, sprite->animNum);
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
     sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
 

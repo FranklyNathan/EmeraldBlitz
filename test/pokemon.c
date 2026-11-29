@@ -287,6 +287,38 @@ TEST("givemon respects FORM_CHANGE_ITEM_HOLD")
     EXPECT_EQ(GetMonData(&gPlayerParty[3], MON_DATA_SPECIES), SPECIES_GIRATINA_ALTERED);
 }
 
+TEST("Smeargle permanently transforms when it learns Decorate")
+{
+    struct Pokemon mon;
+    u32 baseMaxHp;
+
+    CreateMon(&mon, SPECIES_SMEARGLE, 5, 0, FALSE, 0, OT_ID_PRESET, 0);
+
+    baseMaxHp = GetMonData(&mon, MON_DATA_MAX_HP, NULL);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE2), MOVE_NONE);
+    GiveMoveToMon(&mon, MOVE_DECORATE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE2), MOVE_DECORATE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_SMEARGLE_DECORATOR);
+    EXPECT_GT(GetMonData(&mon, MON_DATA_MAX_HP, NULL), baseMaxHp);
+
+    // Forgetting Decorate must not revert the form.
+    SetMonMoveSlot(&mon, MOVE_NONE, 1);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SPECIES), SPECIES_SMEARGLE_DECORATOR);
+}
+
+TEST("Decorator Smeargle has +20 to every base stat")
+{
+    const struct SpeciesInfo *base = &gSpeciesInfo[SPECIES_SMEARGLE];
+    const struct SpeciesInfo *decorator = &gSpeciesInfo[SPECIES_SMEARGLE_DECORATOR];
+
+    EXPECT_EQ(decorator->baseHP, base->baseHP + 20);
+    EXPECT_EQ(decorator->baseAttack, base->baseAttack + 20);
+    EXPECT_EQ(decorator->baseDefense, base->baseDefense + 20);
+    EXPECT_EQ(decorator->baseSpeed, base->baseSpeed + 20);
+    EXPECT_EQ(decorator->baseSpAttack, base->baseSpAttack + 20);
+    EXPECT_EQ(decorator->baseSpDefense, base->baseSpDefense + 20);
+}
+
 TEST("givemon [moves]")
 {
     ZeroPlayerPartyMons();

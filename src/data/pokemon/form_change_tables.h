@@ -335,6 +335,13 @@ static const struct FormChange sTyranitarFormChangeTable[] = {
 };
 #endif //P_FAMILY_LARVITAR
 
+#if P_FAMILY_SMEARGLE
+static const struct FormChange sSmeargleFormChangeTable[] = {
+    {FORM_CHANGE_MOVE, SPECIES_SMEARGLE_DECORATOR, MOVE_DECORATE, WHEN_LEARNED},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_SMEARGLE
+
 #if P_FAMILY_TREECKO
 static const struct FormChange sSceptileFormChangeTable[] = {
 #if P_MEGA_EVOLUTIONS

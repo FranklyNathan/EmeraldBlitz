@@ -9584,6 +9584,9 @@ bool32 TryRevertPartyMonFormChange(u32 partyIndex)
     // Clear original species field
     gBattleStruct->partyState[B_SIDE_PLAYER][partyIndex].changedSpecies = SPECIES_NONE;
 
+    if (!changedForm)
+        changedForm = TryFormChange(partyIndex, B_SIDE_PLAYER, FORM_CHANGE_MOVE);
+
     return changedForm;
 }
 

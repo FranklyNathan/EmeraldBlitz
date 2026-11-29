@@ -1766,9 +1766,54 @@ u8 GetLevelFromBoxMonExp(struct BoxPokemon *boxMon)
     return level - 1;
 }
 
+static void TryFormChangeOnBoxMonMoveLearned(struct BoxPokemon *boxMon)
+{
+    u32 species;
+    u32 targetSpecies;
+
+    // Battle form changes are handled when the battle ends so that the active
+    // battle mon's species and stats don't get out of sync with the party mon.
+    if (gMain.inBattle)
+        return;
+
+    species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
+    targetSpecies = GetFormChangeTargetSpeciesBoxMon(boxMon, FORM_CHANGE_MOVE, 0);
+
+    if (targetSpecies != species && targetSpecies != SPECIES_NONE)
+        SetBoxMonData(boxMon, MON_DATA_SPECIES, &targetSpecies);
+}
+
+static void TryFormChangeOnMoveLearned(struct Pokemon *mon)
+{
+    u32 species;
+    u32 targetSpecies;
+
+    // Battle form changes are handled when the battle ends so that the active
+    // battle mon's species and stats don't get out of sync with the party mon.
+    if (gMain.inBattle)
+        return;
+
+    species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    targetSpecies = GetFormChangeTargetSpeciesBoxMon(&mon->box, FORM_CHANGE_MOVE, 0);
+    if (targetSpecies != species && targetSpecies != SPECIES_NONE)
+    {
+        SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
+        CalculateMonStats(mon);
+    }
+}
+
 u16 GiveMoveToMon(struct Pokemon *mon, u16 move)
 {
-    return GiveMoveToBoxMon(&mon->box, move);
+    u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u16 retVal = GiveMoveToBoxMon(&mon->box, move);
+
+    // GiveMoveToBoxMon may already have changed the box species. Recalculate
+    // the party mon's stats whenever its species changed as a result.
+    if (GetMonData(mon, MON_DATA_SPECIES, NULL) != species)
+        CalculateMonStats(mon);
+
+    TryFormChangeOnMoveLearned(mon);
+    return retVal;
 }
 
 u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
@@ -1782,6 +1827,7 @@ u16 GiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)
             u32 pp = GetMovePP(move);
             SetBoxMonData(boxMon, MON_DATA_MOVE1 + i, &move);
             SetBoxMonData(boxMon, MON_DATA_PP1 + i, &pp);
+            TryFormChangeOnBoxMonMoveLearned(boxMon);
             return move;
         }
         if (existingMove == move)
@@ -1812,6 +1858,7 @@ void SetMonMoveSlot(struct Pokemon *mon, u16 move, u8 slot)
     SetMonData(mon, MON_DATA_MOVE1 + slot, &move);
     u32 pp = GetMovePP(move);
     SetMonData(mon, MON_DATA_PP1 + slot, &pp);
+    TryFormChangeOnMoveLearned(mon);
 }
 
 static void SetMonMoveSlot_KeepPP(struct Pokemon *mon, u16 move, u8 slot)
@@ -1885,6 +1932,7 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
         u32 pp = GetMovePP(moves[i]);
         SetBoxMonData(boxMon, MON_DATA_PP1 + i, &pp);
     }
+    TryFormChangeOnBoxMonMoveLearned(boxMon);
 }
 
 u16 MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u32 level)
@@ -1968,6 +2016,7 @@ void DeleteFirstMoveAndGiveMoveToMon(struct Pokemon *mon, u16 move)
     }
 
     SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
+    TryFormChangeOnMoveLearned(mon);
 }
 
 void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 move)

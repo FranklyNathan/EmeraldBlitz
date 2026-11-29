@@ -7895,6 +7895,78 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         )
         .levelUpLearnset = sSmeargleLevelUpLearnset,
         .teachableLearnset = sSmeargleTeachableLearnset,
+        .formSpeciesIdTable = sSmeargleFormSpeciesIdTable,
+        .formChangeTable = sSmeargleFormChangeTable,
+    },
+
+    [SPECIES_SMEARGLE_DECORATOR] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 40,
+        .baseDefense   = 55,
+        .baseSpeed     = 95,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 65,
+        .types = MON_TYPES(TYPE_NORMAL),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 88 : 106,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+    #if P_UPDATED_ABILITIES >= GEN_4
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_TECHNICIAN, ABILITY_MOODY },
+    #else
+        .abilities = { ABILITY_OWN_TEMPO, ABILITY_NONE, ABILITY_MOODY },
+    #endif
+        .bodyColor = BODY_COLOR_WHITE,
+        .noFlip = TRUE,
+        .speciesName = _("Smeargle"),
+        .cryId = CRY_SMEARGLE,
+        .natDexNum = NATIONAL_DEX_SMEARGLE,
+        .categoryName = _("Painter"),
+        .height = 12,
+        .weight = 580,
+        .description = COMPOUND_STRING(
+            "This Smeargle has taken up decorating.\n"
+            "It uses the paint on its tail to add\n"
+            "colorful flourishes to anything it\n"
+            "treats as a blank canvas."),
+        .pokemonScale = 287,
+        .pokemonOffset = 5,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_SmeargleDecorator,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 7,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_H_JUMPS_V_STRETCH,
+        .backPic = gMonBackPic_SmeargleDecorator,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_H_SLIDE,
+        .palette = gMonPalette_SmeargleDecorator,
+        .shinyPalette = gMonShinyPalette_SmeargleDecorator,
+        .iconSprite = gMonIcon_SmeargleDecorator,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(6, 7, SHADOW_SIZE_S)
+        FOOTPRINT(Smeargle)
+        OVERWORLD(
+            sPicTable_SmeargleDecorator,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_SmeargleDecorator,
+            gShinyOverworldPalette_SmeargleDecorator
+        )
+        .levelUpLearnset = sSmeargleLevelUpLearnset,
+        .teachableLearnset = sSmeargleTeachableLearnset,
+        .formSpeciesIdTable = sSmeargleFormSpeciesIdTable,
+        .formChangeTable = sSmeargleFormChangeTable,
     },
 #endif //P_FAMILY_SMEARGLE
 

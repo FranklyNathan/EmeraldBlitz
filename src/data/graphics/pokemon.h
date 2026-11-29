@@ -9381,6 +9381,19 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gShinyOverworldPalette_Smeargle[] = INCBIN_U16("graphics/pokemon/smeargle/overworld_shiny.gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_SmeargleDecorator[] = INCBIN_U32("graphics/pokemon/smeargle/decorator/front.4bpp.smol");
+    const u16 gMonPalette_SmeargleDecorator[] = INCBIN_U16("graphics/pokemon/smeargle/decorator/normal.gbapal");
+    const u32 gMonBackPic_SmeargleDecorator[] = INCBIN_U32("graphics/pokemon/smeargle/decorator/back.4bpp.smol");
+    const u16 gMonShinyPalette_SmeargleDecorator[] = INCBIN_U16("graphics/pokemon/smeargle/decorator/shiny.gbapal");
+    const u8 gMonIcon_SmeargleDecorator[] = INCBIN_U8("graphics/pokemon/smeargle/decorator/icon.4bpp");
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_SmeargleDecorator[] = INCBIN_COMP("graphics/pokemon/smeargle/decorator/overworld.4bpp");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_SmeargleDecorator[] = INCBIN_U16("graphics/pokemon/smeargle/decorator/overworld_normal.gbapal");
+    const u16 gShinyOverworldPalette_SmeargleDecorator[] = INCBIN_U16("graphics/pokemon/smeargle/decorator/overworld_shiny.gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_SMEARGLE
 
 #if P_FAMILY_MILTANK
