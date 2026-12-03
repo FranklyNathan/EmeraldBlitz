@@ -41,8 +41,8 @@
  * TeachMoveRelearnerMove
  * Task_WaitForFadeOut
  * CB2_InitLearnMove
- *   - Creates moveDisplayArrowTask to listen to right/left buttons.
  *   - Creates moveListScrollArrowTask to listen to up/down buttons.
+ *   - Left/right page through the move list, while the description stays on battle moves.
  *   - Whenever the selected move changes (and once on init), the MoveRelearnerCursorCallback
  *     is called (see sMoveRelearnerMovesListTemplate). That callback will reload the contest
  *     display and battle display windows for the new move. Both are always loaded in
@@ -57,20 +57,10 @@
  * DoMoveRelearnerMain: MENU_STATE_IDLE_BATTLE_MODE
  *   - If the player selected a move (pressed A), go to MENU_STATE_PRINT_TEACH_MOVE_PROMPT.
  *   - If the player cancelled (pressed B), go to MENU_STATE_PRINT_GIVE_UP_PROMPT.
- *   - If the player pressed left or right, swap the move display window to contest mode,
- *     and go to MENU_STATE_SETUP_CONTEST_MODE.
- *
- * DoMoveRelearnerMain: MENU_STATE_SETUP_CONTEST_MODE
- * DoMoveRelearnerMain: MENU_STATE_IDLE_CONTEST_MODE
- *   - If the player selected a move, go to MENU_STATE_PRINT_TEACH_MOVE_PROMPT.
- *   - If the player cancelled, go to MENU_STATE_PRINT_GIVE_UP_PROMPT
- *   - If the player pressed left or right, swap the move display window to battle mode,
- *     and go to MENU_STATE_SETUP_BATTLE_MODE.
- *
  * DoMoveRelearnerMain: MENU_STATE_PRINT_TEACH_MOVE_PROMPT
  * DoMoveRelearnerMain: MENU_STATE_TEACH_MOVE_CONFIRM
  *   - Wait for the player to confirm.
- *   - If cancelled, go to either MENU_STATE_SETUP_BATTLE_MODE or MENU_STATE_SETUP_CONTEST_MODE.
+ *   - If cancelled, return to MENU_STATE_SETUP_BATTLE_MODE.
  *   - If confirmed and the pokemon had an empty move slot, set VAR_0x8004 to TRUE and go to
  *     MENU_STATE_PRINT_TEXT_THEN_FANFARE.
  *   - If confirmed and the pokemon doesn't have an empty move slot, go to
@@ -104,8 +94,7 @@
  * DoMoveRelearnerMain: MENU_STATE_PRINT_GIVE_UP_PROMPT
  * DoMoveRelearnerMain: MENU_STATE_GIVE_UP_CONFIRM
  *   - If the player confirms, go to MENU_STATE_FADE_AND_RETURN, and set VAR_0x8004 to FALSE.
- *   - If the player cancels, go to either MENU_STATE_SETUP_BATTLE_MODE or
- *     MENU_STATE_SETUP_CONTEST_MODE.
+ *   - If the player cancels, return to MENU_STATE_SETUP_BATTLE_MODE.
  *
  * CB2_InitLearnMoveReturnFromSelectMove:
  *   - Do most of the same stuff as CB2_InitLearnMove.
@@ -160,7 +149,6 @@ enum {
     JAM_HEART_FULL,
 };
 
-#define TAG_MODE_ARROWS 5325
 #define TAG_LIST_ARROWS 5425
 #define GFXTAG_UI       5525
 #define PALTAG_UI       5526
@@ -177,9 +165,7 @@ static EWRAM_DATA struct
     u8 numToShowAtOnce;                                      /*0x111*/
     u8 moveListMenuTask;                                     /*0x112*/
     u8 moveListScrollArrowTask;                              /*0x113*/
-    u8 moveDisplayArrowTask;                                 /*0x114*/
-    u16 scrollOffset;                                        /*0x116*/
-    u8 categoryIconSpriteId;                                 /*0x117*/
+    u8 categoryIconSpriteId;                                 /*0x114*/
 } *sMoveRelearnerStruct = {0};
 
 static EWRAM_DATA struct {
@@ -266,21 +252,6 @@ static const struct SpritePalette sMoveRelearnerPalette =
 {
     .data = sUI_Pal,
     .tag = PALTAG_UI
-};
-
-static const struct ScrollArrowsTemplate sDisplayModeArrowsTemplate =
-{
-    .firstArrowType = SCROLL_ARROW_LEFT,
-    .firstX = 27,
-    .firstY = 16,
-    .secondArrowType = SCROLL_ARROW_RIGHT,
-    .secondX = 117,
-    .secondY = 16,
-    .fullyUpThreshold = -1,
-    .fullyDownThreshold = -1,
-    .tileTag = TAG_MODE_ARROWS,
-    .palTag = TAG_MODE_ARROWS,
-    .palNum = 0,
 };
 
 static const struct ScrollArrowsTemplate sMoveListScrollArrowsTemplate =
@@ -371,7 +342,7 @@ static void Task_WaitForFadeOut(u8 taskId);
 static void CB2_InitLearnMoveReturnFromSelectMove(void);
 static void InitMoveRelearnerBackgroundLayers(void);
 static void AddScrollArrows(void);
-static void HandleInput(u8);
+static void HandleInput(void);
 static void ShowTeachMoveText(u8);
 static s32 GetCurrentSelectedMove(void);
 static void FreeMoveRelearnerResources(void);
@@ -469,11 +440,11 @@ void CB2_InitLearnMove(void)
     SetVBlankCallback(VBlankCB_MoveRelearner);
 
     InitMoveRelearnerBackgroundLayers();
-    InitMoveRelearnerWindows(gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES);
+    InitMoveRelearnerWindows(FALSE);
 
     sMoveRelearnerMenuState.listOffset = 0;
     sMoveRelearnerMenuState.listRow = 0;
-    sMoveRelearnerMenuState.showContestInfo = gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES;
+    sMoveRelearnerMenuState.showContestInfo = FALSE;
 
     switch (gMoveRelearnerState)
     {
@@ -516,7 +487,8 @@ static void CB2_InitLearnMoveReturnFromSelectMove(void)
     SetVBlankCallback(VBlankCB_MoveRelearner);
 
     InitMoveRelearnerBackgroundLayers();
-    InitMoveRelearnerWindows(sMoveRelearnerMenuState.showContestInfo);
+    InitMoveRelearnerWindows(FALSE);
+    sMoveRelearnerMenuState.showContestInfo = FALSE;
     CreateLearnableMovesList();
 
     LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
@@ -584,12 +556,7 @@ static void DoMoveRelearnerMain(void)
         break;
     case MENU_STATE_WAIT_FOR_FADE:
         if (!gPaletteFade.active)
-        {
-            if (gRelearnMode == RELEARN_MODE_PSS_PAGE_CONTEST_MOVES)
-                sMoveRelearnerStruct->state = MENU_STATE_IDLE_CONTEST_MODE;
-            else
-                sMoveRelearnerStruct->state = MENU_STATE_IDLE_BATTLE_MODE;
-        }
+            sMoveRelearnerStruct->state = MENU_STATE_IDLE_BATTLE_MODE;
         break;
     case MENU_STATE_UNREACHABLE:
         sMoveRelearnerStruct->state++;
@@ -600,7 +567,7 @@ static void DoMoveRelearnerMain(void)
         AddScrollArrows();
         break;
     case MENU_STATE_IDLE_BATTLE_MODE:
-        HandleInput(FALSE);
+        HandleInput();
         break;
     case MENU_STATE_SETUP_CONTEST_MODE:
         ShowTeachMoveText(FALSE);
@@ -608,7 +575,7 @@ static void DoMoveRelearnerMain(void)
         AddScrollArrows();
         break;
     case MENU_STATE_IDLE_CONTEST_MODE:
-        HandleInput(TRUE);
+        HandleInput();
         break;
     case MENU_STATE_PRINT_TEACH_MOVE_PROMPT:
         if (!MoveRelearnerRunTextPrinters())
@@ -924,7 +891,7 @@ static void HideHeartSpritesAndShowTeachMoveText(bool8 onlyHideSprites)
     }
 }
 
-static void HandleInput(bool8 showContest)
+static void HandleInput(void)
 {
     s32 itemId = ListMenu_ProcessInput(sMoveRelearnerStruct->moveListMenuTask);
     ListMenuGetScrollAndRow(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerMenuState.listOffset, &sMoveRelearnerMenuState.listRow);
@@ -932,29 +899,6 @@ static void HandleInput(bool8 showContest)
     switch (itemId)
     {
     case LIST_NOTHING_CHOSEN:
-        if (!(JOY_NEW(DPAD_LEFT | DPAD_RIGHT)) && !GetLRKeysPressed())
-            break;
-
-        PlaySE(SE_SELECT);
-
-        if (showContest == FALSE)
-        {
-            PutWindowTilemap(RELEARNERWIN_DESC_CONTEST);
-            sMoveRelearnerStruct->state = MENU_STATE_SETUP_CONTEST_MODE;
-            sMoveRelearnerMenuState.showContestInfo = TRUE;
-        }
-        else
-        {
-            PutWindowTilemap(RELEARNERWIN_DESC_BATTLE);
-            sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
-            sMoveRelearnerMenuState.showContestInfo = FALSE;
-        }
-
-        ScheduleBgCopyTilemapToVram(1);
-        MoveRelearnerShowHideHearts(GetCurrentSelectedMove());
-        if (B_SHOW_CATEGORY_ICON == TRUE)
-            MoveRelearnerShowHideCategoryIcon(GetCurrentSelectedMove());
-
         break;
     case LIST_CANCEL:
         PlaySE(SE_SELECT);
@@ -999,7 +943,6 @@ static void CreateUISprites(void)
 {
     int i;
 
-    sMoveRelearnerStruct->moveDisplayArrowTask = TASK_NONE;
     sMoveRelearnerStruct->moveListScrollArrowTask = TASK_NONE;
     AddScrollArrows();
 
@@ -1025,9 +968,6 @@ static void CreateUISprites(void)
 
 static void AddScrollArrows(void)
 {
-    if (sMoveRelearnerStruct->moveDisplayArrowTask == TASK_NONE)
-        sMoveRelearnerStruct->moveDisplayArrowTask = AddScrollIndicatorArrowPair(&sDisplayModeArrowsTemplate, &sMoveRelearnerStruct->scrollOffset);
-
     if (sMoveRelearnerStruct->moveListScrollArrowTask == TASK_NONE)
     {
         gTempScrollArrowTemplate = sMoveListScrollArrowsTemplate;
@@ -1038,12 +978,6 @@ static void AddScrollArrows(void)
 
 static void RemoveScrollArrows(void)
 {
-    if (sMoveRelearnerStruct->moveDisplayArrowTask != TASK_NONE)
-    {
-        RemoveScrollIndicatorArrowPair(sMoveRelearnerStruct->moveDisplayArrowTask);
-        sMoveRelearnerStruct->moveDisplayArrowTask = TASK_NONE;
-    }
-
     if (sMoveRelearnerStruct->moveListScrollArrowTask != TASK_NONE)
     {
         RemoveScrollIndicatorArrowPair(sMoveRelearnerStruct->moveListScrollArrowTask);

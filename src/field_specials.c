@@ -5106,15 +5106,30 @@ void SetOptionsTextSpeed(void)
 }
 
 // Add more names here and they will automatically be included in the random selection.
-static const char *const sGrandPrixPosterNames[] = {
-    "Jeans",
-    "KCH",
-    "Beastly",
-    "Jason",
-    "Freez",
+static const u8 sGrandPrixPosterName_Jeans[] = _("Jeans");
+static const u8 sGrandPrixPosterName_Kch[] = _("KCH");
+static const u8 sGrandPrixPosterName_Beastly[] = _("Beastly");
+static const u8 sGrandPrixPosterName_Jason[] = _("Jason");
+static const u8 sGrandPrixPosterName_Freez[] = _("Freez");
+
+static const u8 *const sGrandPrixPosterNames[] = {
+    sGrandPrixPosterName_Jeans,
+    sGrandPrixPosterName_Kch,
+    sGrandPrixPosterName_Beastly,
+    sGrandPrixPosterName_Jason,
+    sGrandPrixPosterName_Freez,
 };
+
+static bool8 sGrandPrixPosterNameChosen;
+static u32 sGrandPrixPosterNameIndex;
 
 void Special_BufferGrandPrixPosterName(void)
 {
-    StringCopy(gStringVar1, (const u8 *)RandomElement(RNG_NONE, sGrandPrixPosterNames));
+    if (!sGrandPrixPosterNameChosen)
+    {
+        sGrandPrixPosterNameIndex = RandomUniform(RNG_NONE, 0, ARRAY_COUNT(sGrandPrixPosterNames) - 1);
+        sGrandPrixPosterNameChosen = TRUE;
+    }
+
+    StringCopy(gStringVar1, sGrandPrixPosterNames[sGrandPrixPosterNameIndex]);
 }

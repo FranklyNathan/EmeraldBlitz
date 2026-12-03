@@ -4248,7 +4248,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     {
         AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FIELD_MOVES + FIELD_MOVE_FLASH);
     }
-    if (MonKnowsMove(&mons[slotId], MOVE_TELEPORT))
+    if (MonKnowsMove(&mons[slotId], MOVE_TELEPORT) && VarGet(VAR_BADGE_COUNT) < 7)
     {
         u16 teleportFlag;
         bool8 lineUsed = TryGetTeleportUsageFlag(GetMonData(&mons[slotId], MON_DATA_SPECIES), &teleportFlag);
@@ -8959,6 +8959,7 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 #define tTargetSpecies  data[1]
 #define tAnimWait       data[2]
 #define tNextFunc       3
+#define tRotomCatalog   data[5]
 
 #define fusionType           data[6]
 #define firstFusion          data[7]
@@ -9501,7 +9502,7 @@ static void Task_TryItemUseFormChange(u8 taskId)
     case 6:
         if (!IsPartyMenuTextPrinterActive())
         {
-            if (gSpecialVar_ItemId == ITEM_ROTOM_CATALOG) //only for Rotom currently
+            if (gTasks[taskId].tRotomCatalog)
             {
                 u32 i;
                 for (i = 0; i < ARRAY_COUNT(sRotomFormChangeMoves); i++)
@@ -9525,6 +9526,16 @@ static void Task_TryItemUseFormChange(u8 taskId)
     }
 }
 
+static void StartPartyMonFormChangeAnimation(u8 taskId, u16 targetSpecies, TaskFunc nextTask)
+{
+    gTasks[taskId].tState = 1;
+    gTasks[taskId].tTargetSpecies = targetSpecies;
+    gTasks[taskId].tAnimWait = 0;
+    gTasks[taskId].tRotomCatalog = FALSE;
+    SetWordTaskArg(taskId, tNextFunc, (u32)nextTask);
+    gTasks[taskId].func = Task_TryItemUseFormChange;
+}
+
 bool32 TryItemUseFormChange(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
@@ -9539,6 +9550,7 @@ bool32 TryItemUseFormChange(u8 taskId, TaskFunc task)
         gTasks[taskId].tState = 0;
         gTasks[taskId].tTargetSpecies = targetSpecies;
         gTasks[taskId].tAnimWait = 0;
+        gTasks[taskId].tRotomCatalog = (gSpecialVar_ItemId == ITEM_ROTOM_CATALOG);
         return TRUE;
     }
     else
@@ -9594,6 +9606,7 @@ bool32 TryMultichoiceFormChange(u8 taskId)
         gTasks[taskId].tState = 0;
         gTasks[taskId].tTargetSpecies = targetSpecies;
         gTasks[taskId].tAnimWait = 0;
+        gTasks[taskId].tRotomCatalog = (gSpecialVar_ItemId == ITEM_ROTOM_CATALOG);
         return TRUE;
     }
     else
@@ -9723,6 +9736,7 @@ void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId)
 #undef tTargetSpecies
 #undef tAnimWait
 #undef tNextFunc
+#undef tRotomCatalog
 
 u8 GetItemEffectType(u16 item)
 {
@@ -11192,7 +11206,11 @@ static void Task_InitSketchMoveMenu(u8 taskId)
     }
 
     if (includeDecorate)
-        sPartyMenuInternal->data[chosenCount++] = MOVE_DECORATE;
+    {
+        sPartyMenuInternal->data[chosenCount] = MOVE_DECORATE;
+        AddTextPrinterParameterized(sPartyMenuInternal->windowId[0], FONT_NORMAL, GetMoveName(MOVE_DECORATE), 8, (chosenCount * 16) + 1, TEXT_SKIP_DRAW, NULL);
+        chosenCount++;
+    }
 
     // Generate the remaining unique random moves from the pool. Once Decorate
     // has been given its boosted inclusion roll, exclude it from the ordinary
@@ -11233,6 +11251,16 @@ static void Task_InitSketchMoveMenu(u8 taskId)
     gTasks[taskId].func = Task_HandleSketchMoveInput_Loop;
 }
 
+static void Task_AnimateSketchFormChange(u8 taskId)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+
+    if (IsPartyMenuTextPrinterActive())
+        return;
+
+    StartPartyMonFormChangeAnimation(taskId, GetMonData(mon, MON_DATA_SPECIES), Task_DoLearnedMoveFanfareAfterText);
+}
+
 static void Task_HandleSketchMoveInput_Loop(u8 taskId)
 {
     s8 input = Menu_ProcessInput();
@@ -11248,6 +11276,7 @@ static void Task_HandleSketchMoveInput_Loop(u8 taskId)
         {
             s16 chosenMove = input;
             u8 i;
+            u16 species = GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SPECIES);
             for (i = 0; i < MAX_MON_MOVES; i++)
             {
                 if (GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_MOVE1 + i) == MOVE_SKETCH)
@@ -11273,7 +11302,10 @@ static void Task_HandleSketchMoveInput_Loop(u8 taskId)
             PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
             PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
             DisplayPartyMenuMessage(gStringVar4, TRUE);
-            gTasks[taskId].func = Task_DoLearnedMoveFanfareAfterText;
+            if (GetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SPECIES) != species)
+                gTasks[taskId].func = Task_AnimateSketchFormChange;
+            else
+                gTasks[taskId].func = Task_DoLearnedMoveFanfareAfterText;
         }
         break;
     }

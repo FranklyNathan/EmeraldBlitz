@@ -122,6 +122,27 @@ const struct PlayerNamePreset gPlayerNamePresets[] =
         .windowFrameType = PRESET_FRAME(12),
         .playerPalette = PRESET_PALETTE_YELLOW,
     },
+    {
+        .name = _("Kyla"),
+        .shuppetGuides = OPTIONS_SHUPPET_GUIDES_OFF,
+        .flygonDust = 0, // Off
+        .windowFrameType = PRESET_FRAME(37),
+        .playerPalette = PRESET_PALETTE_SILVER,
+    },
+    {
+        .name = _("Al"),
+        .shuppetGuides = OPTIONS_SHUPPET_GUIDES_OFF,
+        .flygonDust = 0, // Off
+        .windowFrameType = PRESET_FRAME(13),
+        .playerPalette = PRESET_PALETTE_FOREST,
+    },
+    {
+        .name = _("J$"),
+        .shuppetGuides = OPTIONS_SHUPPET_GUIDES_ON,
+        .flygonDust = 0, // Off
+        .windowFrameType = PRESET_FRAME(15),
+        .playerPalette = PRESET_PALETTE_PINK,
+    },
 };
 
 static const struct PlayerNamePreset *FindPlayerNamePreset(const u8 *playerName)

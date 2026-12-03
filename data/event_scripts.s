@@ -1171,11 +1171,14 @@ EventScript_TeleportGymRoll::
 
 EventScript_TeleportGymRustboro::
 	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, EventScript_TeleportGymRoll
-	goto_if_eq VAR_RUSTBORO_GYM_MAP_VARIANT, 1, EventScript_TeleportGymRustboroViola
+	random 2
+	goto_if_eq VAR_RESULT, 1, EventScript_TeleportGymRustboroViola
+	setvar VAR_RUSTBORO_GYM_MAP_VARIANT, 0
 	setdynamicwarp MAP_RUSTBORO_CITY_GYM, 5, 19
 	goto EventScript_TeleportGymFound
 
 EventScript_TeleportGymRustboroViola::
+	setvar VAR_RUSTBORO_GYM_MAP_VARIANT, 1
 	setdynamicwarp MAP_RUSTBORO_CITY_GYM_VIOLA_EDITION, 5, 19
 	goto EventScript_TeleportGymFound
 
