@@ -319,6 +319,38 @@ TEST("Decorator Smeargle has +20 to every base stat")
     EXPECT_EQ(decorator->baseSpDefense, base->baseSpDefense + 20);
 }
 
+TEST("Sketch Decorate boost and learned flag persist on Pokemon data")
+{
+    struct Pokemon mon;
+    u8 boost = 2;
+    u8 slot;
+
+    CreateMon(&mon, SPECIES_SMEARGLE, 5, 0, FALSE, 0, OT_ID_PRESET, 0);
+
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST), 0);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_LEARNED), FALSE);
+
+    boost = 15;
+    SetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST, &boost);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST), 15);
+
+    boost = 2;
+    SetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST, &boost);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST), 2);
+
+    GiveMoveToMon(&mon, MOVE_DECORATE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_LEARNED), TRUE);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_BOOST), 2);
+
+    for (slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (GetMonData(&mon, MON_DATA_MOVE1 + slot) == MOVE_DECORATE)
+            break;
+    }
+    SetMonMoveSlot(&mon, MOVE_NONE, slot);
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_SKETCH_DECORATE_LEARNED), TRUE);
+}
+
 TEST("givemon [moves]")
 {
     ZeroPlayerPartyMons();

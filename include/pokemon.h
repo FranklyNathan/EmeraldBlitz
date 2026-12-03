@@ -131,6 +131,8 @@ enum MonData {
     MON_DATA_NO_EVOLUTION,
     MON_DATA_KO_COUNT,
     MON_DATA_TOTAL_TURNS,
+    MON_DATA_SKETCH_DECORATE_LEARNED,
+    MON_DATA_SKETCH_DECORATE_BOOST,
 };
 
 struct PokemonSubstruct0
@@ -146,7 +148,7 @@ struct PokemonSubstruct0
     u8 friendship;
     u16 pokeball:6; // 63 balls.
     u16 nickname12:8; // 12th character of nickname.
-    u16 unused_0A:2;
+    u16 sketchDecorateBoostHigh:2; // High bits of the field Sketch Decorate odds boost.
 };
 
 struct PokemonSubstruct1
@@ -158,7 +160,8 @@ struct PokemonSubstruct1
     u16 move3:11; // 2047 moves.
     u16 unused_04:5;
     u16 move4:11; // 2047 moves.
-    u16 unused_06:3;
+    u16 sketchDecorateLearned:1;   // Once Decorate is learned it never enters the Sketch pool again.
+    u16 sketchDecorateBoostLow:3;  // Low bits of the field Sketch Decorate odds boost.
     u16 hyperTrainedHP:1;
     u16 hyperTrainedAttack:1;
     u8 pp1:7; // 127 PP.

@@ -391,6 +391,7 @@ OldaleTown_House2_Basement_EventScript_MegaStone_Clerk::
 
 	.align 2
 OldaleTown_House2_Basement_Mart_MegaStones:
+	.hword ITEM_ALAKAZITE
 	.hword ITEM_ABOMASITE
 	.hword ITEM_ABSOLITE
 	.hword ITEM_AGGRONITE

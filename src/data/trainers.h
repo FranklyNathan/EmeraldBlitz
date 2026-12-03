@@ -40852,7 +40852,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 15770
                 MOVE_ROLLOUT,
-                MOVE_THUNDERPUNCH,
+                MOVE_SPARK,
                 MOVE_CHARGE,
                 MOVE_SHOCK_WAVE,
             },
@@ -41100,7 +41100,7 @@ F_TRAINER_FEMALE |
 #line 15880
                 MOVE_SHOCK_WAVE,
                 MOVE_BULLET_SEED,
-                MOVE_STUN_SPORE,
+                MOVE_MAGICAL_LEAF,
                 MOVE_SELF_DESTRUCT,
             },
             },
@@ -44951,7 +44951,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 17540
-                MOVE_CONFUSION,
+                MOVE_PSYSHOCK,
                 MOVE_POWER_GEM,
                 MOVE_CALM_MIND,
                 MOVE_ICY_WIND,
@@ -45064,7 +45064,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 17590
-                MOVE_STORED_POWER,
+                MOVE_PSYCHIC,
                 MOVE_CALM_MIND,
                 MOVE_TRICK_ROOM,
                 MOVE_FEINT_ATTACK,
@@ -45087,7 +45087,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 17600
-                MOVE_PSYCHIC,
+                MOVE_PSYSHOCK,
                 MOVE_POWER_GEM,
                 MOVE_CALM_MIND,
                 MOVE_MOONBLAST,
@@ -45201,7 +45201,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 17650
                 MOVE_PSYCHIC,
-                MOVE_CALM_MIND,
+                MOVE_ENERGY_BALL,
                 MOVE_TRICK_ROOM,
                 MOVE_FOUL_PLAY,
             },
@@ -45337,7 +45337,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 17710
                 MOVE_PSYCHIC,
-                MOVE_CALM_MIND,
+                MOVE_ENERGY_BALL,
                 MOVE_TRICK_ROOM,
                 MOVE_FOUL_PLAY,
             },

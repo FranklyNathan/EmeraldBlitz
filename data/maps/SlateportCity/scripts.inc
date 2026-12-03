@@ -1170,6 +1170,7 @@ SlateportCity_Pokemart_StageTwoMegasPlusRentals:
 
 	.align 2
 SlateportCity_Pokemart_StageThreeMegas:
+	.2byte ITEM_ALAKAZITE
 	.2byte ITEM_ABOMASITE
 	.2byte ITEM_AGGRONITE
 	.2byte ITEM_AMPHAROSITE

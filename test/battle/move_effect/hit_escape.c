@@ -207,3 +207,22 @@ SINGLE_BATTLE_TEST("Hit Escape: U-turn will fail to switch if the user faints")
         HP_BAR(opponent);
     }
 }
+
+SINGLE_BATTLE_TEST("Hit Escape: Flip Turn switches its user out after Gluttony activates")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_FLIP_TURN) == EFFECT_HIT_ESCAPE);
+        ASSUME(AddBagItem(ITEM_ORAN_BERRY, 1));
+        PLAYER(SPECIES_ZIGZAGOON) { Ability(ABILITY_GLUTTONY); HP(50); MaxHP(100); Item(ITEM_ORAN_BERRY); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_LUVDISC);
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_FLIP_TURN); SEND_OUT(opponent, 1); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLIP_TURN, opponent);
+        HP_BAR(player);
+        ABILITY_POPUP(player, ABILITY_GLUTTONY);
+        MESSAGE("2 sent out Wynaut!");
+    }
+}

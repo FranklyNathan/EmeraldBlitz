@@ -7901,12 +7901,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 
     [SPECIES_SMEARGLE_DECORATOR] =
     {
-        .baseHP        = 75,
-        .baseAttack    = 40,
-        .baseDefense   = 55,
-        .baseSpeed     = 95,
-        .baseSpAttack  = 40,
-        .baseSpDefense = 65,
+        .baseHP        = 70,
+        .baseAttack    = 35,
+        .baseDefense   = 50,
+        .baseSpeed     = 90,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 88 : 106,

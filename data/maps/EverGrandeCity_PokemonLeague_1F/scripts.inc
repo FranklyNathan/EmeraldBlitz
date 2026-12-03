@@ -111,6 +111,7 @@ EverGrandeCity_PokemonLeague_1F_Movement_ClerkTwirl:
 
 	.align 2
 EverGrandeCity_PokemonLeague_1F_Pokemart:
+	.2byte ITEM_ALAKAZITE
 	.2byte ITEM_ABOMASITE
 	.2byte ITEM_AGGRONITE
 	.2byte ITEM_AMPHAROSITE

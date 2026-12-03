@@ -10981,7 +10981,6 @@ static const u16 sSketchMovePool[] = {
     MOVE_LIGHT_SCREEN,
     //MOVE_MAT_BLOCK,
     MOVE_MILK_DRINK,
-    MOVE_MORTAL_SPIN,
     MOVE_NIGHT_DAZE,
     MOVE_OBSTRUCT,
     MOVE_PARTING_SHOT,
@@ -10994,6 +10993,7 @@ static const u16 sSketchMovePool[] = {
     MOVE_SNARL,
     MOVE_SPIKY_SHIELD,
     MOVE_SPORE,
+    MOVE_RAPID_SPIN,
     MOVE_STICKY_WEB,
     MOVE_STONE_AXE,
     MOVE_STRENGTH_SAP,
@@ -11001,7 +11001,6 @@ static const u16 sSketchMovePool[] = {
     MOVE_SUNNY_DAY,
     MOVE_SUPER_FANG,
     MOVE_TAIL_SLAP,
-    MOVE_TAIL_WHIP,
     MOVE_TAILWIND,
     MOVE_TAUNT,
     MOVE_TELEPORT,
@@ -11125,11 +11124,37 @@ static void Task_HandleDoodleAbilityInput_Loop(u8 taskId)
 }
 
 #define SKETCH_MENU_MOVES 4
+#define SKETCH_DECORATE_MAX_BOOST 15
 
 static void Task_HandleSketchMoveInput_Loop(u8 taskId);
 
+static u8 GetSketchDecorateBoost(struct Pokemon *mon)
+{
+    u8 boost = GetMonData(mon, MON_DATA_SKETCH_DECORATE_BOOST, NULL);
+    if (boost > SKETCH_DECORATE_MAX_BOOST)
+        boost = SKETCH_DECORATE_MAX_BOOST;
+    return boost;
+}
+
+static bool32 IsSketchMoveAvailable(struct Pokemon *mon, u16 move, bool32 decorateLearned)
+{
+    if (move == MOVE_DECORATE && decorateLearned)
+        return FALSE;
+    return !MonKnowsMove(mon, move);
+}
+
 static void Task_InitSketchMoveMenu(u8 taskId)
 {
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    bool32 decorateLearned = GetMonData(mon, MON_DATA_SKETCH_DECORATE_LEARNED, NULL);
+    bool32 decorateEligible = FALSE;
+    bool32 includeDecorate = FALSE;
+    bool32 excludeDecorateFromDraws = FALSE;
+    u16 poolCount = 0;
+    u8 chosenCount = 0;
+    u8 i;
+    u8 slot;
+
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
 
@@ -11142,32 +11167,66 @@ static void Task_InitSketchMoveMenu(u8 taskId)
 
     sPartyMenuInternal->windowId[0] = DisplaySelectionWindow(SELECTWINDOW_MOVES);
 
-    // Generate 4 unique random moves from the pool
-    for (u8 i = 0; i < SKETCH_MENU_MOVES; i++)
+    // Count the eligible moves. Decorate starts with the same 4-in-N chance as
+    // every other move, and that chance doubles after each Sketch use.
+    for (i = 0; i < ARRAY_COUNT(sSketchMovePool); i++)
+    {
+        u16 move = sSketchMovePool[i];
+        if (!IsSketchMoveAvailable(mon, move, decorateLearned))
+            continue;
+        poolCount++;
+        if (move == MOVE_DECORATE)
+            decorateEligible = TRUE;
+    }
+
+    // On the first Sketch, Decorate is just another pool move, so let the
+    // ordinary uniform draw handle it. After that, decide its inclusion
+    // directly at 4x, 8x, 16x... the normal chance.
+    if (decorateEligible && poolCount != 0 && GetSketchDecorateBoost(mon) != 0)
+    {
+        u32 chance = (u32)SKETCH_MENU_MOVES << GetSketchDecorateBoost(mon);
+        if (chance > poolCount)
+            chance = poolCount;
+        includeDecorate = (Random() % poolCount) < chance;
+        excludeDecorateFromDraws = TRUE;
+    }
+
+    if (includeDecorate)
+        sPartyMenuInternal->data[chosenCount++] = MOVE_DECORATE;
+
+    // Generate the remaining unique random moves from the pool. Once Decorate
+    // has been given its boosted inclusion roll, exclude it from the ordinary
+    // draws so its chance stays exactly at that value.
+    for (slot = chosenCount; slot < SKETCH_MENU_MOVES; slot++)
     {
         bool32 unique;
         do
         {
-            unique = TRUE;
-            sPartyMenuInternal->data[i] = sSketchMovePool[Random() % ARRAY_COUNT(sSketchMovePool)];
+            u16 move = sSketchMovePool[Random() % ARRAY_COUNT(sSketchMovePool)];
 
-            if (MonKnowsMove(&gPlayerParty[gPartyMenu.slotId], sPartyMenuInternal->data[i]))
+            unique = TRUE;
+            if ((excludeDecorateFromDraws && move == MOVE_DECORATE) || !IsSketchMoveAvailable(mon, move, decorateLearned))
             {
                 unique = FALSE;
                 continue;
             }
 
-            for (u8 j = 0; j < i; j++)
+            for (i = 0; i < chosenCount; i++)
             {
-                if (sPartyMenuInternal->data[j] == sPartyMenuInternal->data[i])
+                if (sPartyMenuInternal->data[i] == move)
                 {
                     unique = FALSE;
                     break;
                 }
             }
+
+            if (unique)
+                sPartyMenuInternal->data[slot] = move;
         } while (!unique);
-        AddTextPrinterParameterized(sPartyMenuInternal->windowId[0], FONT_NORMAL, GetMoveName(sPartyMenuInternal->data[i]), 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(sPartyMenuInternal->windowId[0], FONT_NORMAL, GetMoveName(sPartyMenuInternal->data[slot]), 8, (slot * 16) + 1, TEXT_SKIP_DRAW, NULL);
+        chosenCount++;
     }
+
     InitMenuInUpperLeftCornerNormal(sPartyMenuInternal->windowId[0], SKETCH_MENU_MOVES, 0);
     ScheduleBgCopyTilemapToVram(2);
 
@@ -11198,6 +11257,16 @@ static void Task_HandleSketchMoveInput_Loop(u8 taskId)
                 }
             }
             SetMonMoveSlot(&gPlayerParty[gPartyMenu.slotId], sPartyMenuInternal->data[chosenMove], sPartyMenuInternal->data[5]);
+
+            {
+                u8 boost = GetSketchDecorateBoost(&gPlayerParty[gPartyMenu.slotId]);
+                if (boost < SKETCH_DECORATE_MAX_BOOST)
+                {
+                    boost++;
+                    SetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_SKETCH_DECORATE_BOOST, &boost);
+                }
+            }
+
             GetMonNickname(&gPlayerParty[gPartyMenu.slotId], gStringVar1);
             StringCopy(gStringVar2, GetMoveName(sPartyMenuInternal->data[chosenMove]));
             StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3);

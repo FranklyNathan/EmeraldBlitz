@@ -2705,7 +2705,8 @@ static void TeleportWarpOutFieldEffect_End(struct Task *task)
 
         if (BGMusicStopped() == TRUE)
         {
-            SetWarpDestinationToLastHealLocation();
+            // Teleport's script sets the dynamic warp to the chosen gym entrance.
+            SetWarpDestinationToDynamicWarp(0);
             WarpIntoMap();
             SetMainCallback2(CB2_LoadMap);
             gFieldCallback = FieldCallback_TeleportWarpIn;
@@ -2809,7 +2810,7 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
     {
         ObjectEventTurn(player, spinDirections[player->facingDirection]);
         task->data[1] = 8;
-        if ((++task->data[2]) > 4 && task->data[14] == player->facingDirection)
+        if ((++task->data[2]) > 4 && task->data[15] == player->facingDirection)
         {
             if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
                 FollowerNPCReappearAfterLeaveMap(follower, player);

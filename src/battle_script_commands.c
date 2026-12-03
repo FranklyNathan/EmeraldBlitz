@@ -14681,9 +14681,8 @@ void BS_GluttonyOranBerry(void)
         gBattleCommunication[1]--;
         gBattleCommunication[0] = 1; // Signal assembly to continue
         RemoveBagItem(ITEM_ORAN_BERRY, 1);
-        gBattlerAttacker = battler;
         gLastUsedItem = ITEM_ORAN_BERRY;
-        gBattleStruct->passiveHpUpdate[gBattlerAttacker] = -10;
+        gBattleStruct->passiveHpUpdate[battler] = -10;
     }
     else
     {

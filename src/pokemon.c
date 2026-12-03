@@ -1766,10 +1766,30 @@ u8 GetLevelFromBoxMonExp(struct BoxPokemon *boxMon)
     return level - 1;
 }
 
+static void MarkSketchDecorateLearnedIfKnownBoxMon(struct BoxPokemon *boxMon)
+{
+    if (BoxMonKnowsMove(boxMon, MOVE_DECORATE))
+    {
+        u8 learned = TRUE;
+        SetBoxMonData(boxMon, MON_DATA_SKETCH_DECORATE_LEARNED, &learned);
+    }
+}
+
+static void MarkSketchDecorateLearnedIfKnown(struct Pokemon *mon)
+{
+    if (MonKnowsMove(mon, MOVE_DECORATE))
+    {
+        u8 learned = TRUE;
+        SetMonData(mon, MON_DATA_SKETCH_DECORATE_LEARNED, &learned);
+    }
+}
+
 static void TryFormChangeOnBoxMonMoveLearned(struct BoxPokemon *boxMon)
 {
     u32 species;
     u32 targetSpecies;
+
+    MarkSketchDecorateLearnedIfKnownBoxMon(boxMon);
 
     // Battle form changes are handled when the battle ends so that the active
     // battle mon's species and stats don't get out of sync with the party mon.
@@ -1787,6 +1807,8 @@ static void TryFormChangeOnMoveLearned(struct Pokemon *mon)
 {
     u32 species;
     u32 targetSpecies;
+
+    MarkSketchDecorateLearnedIfKnown(mon);
 
     // Battle form changes are handled when the battle ends so that the active
     // battle mon's species and stats don't get out of sync with the party mon.
@@ -2781,6 +2803,16 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_TOTAL_TURNS:
             retVal = GetSubstruct3(boxMon)->totalTurns;
             break;
+        case MON_DATA_SKETCH_DECORATE_LEARNED:
+            retVal = GetSubstruct1(boxMon)->sketchDecorateLearned;
+            break;
+        case MON_DATA_SKETCH_DECORATE_BOOST:
+        {
+            struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+            struct PokemonSubstruct1 *substruct1 = GetSubstruct1(boxMon);
+            retVal = (substruct0->sketchDecorateBoostHigh << 3) | substruct1->sketchDecorateBoostLow;
+            break;
+        }
         default:
             break;
         }
@@ -3252,6 +3284,20 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_TOTAL_TURNS:
             SET16(GetSubstruct3(boxMon)->totalTurns);
             break;
+        case MON_DATA_SKETCH_DECORATE_LEARNED:
+            SET8(GetSubstruct1(boxMon)->sketchDecorateLearned);
+            break;
+        case MON_DATA_SKETCH_DECORATE_BOOST:
+        {
+            u8 boost;
+            struct PokemonSubstruct0 *substruct0 = GetSubstruct0(boxMon);
+            struct PokemonSubstruct1 *substruct1 = GetSubstruct1(boxMon);
+            SET8(boost);
+            boost &= 0x1F;
+            substruct0->sketchDecorateBoostHigh = (boost >> 3) & 0x3;
+            substruct1->sketchDecorateBoostLow = boost & 0x7;
+            break;
+        }
         default:
             break;
         }
@@ -7319,7 +7365,12 @@ bool32 TryFormChange(u32 monId, enum BattleSide side, enum FormChanges method)
         return FALSE;
 
     u32 currentSpecies = GetMonData(&party[monId], MON_DATA_SPECIES);
-    u32 targetSpecies = GetFormChangeTargetSpecies(&party[monId], method, 0);
+    u32 targetSpecies;
+
+    if (method == FORM_CHANGE_MOVE)
+        MarkSketchDecorateLearnedIfKnown(&party[monId]);
+
+    targetSpecies = GetFormChangeTargetSpecies(&party[monId], method, 0);
 
     if (targetSpecies == currentSpecies && gBattleStruct != NULL && gBattleStruct->partyState[side][monId].changedSpecies != SPECIES_NONE)
         targetSpecies = gBattleStruct->partyState[side][monId].changedSpecies;
