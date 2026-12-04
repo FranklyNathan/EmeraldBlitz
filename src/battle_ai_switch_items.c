@@ -2507,6 +2507,69 @@ static u32 GetNextMonInParty(struct Pokemon *party, int firstId, int lastId, u32
     return PARTY_SIZE;
 }
 
+static u32 GetRandomMonThatCanHitWonderGuard(struct Pokemon *party, int firstId, int lastId, u32 battler, u32 opposingBattler, u32 battlerIn1, u32 battlerIn2)
+{
+    u32 i, j;
+    u32 selectedMonId = PARTY_SIZE;
+    u32 eligibleMonCount = 0;
+    bool32 hasSuperEffectiveMove = FALSE;
+    uq4_12_t effectiveness;
+
+    if (IsDoubleBattle() || gAiLogicData->abilities[opposingBattler] != ABILITY_WONDER_GUARD)
+        return PARTY_SIZE;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (gBattleMons[battler].moves[i] != MOVE_NONE
+            && gAiLogicData->effectiveness[battler][opposingBattler][i] >= UQ_4_12(2.0))
+        {
+            hasSuperEffectiveMove = TRUE;
+            break;
+        }
+    }
+
+    if (hasSuperEffectiveMove)
+        return PARTY_SIZE;
+
+    for (i = firstId; i < lastId; i++)
+    {
+        bool32 canHitWonderGuard = FALSE;
+
+        if (!IsValidForBattle(&party[i])
+            || gBattlerPartyIndexes[battlerIn1] == i
+            || gBattlerPartyIndexes[battlerIn2] == i
+            || i == gBattleStruct->monToSwitchIntoId[battlerIn1]
+            || i == gBattleStruct->monToSwitchIntoId[battlerIn2])
+            continue;
+
+        InitializeSwitchinCandidate(&party[i]);
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            u32 move = gAiLogicData->switchinCandidate.battleMon.moves[j];
+
+            if (move == MOVE_NONE
+                || gAiLogicData->switchinCandidate.battleMon.pp[j] == 0
+                || IsBattleMoveStatus(move))
+                continue;
+
+            if (AI_CalcPartyMonDamage(move, battler, opposingBattler, gAiLogicData->switchinCandidate.battleMon, &effectiveness, AI_ATTACKING) > 0)
+            {
+                canHitWonderGuard = TRUE;
+                break;
+            }
+        }
+
+        if (canHitWonderGuard)
+        {
+            eligibleMonCount++;
+            if (Random() % eligibleMonCount == 0)
+                selectedMonId = i;
+        }
+    }
+
+    return selectedMonId;
+}
+
 static u32 GetMostSuitableMonToSwitchIntoInternal(u32 battler, enum SwitchType switchType)
 {
     u32 opposingBattler = 0;
@@ -2548,6 +2611,10 @@ static u32 GetMostSuitableMonToSwitchIntoInternal(u32 battler, enum SwitchType s
         bestMonId = GetNextMonInParty(party, firstId, lastId, battlerIn1, battlerIn2);
         return bestMonId;
     }
+
+    bestMonId = GetRandomMonThatCanHitWonderGuard(party, firstId, lastId, battler, opposingBattler, battlerIn1, battlerIn2);
+    if (bestMonId != PARTY_SIZE)
+        return bestMonId;
 
     // Only use better mon selection if AI_FLAG_SMART_MON_CHOICES is set for the trainer.
     if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_MON_CHOICES && !IsDoubleBattle()) // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic

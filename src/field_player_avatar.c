@@ -349,6 +349,50 @@ static u8 ObjectEventCB2_NoMovement2(void)
     return 0;
 }
 
+#define SOOTOPOLIS_CRACKED_ICE_HOLD_FRAMES 20
+
+static EWRAM_DATA u8 sSootopolisCrackedIceHoldFrames = 0;
+static EWRAM_DATA u8 sSootopolisCrackedIceHoldDirection = DIR_NONE;
+
+static bool8 ShouldDelayStepOntoSootopolisCrackedIce(u8 direction)
+{
+    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = playerObjEvent->currentCoords.x;
+    s16 y = playerObjEvent->currentCoords.y;
+
+    if (direction == DIR_NONE
+     || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM_1F)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM_1F)
+     || gPlayerAvatar.tileTransitionState != T_TILE_CENTER)
+    {
+        sSootopolisCrackedIceHoldFrames = 0;
+        sSootopolisCrackedIceHoldDirection = DIR_NONE;
+        return FALSE;
+    }
+
+    MoveCoords(direction, &x, &y);
+    if (!MetatileBehavior_IsCrackedIce(MapGridGetMetatileBehaviorAt(x, y)))
+    {
+        sSootopolisCrackedIceHoldFrames = 0;
+        sSootopolisCrackedIceHoldDirection = DIR_NONE;
+        return FALSE;
+    }
+
+    if (sSootopolisCrackedIceHoldDirection != direction)
+    {
+        sSootopolisCrackedIceHoldFrames = 0;
+        sSootopolisCrackedIceHoldDirection = direction;
+    }
+
+    if (sSootopolisCrackedIceHoldFrames < SOOTOPOLIS_CRACKED_ICE_HOLD_FRAMES)
+    {
+        sSootopolisCrackedIceHoldFrames++;
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
 {
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -370,6 +414,9 @@ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
                 }
                 else
                 {
+                    if (ShouldDelayStepOntoSootopolisCrackedIce(direction))
+                        direction = DIR_NONE;
+
                     MovePlayerAvatarUsingKeypadInput(direction, newKeys, heldKeys);
                     PlayerAllowForcedMovementIfMovingSameDirection();
                 }

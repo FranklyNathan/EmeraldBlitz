@@ -143,6 +143,20 @@ const struct PlayerNamePreset gPlayerNamePresets[] =
         .windowFrameType = PRESET_FRAME(15),
         .playerPalette = PRESET_PALETTE_PINK,
     },
+    {
+        .name = _("DJd$"),
+        .shuppetGuides = OPTIONS_SHUPPET_GUIDES_OFF,
+        .flygonDust = 0, // Off
+        .windowFrameType = PRESET_FRAME(38),
+        .playerPalette = PRESET_PALETTE_PURPLE,
+    },
+    {
+        .name = _("Al$"),
+        .shuppetGuides = OPTIONS_SHUPPET_GUIDES_OFF,
+        .flygonDust = 0, // Off
+        .windowFrameType = PRESET_FRAME(13),
+        .playerPalette = PRESET_PALETTE_FOREST,
+    },
 };
 
 static const struct PlayerNamePreset *FindPlayerNamePreset(const u8 *playerName)

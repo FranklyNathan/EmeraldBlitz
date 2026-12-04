@@ -4220,6 +4220,7 @@ static bool8 TryGetTeleportUsageFlag(u16 species, u16 *flag)
         *flag = FLAG_RALTS_USED_TELEPORT;
         return TRUE;
     case SPECIES_SMEARGLE:
+    case SPECIES_SMEARGLE_DECORATOR:
         *flag = FLAG_SMEARGLE_USED_TELEPORT;
         return TRUE;
     case SPECIES_ELGYEM:
