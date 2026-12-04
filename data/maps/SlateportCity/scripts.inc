@@ -1229,6 +1229,7 @@ SlateportCity_Pokemart_StageThreeMegas:
 SlateportCity_EventScript_ShadyRentalMan::
 	lock
 	faceplayer
+	goto_if_ge VAR_BADGE_COUNT, 8, SlateportCity_EventScript_ShadyManChallenge
 	goto_if_eq VAR_SLATEPORT_RENTAL_STATE, 2, SlateportCity_EventScript_ShadyManDebt
 	goto_if_eq VAR_SLATEPORT_RENTAL_STATE, 1, SlateportCity_EventScript_ShadyManActive
 	goto_if_ge VAR_BADGE_COUNT, 7, SlateportCity_EventScript_ShadyManRefuse
@@ -1522,6 +1523,27 @@ SlateportCity_EventScript_ShadyManLostMon::
 
 SlateportCity_EventScript_ShadyManRefuse::
 	msgbox SlateportCity_Text_ShadyManRefuse, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_EventScript_ShadyManChallenge::
+	goto_if_defeated TRAINER_SHADY_RENTER_NPC, SlateportCity_EventScript_ShadyManChallengeAgain
+	msgbox SlateportCity_Text_ShadyManNewBusiness, MSGBOX_YESNO
+	goto SlateportCity_EventScript_ShadyManChallengeChoice
+
+SlateportCity_EventScript_ShadyManChallengeAgain::
+	msgbox SlateportCity_Text_ShadyManChallengeAgain, MSGBOX_YESNO
+
+SlateportCity_EventScript_ShadyManChallengeChoice::
+	goto_if_eq VAR_RESULT, NO, SlateportCity_EventScript_ShadyManChallengeDeclined
+	cleartrainerflag TRAINER_SHADY_RENTER_NPC
+	trainerbattle_no_intro TRAINER_SHADY_RENTER_NPC, SlateportCity_Text_ShadyManPostBattle
+	msgbox SlateportCity_Text_ShadyManAfterBattle, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_EventScript_ShadyManChallengeDeclined::
+	msgbox SlateportCity_Text_ShadyManChallengeDeclined, MSGBOX_DEFAULT
 	release
 	end
 
@@ -2875,6 +2897,31 @@ SlateportCity_Text_ShadyManRefuse:
 	.string "You've got a strange look in your eye…\n"
 	.string "Like you're planning to skip town.\l"
 	.string "No, I'm not renting to you.$"
+
+SlateportCity_Text_ShadyManNewBusiness:
+	.string "Sorry kid. I'm all out of rentals.\n"
+	.string "I'm in a… new type of business now.\p"
+	.string "For people interested in some real\n"
+	.string "twisted stuff. And let me tell you, it\l"
+	.string "pays way better than renting ever did.\p"
+	.string "But you know what? For a good kid like\n"
+	.string "you, my services are free.\p"
+	.string "So, what do you say? Want me to help\n"
+	.string "take out your trash?$"
+
+SlateportCity_Text_ShadyManChallengeAgain:
+	.string "Ah, back for more are we?\n"
+	.string "Want to have an explosive battle?$"
+
+SlateportCity_Text_ShadyManChallengeDeclined:
+	.string "Heh, I don't blame you.\n"
+	.string "Good kid like you.$"
+
+SlateportCity_Text_ShadyManPostBattle:
+	.string "That's one cold, cold grave.$"
+
+SlateportCity_Text_ShadyManAfterBattle:
+	.string "Heh, all in a day's work.$"
 
 SlateportCity_Text_RentalReturnedAlive:
 	.string "Pleasure doing business with you.\n"

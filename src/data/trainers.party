@@ -10484,22 +10484,21 @@ Torchic
 Level: 15
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-=== TRAINER_BRENDAN_RUSTBORO_MUDKIP ===
-Name: BRENDAN
-Class: Rival
-Pic: Brendan
+=== TRAINER_SHADY_RENTER_NPC ===
+Name: HANK
+Class: Collector
+Pic: Collector
 Gender: Male
-Music: Male
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Wingull
-Level: 13
+Glalie @Glalitite
+Level: 97
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-
-Treecko
-Level: 15
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: Serious
+Ability: Inner Focus
+- Explosion
 
 === TRAINER_PAXTON ===
 Name: PAXTON

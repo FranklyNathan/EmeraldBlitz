@@ -48,6 +48,7 @@
 #include "constants/items.h"
 #include "constants/item_effects.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
@@ -9316,6 +9317,12 @@ bool32 DoesSpeciesUseHoldItemToChangeForm(u16 species, u16 heldItemId)
 bool32 CanMegaEvolve(u32 battler)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
+
+    // The shady renter only Mega Evolves when facing a Ghost type.
+    if (!IsOnPlayerSide(battler)
+        && TRAINER_BATTLE_PARAM.opponentA == TRAINER_SHADY_RENTER_NPC
+        && !IS_BATTLER_OF_TYPE(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT), TYPE_GHOST))
+        return FALSE;
 
     // Check if Player has a Mega Ring.
     if (!TESTING
