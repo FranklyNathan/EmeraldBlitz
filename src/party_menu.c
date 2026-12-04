@@ -8806,7 +8806,7 @@ static bool8 sEvoStoneDidSwap;
 static u8 sEvoStoneOriginalBoxPos;
 static u8 sEvoStoneSwapPartySlot;
 static u8 sEvoStoneOriginalSlotId;
-static struct Pokemon sEvoStoneSwappedPartyMon;
+static struct Pokemon sEvoStoneOriginalPartyMon;
 static MainCallback sEvoStoneOriginalExitCallback;
 
 // Swaps a Pokemon withdrawn from a PC slot back into Box 1.
@@ -8815,7 +8815,7 @@ static void EvoStone_DoSwapBack(void)
     if (sEvoStoneDidSwap)
     {
         struct BoxPokemon monBox = gPlayerParty[sEvoStoneSwapPartySlot].box;
-        gPlayerParty[sEvoStoneSwapPartySlot] = sEvoStoneSwappedPartyMon;
+        gPlayerParty[sEvoStoneSwapPartySlot] = sEvoStoneOriginalPartyMon;
         gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][sEvoStoneOriginalBoxPos] = monBox;
         sEvoStoneDidSwap = FALSE;
         gPartyMenu.slotId = sEvoStoneOriginalSlotId;
@@ -8845,12 +8845,13 @@ static bool8 EvoStone_WithdrawPcMon(void)
     if (partySlot >= PARTY_SIZE)
     {
         partySlot = PARTY_SIZE - 1;
-        sEvoStoneSwappedPartyMon = gPlayerParty[partySlot];
+        sEvoStoneOriginalPartyMon = gPlayerParty[partySlot];
         BoxMonToMon(&gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][boxPos], &gPlayerParty[partySlot]);
-        gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][boxPos] = sEvoStoneSwappedPartyMon.box;
+        gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][boxPos] = sEvoStoneOriginalPartyMon.box;
     }
     else
     {
+        sEvoStoneOriginalPartyMon = gPlayerParty[partySlot];
         BoxMonToMon(&gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][boxPos], &gPlayerParty[partySlot]);
         ZeroBoxMonData(&gPokemonStoragePtr->boxes[PARTY_PC_BOX_ID][boxPos]);
     }

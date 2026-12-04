@@ -1943,6 +1943,12 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
     bool32 noMoveSet = TRUE;
     u32 j;
 
+    if (partyEntry->hiddenPowerType != TYPE_NONE)
+    {
+        u32 hiddenPowerType = partyEntry->hiddenPowerType;
+        SetMonData(mon, MON_DATA_HIDDEN_POWER_TYPE, &hiddenPowerType);
+    }
+
     for (j = 0; j < MAX_MON_MOVES; ++j)
     {
         if (partyEntry->moves[j] != MOVE_NONE)

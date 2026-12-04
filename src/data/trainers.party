@@ -54,6 +54,7 @@ Optional fields for Pokemon:
     - Gigantamax (Yes/No, sets to Gigantamax factor)
                  (doesn't do anything to Pokemon without a Gigantamax form, also sets "shouldDynamax" to True)
     - Tera Type (Set to a Type, either Fire or TYPE_FIRE, also sets "shouldTerastal" to True)
+    - Hidden Power Type (Set to a Type, either Ghost or TYPE_GHOST)
 Moves are defined with a - (dash) followed by a single space, then the move name.
 Either "- Tackle" or "- MOVE_TACKLE" works. One move per line.
 Moves have to be the last lines of a Pokemon.
@@ -18864,10 +18865,11 @@ Level: 56
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Sturdy
+Hidden Power Type: Ghost
 - Flash Cannon
 - Light Screen
 - Discharge
-- Thunder Wave
+- Hidden Power
 
 Garchomp (M)
 Level: 56

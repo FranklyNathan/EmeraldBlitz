@@ -47995,13 +47995,14 @@ F_TRAINER_FEMALE |
             .lvl = 56,
 #line 18865
             .nature = NATURE_SERIOUS,
+            .hiddenPowerType = TYPE_GHOST,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 18867
                 MOVE_FLASH_CANNON,
                 MOVE_LIGHT_SCREEN,
                 MOVE_DISCHARGE,
-                MOVE_THUNDER_WAVE,
+                MOVE_HIDDEN_POWER,
             },
             },
             {
