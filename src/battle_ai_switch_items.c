@@ -355,11 +355,19 @@ static bool32 ShouldSwitchIfHasBadOdds(u32 battler)
     return FALSE;
 }
 
+static bool32 IsTruantFacingProtect(u32 battler)
+{
+    u32 opponent = GetOppositeBattler(battler);
+    return gAiLogicData->abilities[battler] == ABILITY_TRUANT
+        && IsBattlerAlive(opponent)
+        && HasBattlerShownProtect(opponent);
+}
+
 static bool32 ShouldSwitchIfTruant(u32 battler)
 {
-    // Switch if mon with truant is bodied by Protect or invulnerability spam
+    // Protect matchups are handled before the standard switch checks.
     if (gAiLogicData->abilities[battler] == ABILITY_TRUANT
-        && IsTruantMonVulnerable(battler, gBattlerTarget)
+        && IsTruantMonVulnerable(battler, GetOppositeBattler(battler))
         && gDisableStructs[battler].truantCounter
         && gBattleMons[battler].hp >= gBattleMons[battler].maxHP / 2
         && gAiLogicData->mostSuitableMonId[battler] != PARTY_SIZE)
@@ -1169,7 +1177,10 @@ bool32 ShouldSwitch(u32 battler)
     }
 
     if (availableToSwitch == 0)
-            return FALSE;
+        return FALSE;
+
+    if (IsTruantFacingProtect(battler))
+        return SetSwitchinAndSwitch(battler, PARTY_SIZE);
 
     // NOTE: The sequence of the below functions matter! Do not change unless you have carefully considered the outcome.
     // Since the order is sequential, and some of these functions prompt switch to specific party members.
@@ -1265,6 +1276,10 @@ void ModifySwitchAfterMoveScoring(u32 battler)
     struct Pokemon *party;
     s32 i;
     s32 availableToSwitch;
+
+    // Keep the Protect matchup's switch decision after scoring the moves.
+    if (IsTruantFacingProtect(battler))
+        return;
 
     if (gBattleMons[battler].volatiles.wrapped)
         return;

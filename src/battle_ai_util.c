@@ -540,17 +540,29 @@ u32 GetTotalBaseStat(u32 species)
          + GetSpeciesBaseSpDefense(species);
 }
 
+bool32 HasBattlerShownProtect(u32 battler)
+{
+    const u16 *knownMoves = gAiPartyData->mons[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]].moves;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u32 move = knownMoves[i];
+        if (GetMoveEffect(move) == EFFECT_PROTECT && move != MOVE_ENDURE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool32 IsTruantMonVulnerable(u32 battlerAI, u32 opposingBattler)
 {
-    int i;
+    if (HasBattlerShownProtect(opposingBattler))
+        return TRUE;
+
     u32 predictedMoveSpeedCheck = GetIncomingMoveSpeedCheck(battlerAI, opposingBattler, gAiLogicData);
 
-    for (i = 0; i < MAX_MON_MOVES; i++)
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
         u32 move = gBattleHistory->usedMoves[opposingBattler][i];
         enum BattleMoveEffects effect = GetMoveEffect(move);
-        if (effect == EFFECT_PROTECT && move != MOVE_ENDURE)
-            return TRUE;
         if (effect == EFFECT_SEMI_INVULNERABLE && AI_IsSlower(battlerAI, opposingBattler, GetAIChosenMove(battlerAI), predictedMoveSpeedCheck, CONSIDER_PRIORITY))
             return TRUE;
     }
