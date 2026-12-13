@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "berry.h"
 #include "bike.h"
 #include "coord_event_weather.h"
 #include "daycare.h"
@@ -36,6 +37,7 @@
 #include "trainer_hill.h"
 #include "vs_seeker.h"
 #include "wild_encounter.h"
+#include "constants/berry.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -331,6 +333,9 @@ static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatil
 {
     const u8 *script = GetInteractionScript(position, metatileBehavior, direction);
     if (script == NULL || Script_HasNoEffect(script))
+        return FALSE;
+    if (script == BerryTreeScript
+     && GetStageByBerryTreeId(GetObjectEventBerryTreeId(gSelectedObjectEvent)) == BERRY_STAGE_NO_BERRY)
         return FALSE;
 
     // Don't play interaction sound for certain scripts.
