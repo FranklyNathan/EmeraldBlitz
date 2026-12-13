@@ -409,6 +409,43 @@ static u32 ChooseMoveOrAction(u32 battler)
     return ChooseMoveOrAction_Singles(battler);
 }
 
+static u32 TryChooseExplosion(u32 battler)
+{
+    bool32 noRegularMove = gAiLogicData->moveLimitations[battler] == ALL_MOVES_MASK;
+    if ((gAiThinkingStruct->aiAction & AI_ACTION_DO_NOT_ATTACK)
+     || (!noRegularMove && gDisableStructs[battler].turnsActive < 5))
+        return MAX_MON_MOVES;
+
+    u32 moveLimitations = CheckMoveLimitations(battler, 0, MOVE_LIMITATIONS_ALL);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        u32 move = gBattleMons[battler].moves[slot];
+        if (IsMoveUnusable(slot, move, moveLimitations) || !IsAiExplosionMove(move))
+            continue;
+        if (noRegularMove)
+        {
+            gAiBattleData->chosenTarget[battler] = gBattlerTarget = SetRandomTarget(battler);
+            return slot;
+        }
+        if (IsAbilityOnField(ABILITY_DAMP) && !DoesBattlerIgnoreAbilityChecks(battler, gAiLogicData->abilities[battler], move))
+            continue;
+
+        for (u32 target = 0; target < gBattlersCount; target++)
+        {
+            if (IsBattlerAlly(battler, target) || !IsBattlerAlive(target)
+             || AI_GetMoveEffectiveness(move, battler, target) == UQ_4_12(0.0))
+                continue;
+
+            if (!RandomPercentage(RNG_AI_EXPLOSION, 50))
+                return MAX_MON_MOVES;
+
+            gAiBattleData->chosenTarget[battler] = gBattlerTarget = target;
+            return slot;
+        }
+    }
+    return MAX_MON_MOVES;
+}
+
 u32 BattleAI_ChooseMoveIndex(u32 battler)
 {
     u32 chosenMoveIndex;
@@ -419,6 +456,12 @@ u32 BattleAI_ChooseMoveIndex(u32 battler)
         DecideTerastal(battler);
 
     chosenMoveIndex = ChooseMoveOrAction(battler);
+    if (BattlerHasAi(battler) && !(gBattleTypeFlags & BATTLE_TYPE_PALACE))
+    {
+        u32 explosionSlot = TryChooseExplosion(battler);
+        if (explosionSlot != MAX_MON_MOVES)
+            chosenMoveIndex = explosionSlot;
+    }
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
         ReconsiderGimmick(battler, gBattlerTarget, gBattleMons[battler].moves[chosenMoveIndex]);
@@ -569,6 +612,15 @@ void SetBattlerAiData(u32 battler, struct AiLogicData *aiData)
     aiData->lastUsedMove[battler] = (gLastMoves[battler] == MOVE_UNAVAILABLE) ? MOVE_NONE : gLastMoves[battler];
     aiData->hpPercents[battler] = GetHealthPercentage(battler);
     aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, MOVE_LIMITATIONS_ALL);
+    // Keep self-destruct moves out of both scoring and simulated damage comparisons.
+    if (BattlerHasAi(battler) && !(gBattleTypeFlags & BATTLE_TYPE_PALACE))
+    {
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            if (IsAiExplosionMove(gBattleMons[battler].moves[slot]))
+                aiData->moveLimitations[battler] |= 1u << slot;
+        }
+    }
     aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, ability, holdEffect);
 
     if (IsAiBattlerAssumingStab())
@@ -748,9 +800,9 @@ static u32 PpStallReduction(u32 move, u32 battlerAtk)
 
 static u32 ChooseMoveOrAction_Singles(u32 battler)
 {
-    u8 currentMoveArray[MAX_MON_MOVES];
     u8 consideredMoveArray[MAX_MON_MOVES];
-    u32 numOfBestMoves;
+    u32 numOfBestMoves = 0;
+    s32 bestScore = -1;
     s32 i;
     u64 flags = gAiThinkingStruct->aiFlags[battler];
     u32 opposingBattler = GetOppositeBattler(battler);
@@ -780,28 +832,22 @@ static u32 ChooseMoveOrAction_Singles(u32 battler)
         gAiBattleData->finalScore[battler][opposingBattler][i] = gAiThinkingStruct->score[i];
     }
 
-    numOfBestMoves = 1;
-    currentMoveArray[0] = gAiThinkingStruct->score[0];
-    consideredMoveArray[0] = 0;
-
-    for (i = 1; i < MAX_MON_MOVES; i++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (gBattleMons[battler].moves[i] != MOVE_NONE)
+        if (IsMoveUnusable(i, gBattleMons[battler].moves[i], gAiLogicData->moveLimitations[battler]))
+            continue;
+
+        s32 score = gAiThinkingStruct->score[i];
+        if (score > bestScore)
         {
-            // In ruby, the order of these if statements is reversed.
-            if (currentMoveArray[0] == gAiThinkingStruct->score[i])
-            {
-                currentMoveArray[numOfBestMoves] = gAiThinkingStruct->score[i];
-                consideredMoveArray[numOfBestMoves++] = i;
-            }
-            if (currentMoveArray[0] < gAiThinkingStruct->score[i])
-            {
-                numOfBestMoves = 1;
-                currentMoveArray[0] = gAiThinkingStruct->score[i];
-                consideredMoveArray[0] = i;
-            }
+            bestScore = score;
+            numOfBestMoves = 0;
         }
+        if (score == bestScore)
+            consideredMoveArray[numOfBestMoves++] = i;
     }
+    if (numOfBestMoves == 0)
+        return 0;
     return consideredMoveArray[Random() % numOfBestMoves];
 }
 
@@ -812,7 +858,6 @@ static u32 ChooseMoveOrAction_Doubles(u32 battler)
     s32 bestMovePointsForTarget[MAX_BATTLERS_COUNT];
     u8 mostViableTargetsArray[MAX_BATTLERS_COUNT];
     u8 actionOrMoveIndex[MAX_BATTLERS_COUNT];
-    s32 mostViableMovesScores[MAX_MON_MOVES];
     u8 mostViableMovesIndices[MAX_MON_MOVES];
     u32 mostViableTargetsNo;
     u32 mostViableMovesNo;
@@ -854,32 +899,25 @@ static u32 ChooseMoveOrAction_Doubles(u32 battler)
             if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_CHECK_VIABILITY)
                 AI_CompareDamagingMoves(battler, gBattlerTarget);
 
-            mostViableMovesScores[0] = gAiThinkingStruct->score[0];
-            mostViableMovesIndices[0] = 0;
-            mostViableMovesNo = 1;
-            for (j = 1; j < MAX_MON_MOVES; j++)
+            s32 bestScore = -1;
+            mostViableMovesNo = 0;
+            for (j = 0; j < MAX_MON_MOVES; j++)
             {
-                if (gBattleMons[battler].moves[j] != 0)
-                {
-                    if (!CanTargetBattler(battler, i, gBattleMons[battler].moves[j]))
-                        continue;
+                u32 move = gBattleMons[battler].moves[j];
+                if (IsMoveUnusable(j, move, gAiLogicData->moveLimitations[battler]) || !CanTargetBattler(battler, i, move))
+                    continue;
 
-                    if (mostViableMovesScores[0] == gAiThinkingStruct->score[j])
-                    {
-                        mostViableMovesScores[mostViableMovesNo] = gAiThinkingStruct->score[j];
-                        mostViableMovesIndices[mostViableMovesNo] = j;
-                        mostViableMovesNo++;
-                    }
-                    if (mostViableMovesScores[0] < gAiThinkingStruct->score[j])
-                    {
-                        mostViableMovesScores[0] = gAiThinkingStruct->score[j];
-                        mostViableMovesIndices[0] = j;
-                        mostViableMovesNo = 1;
-                    }
+                s32 score = gAiThinkingStruct->score[j];
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    mostViableMovesNo = 0;
                 }
+                if (score == bestScore)
+                    mostViableMovesIndices[mostViableMovesNo++] = j;
             }
-            actionOrMoveIndex[i] = mostViableMovesIndices[Random() % mostViableMovesNo];
-            bestMovePointsForTarget[i] = mostViableMovesScores[0];
+            actionOrMoveIndex[i] = mostViableMovesNo ? mostViableMovesIndices[Random() % mostViableMovesNo] : 0;
+            bestMovePointsForTarget[i] = bestScore;
 
             // Don't use a move against ally if it has less than 100 points.
             if (i == BATTLE_PARTNER(battler) && bestMovePointsForTarget[i] < AI_SCORE_DEFAULT)
@@ -914,8 +952,10 @@ static u32 ChooseMoveOrAction_Doubles(u32 battler)
     }
 
     gBattlerTarget = mostViableTargetsArray[Random() % mostViableTargetsNo];
+    if (mostMovePoints < 0)
+        gBattlerTarget = GetOppositeBattler(battler);
     gAiBattleData->chosenTarget[battler] = gBattlerTarget;
-    return actionOrMoveIndex[gBattlerTarget];
+    return mostMovePoints < 0 ? 0 : actionOrMoveIndex[gBattlerTarget];
 }
 
 static inline bool32 ShouldConsiderMoveForBattler(u32 battlerAi, u32 battlerDef, u32 move)
@@ -1401,11 +1441,6 @@ static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
             else if (IsAbilityOnField(ABILITY_DAMP) && !DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
             {
                 ADJUST_SCORE(-10);
-            }
-            else if (gDisableStructs[battlerAtk].turnsActive >= 5
-                && Random() % 100 < 50)
-            {
-                ADJUST_SCORE(BOOYAH_EFFECT);
             }
             //else if (CountUsablePartyMons(battlerAtk) == 0)
             //{
@@ -3988,6 +4023,8 @@ static bool32 ShouldCompareMove(u32 battlerAtk, u32 battlerDef, u32 moveIndex, u
 {
     if (IsTargetingPartner(battlerAtk, battlerDef))
         return FALSE;
+    if (IsMoveUnusable(moveIndex, move, gAiLogicData->moveLimitations[battlerAtk]))
+        return FALSE;
     if (GetMovePower(move) == 0)
         return FALSE;
     if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, moveIndex, AI_ATTACKING) == 0)
@@ -4016,7 +4053,7 @@ static void AI_CompareDamagingMoves(u32 battlerAtk, u32 battlerDef)
             continue;
         for (i = 0; i < MAX_MON_MOVES; i++)
         {
-            if (moves[i] != MOVE_NONE && GetMovePower(moves[i]) != 0)
+            if (!IsMoveUnusable(i, moves[i], gAiLogicData->moveLimitations[battlerAtk]) && GetMovePower(moves[i]) != 0)
             {
                 noOfHits[i] = GetNoOfHitsToKOBattler(battlerAtk, battlerDef, i, AI_ATTACKING);
                 if (ShouldUseSpreadDamageMove(battlerAtk,moves[i], i, noOfHits[i]))

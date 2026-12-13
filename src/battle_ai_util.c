@@ -2410,6 +2410,12 @@ bool32 CanIndexMoveFaintTarget(u32 battlerAtk, u32 battlerDef, u32 moveIndex, en
     return FALSE;
 }
 
+bool32 IsAiExplosionMove(u32 move)
+{
+    enum BattleMoveEffects effect = GetMoveEffect(move);
+    return effect == EFFECT_EXPLOSION || effect == EFFECT_MISTY_EXPLOSION;
+}
+
 u16 *GetMovesArray(u32 battler)
 {
     if (IsAiBattlerAware(battler) || IsAiBattlerAware(BATTLE_PARTNER(battler)))
@@ -2437,7 +2443,7 @@ bool32 HasOnlyMovesWithCategory(u32 battlerId, enum DamageCategory category, boo
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (onlyOffensive && IsBattleMoveStatus(moves[i]))
+        if (IsAiExplosionMove(moves[i]) || (onlyOffensive && IsBattleMoveStatus(moves[i])))
             continue;
         if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE && GetBattleMoveCategory(moves[i]) != category)
             return FALSE;
@@ -2453,7 +2459,7 @@ bool32 HasMoveWithCategory(u32 battler, enum DamageCategory category)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE && GetBattleMoveCategory(moves[i]) == category)
+        if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE && !IsAiExplosionMove(moves[i]) && GetBattleMoveCategory(moves[i]) == category)
             return TRUE;
     }
     return FALSE;
@@ -2466,7 +2472,7 @@ bool32 HasMoveWithType(u32 battler, enum Type type)
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE && GetMoveType(moves[i]) == type)
+        if (moves[i] != MOVE_NONE && moves[i] != MOVE_UNAVAILABLE && !IsAiExplosionMove(moves[i]) && GetMoveType(moves[i]) == type)
             return TRUE;
     }
 

@@ -2409,6 +2409,10 @@ BattleScript_MoveEnd::
 	moveendall
 	end
 
+BattleScript_ResolveSpreadHit::
+	call BattleScript_Hit_RetFromHpUpdate
+	goto BattleScript_TryFaintMon
+
 BattleScript_EffectHit_Ret::
 	attackcanceler
 BattleScript_EffectHit_RetFromAccCheck::
@@ -2424,6 +2428,7 @@ BattleScript_Hit_RetFromAtkAnimation::
 	hitanimation BS_TARGET
 	waitstate
 	healthbarupdate BS_TARGET, MOVE_DAMAGE_HP_UPDATE
+BattleScript_Hit_RetFromHpUpdate:
 	datahpupdate BS_TARGET, MOVE_DAMAGE_HP_UPDATE
 	critmessage
 	waitmessage B_WAIT_TIME_LONG

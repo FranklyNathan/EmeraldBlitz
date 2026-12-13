@@ -2313,6 +2313,7 @@ static void DoublesHPBarReduction(void)
     if (gBattleStruct->doneDoublesSpreadHit)
         return;
 
+    bool32 usesStandardHitScript = GetMoveBattleScript(gCurrentMove) == BattleScript_EffectHit;
     for (u32 battlerDef = 0; battlerDef < gBattlersCount; battlerDef++)
     {
         if (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_NO_EFFECT
@@ -2325,6 +2326,8 @@ static void DoublesHPBarReduction(void)
         s32 dmgUpdate = min(gBattleStruct->moveDamage[battlerDef], 10000);
         BtlController_EmitHealthBarUpdate(battlerDef, B_COMM_TO_CONTROLLER, dmgUpdate);
         MarkBattlerForControllerExec(battlerDef);
+        if (usesStandardHitScript)
+            gBattleStruct->pendingSpreadHpUpdates |= 1u << battlerDef;
         if (IsOnPlayerSide(battlerDef) && dmgUpdate > 0)
             gBattleResults.playerMonWasDamaged = TRUE;
     }
@@ -2406,12 +2409,17 @@ static void PassiveDataHpUpdate(u32 battler, const u8 *nextInstr)
 
 static void MoveDamageDataHpUpdate(u32 battler, u32 scriptBattler, const u8 *nextInstr)
 {
-    if (gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT)
+    bool32 pendingSpreadHit = gBattleStruct->pendingSpreadHpUpdates & (1u << battler);
+    gBattleStruct->pendingSpreadHpUpdates &= ~(1u << battler);
+
+    if (!pendingSpreadHit && (gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT))
     {
         gBattlescriptCurrInstr = nextInstr;
         return;
     }
-    else if (DoesSubstituteBlockMove(gBattlerAttacker, battler, gCurrentMove) && gDisableStructs[battler].substituteHP)
+    else if (!pendingSpreadHit
+          && DoesSubstituteBlockMove(gBattlerAttacker, battler, gCurrentMove)
+          && gDisableStructs[battler].substituteHP)
     {
         if (gDisableStructs[battler].substituteHP >= gBattleStruct->moveDamage[battler])
         {
@@ -2436,7 +2444,7 @@ static void MoveDamageDataHpUpdate(u32 battler, u32 scriptBattler, const u8 *nex
         }
         return;
     }
-    else if (DoesDisguiseBlockMove(battler, gCurrentMove))
+    else if (!pendingSpreadHit && DoesDisguiseBlockMove(battler, gCurrentMove))
     {
         // TODO: Convert this to a proper FORM_CHANGE type.
         gBattleScripting.battler = battler;
@@ -5673,8 +5681,12 @@ static u32 GetNextTarget(u32 moveTarget, bool32 excludeCurrent)
         if (battler == gBattlerAttacker || !IsBattlerAlive(battler))
             continue;
 
+        bool32 pendingSpreadHit = gBattleStruct->pendingSpreadHpUpdates & (1u << battler);
+        if (!excludeCurrent && !pendingSpreadHit && (gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE))
+            continue;
+
         if (!(excludeCurrent && battler == gBattlerTarget)
-         && !gBattleStruct->battlerState[gBattlerAttacker].targetsDone[battler]
+         && (pendingSpreadHit || !gBattleStruct->battlerState[gBattlerAttacker].targetsDone[battler])
          && (!IsBattlerAlly(battler, gBattlerAttacker) || moveTarget == MOVE_TARGET_FOES_AND_ALLY))
             break;
     }
@@ -6664,7 +6676,7 @@ case MOVEEND_ABSORB:
             u16 moveTarget = GetBattlerMoveTargetType(gBattlerAttacker, gCurrentMove);
 
             gBattleStruct->battlerState[gBattlerAttacker].targetsDone[gBattlerTarget] = TRUE;
-            if (!(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE)
+            if ((gBattleStruct->pendingSpreadHpUpdates || !(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE))
                 && IsDoubleBattle()
                 && !gProtectStructs[gBattlerAttacker].chargingTurn
                 && (moveTarget == MOVE_TARGET_BOTH
@@ -6678,8 +6690,11 @@ case MOVEEND_ABSORB:
                     gBattleScripting.moveendState = 0;
                     MoveValuesCleanUp();
 
+                    // This hit already passed its checks and its HP bar has moved.
+                    if (gBattleStruct->pendingSpreadHpUpdates & (1u << nextTarget))
+                        BattleScriptPush(BattleScript_ResolveSpreadHit);
                     // Edge cases for moves that shouldn't repeat their own script
-                    if (moveEffect == EFFECT_EXPLOSION
+                    else if (moveEffect == EFFECT_EXPLOSION
                      || moveEffect == EFFECT_MISTY_EXPLOSION
                      || moveEffect == EFFECT_MAGNITUDE
                      || moveEffect == EFFECT_SYNCHRONOISE
