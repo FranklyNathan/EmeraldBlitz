@@ -11174,14 +11174,21 @@ static void Task_InitSketchMoveMenu(u8 taskId)
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
 
-    // Use a smaller window for the "Sketch which move?" prompt
-    sPartyMenuInternal->windowId[1] = AddWindow(&sDoWhatWithMonMsgWindowTemplate);
+    struct WindowTemplate promptWindow = sDoWhatWithMonMsgWindowTemplate;
+    struct WindowTemplate moveWindow = sMoveSelectWindowTemplate;
+    promptWindow.width -= 2;
+    moveWindow.tilemapLeft -= 2;
+    moveWindow.width += 2;
+
+    sPartyMenuInternal->windowId[1] = AddWindow(&promptWindow);
     DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[1], FALSE, 0x4F, 13);
-    AddTextPrinterParameterized(sPartyMenuInternal->windowId[1], FONT_NORMAL, gText_SketchWhichMove, 0, 1, TEXT_SKIP_DRAW, NULL);
+    u32 promptFont = GetFontIdToFit(gText_SketchWhichMove, FONT_NORMAL, 0, promptWindow.width * 8);
+    AddTextPrinterParameterized(sPartyMenuInternal->windowId[1], promptFont, gText_SketchWhichMove, 0, 1, TEXT_SKIP_DRAW, NULL);
     PutWindowTilemap(sPartyMenuInternal->windowId[1]);
     CopyWindowToVram(sPartyMenuInternal->windowId[1], COPYWIN_GFX);
 
-    sPartyMenuInternal->windowId[0] = DisplaySelectionWindow(SELECTWINDOW_MOVES);
+    sPartyMenuInternal->windowId[0] = AddWindow(&moveWindow);
+    DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[0], FALSE, 0x4F, 13);
 
     // Count the eligible moves. Decorate starts with the same 4-in-N chance as
     // every other move, and that chance doubles after each Sketch use.
