@@ -12550,19 +12550,23 @@ static void Cmd_recoverbasedonsunlight(void)
     if (gBattleMons[gBattlerAttacker].hp != gBattleMons[gBattlerAttacker].maxHP)
     {
         s32 recoverAmount = 0;
+        u32 weather = GetWeather();
+        enum Ability ability = GetBattlerAbility(gBattlerAttacker);
+        enum HoldEffect holdEffect = GetBattlerHoldEffect(gBattlerAttacker);
+        u32 attackerWeather = GetAttackerWeather(holdEffect, ability, weather);
         if (GetMoveEffect(gCurrentMove) == EFFECT_SHORE_UP)
         {
-            if (HasWeatherEffect() && gBattleWeather & B_WEATHER_SANDSTORM)
+            if (attackerWeather & B_WEATHER_SANDSTORM)
                 recoverAmount = 20 * GetNonDynamaxMaxHP(gBattlerAttacker) / 30;
             else
                 recoverAmount = GetNonDynamaxMaxHP(gBattlerAttacker) / 2;
         }
         else if (GetConfig(CONFIG_TIME_OF_DAY_HEALING_MOVES) != GEN_2)
         {
-            if (!(gBattleWeather & B_WEATHER_ANY) || !HasWeatherEffect() || GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_UTILITY_UMBRELLA)
-                recoverAmount = GetNonDynamaxMaxHP(gBattlerAttacker) / 2;
-            else if (gBattleWeather & B_WEATHER_SUN)
+            if (attackerWeather & B_WEATHER_SUN)
                 recoverAmount = 20 * GetNonDynamaxMaxHP(gBattlerAttacker) / 30;
+            else if (!(weather & B_WEATHER_ANY) || holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA)
+                recoverAmount = GetNonDynamaxMaxHP(gBattlerAttacker) / 2;
             else // not sunny weather
                 recoverAmount = GetNonDynamaxMaxHP(gBattlerAttacker) / 4;
         }
@@ -12591,17 +12595,20 @@ static void Cmd_recoverbasedonsunlight(void)
                 break;
             }
 
-            if (!(gBattleWeather & B_WEATHER_ANY) || !HasWeatherEffect() || GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_UTILITY_UMBRELLA)
-                recoverAmount = healingModifier * GetNonDynamaxMaxHP(gBattlerAttacker) / 4;
-            else if (gBattleWeather & B_WEATHER_SUN)
+            if (attackerWeather & B_WEATHER_SUN)
                 recoverAmount = healingModifier * GetNonDynamaxMaxHP(gBattlerAttacker) / 2;
+            else if (!(weather & B_WEATHER_ANY) || holdEffect == HOLD_EFFECT_UTILITY_UMBRELLA)
+                recoverAmount = healingModifier * GetNonDynamaxMaxHP(gBattlerAttacker) / 4;
             else // not sunny weather
                 recoverAmount = healingModifier * GetNonDynamaxMaxHP(gBattlerAttacker) / 8;
 
         }
 
         SetHealAmount(gBattlerAttacker, recoverAmount);
-        gBattlescriptCurrInstr = cmd->nextInstr;
+        if (ability == ABILITY_MEGA_SOL && !(weather & B_WEATHER_SUN) && GetMoveEffect(gCurrentMove) != EFFECT_SHORE_UP)
+            gBattlescriptCurrInstr = BattleScript_MegaSolHealing;
+        else
+            gBattlescriptCurrInstr = cmd->nextInstr;
     }
     else
     {
@@ -12711,7 +12718,10 @@ static bool32 CheckIfCanFireTwoTurnMoveNow(u8 battler, bool8 checkChargeTurnEffe
 
     // Certain two-turn moves may fire on the first turn in the right weather (Solar Beam, Electro Shot)
     // By default, all two-turn moves have the option of adding weather to their argument
-    if (IsBattlerWeatherAffected(battler, GetMoveTwoTurnAttackWeather(gCurrentMove)))
+    u32 moveWeather = GetMoveTwoTurnAttackWeather(gCurrentMove);
+    if (moveWeather & B_WEATHER_RAIN)
+        moveWeather |= B_WEATHER_THUNDERSTORM;
+    if (GetAttackerWeather(GetBattlerHoldEffect(battler), GetBattlerAbility(battler), GetWeather()) & moveWeather)
         return TRUE;
 
     return FALSE;
@@ -12721,10 +12731,16 @@ static void Cmd_tryfiretwoturnmovenowbyeffect(void)
 {
     CMD_ARGS(u8 battler, bool8 checkChargeTurnEffects, const u8 *jumpInstr);
 
-    if (CheckIfCanFireTwoTurnMoveNow(cmd->battler, cmd->checkChargeTurnEffects) == TRUE)
+    u32 battler = GetBattlerForBattleScript(cmd->battler);
+    if (CheckIfCanFireTwoTurnMoveNow(battler, cmd->checkChargeTurnEffects))
     {
         gBattleScripting.animTurn = 1;
-        gBattlescriptCurrInstr = cmd->jumpInstr;
+        if (cmd->jumpInstr == BattleScript_EffectHit
+         && GetBattlerAbility(battler) == ABILITY_MEGA_SOL
+         && !(GetWeather() & GetMoveTwoTurnAttackWeather(gCurrentMove)))
+            gBattlescriptCurrInstr = BattleScript_MegaSolSkipCharge;
+        else
+            gBattlescriptCurrInstr = cmd->jumpInstr;
     }
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
@@ -18177,8 +18193,8 @@ void BS_ConsumeBerry(void)
 void BS_JumpIfWeatherAffected(void)
 {
     NATIVE_ARGS(u16 flags, const u8 *jumpInstr);
-    u32 weather = cmd->flags;
-    if (IsBattlerWeatherAffected(gBattlerAttacker, weather))
+    u32 weather = GetAttackerWeather(GetBattlerHoldEffect(gBattlerAttacker), GetBattlerAbility(gBattlerAttacker), GetWeather());
+    if (weather & cmd->flags)
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

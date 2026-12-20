@@ -3045,6 +3045,12 @@ BattleScript_EffectTwoTurnsAttack::
 	jumpifholdeffect BS_ATTACKER, HOLD_EFFECT_POWER_HERB, BattleScript_TwoTurnMovesSecondPowerHerbActivates, TRUE
 	goto BattleScript_MoveEnd
 
+BattleScript_MegaSolSkipCharge::
+	attackcanceler
+	copybyte gBattlerAbility, gBattlerAttacker
+	call BattleScript_AbilityPopUp
+	goto BattleScript_HitFromAccCheck
+
 BattleScript_EffectGeomancy::
 	jumpifvolatile BS_ATTACKER, VOLATILE_MULTIPLETURNS, BattleScript_GeomancySecondTurn
 	call BattleScript_FirstChargingTurn
@@ -3801,9 +3807,17 @@ BattleScript_DefenseCurlDoStatUpAnim::
 BattleScript_EffectSoftboiled::
 	attackcanceler
 	tryhealhalfhealth BS_TARGET, BattleScript_AlreadyAtFullHp
+BattleScript_MegaSolHealing::
+	attackanimation
+	waitanimation
+	copybyte gBattlerAbility, gBattlerAttacker
+	call BattleScript_AbilityPopUp
+	goto BattleScript_PresentHealTargetUpdate
+
 BattleScript_PresentHealTarget::
 	attackanimation
 	waitanimation
+BattleScript_PresentHealTargetUpdate:
 	healthbarupdate BS_TARGET, PASSIVE_HP_UPDATE
 	datahpupdate BS_TARGET, PASSIVE_HP_UPDATE
 	printstring STRINGID_PKMNREGAINEDHEALTH

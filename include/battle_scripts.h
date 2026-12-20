@@ -27,6 +27,8 @@ extern const u8 BattleScript_VenomDrenchPrintSpAttack[];
 extern const u8 BattleScript_VenomDrenchPrintSpeed[];
 extern const u8 BattleScript_AlreadyAtFullHp[];
 extern const u8 BattleScript_PresentHealTarget[];
+extern const u8 BattleScript_MegaSolHealing[];
+extern const u8 BattleScript_MegaSolSkipCharge[];
 extern const u8 BattleScript_MoveUsedMustRecharge[];
 extern const u8 BattleScript_FaintBattler[];
 extern const u8 BattleScript_GiveExp[];

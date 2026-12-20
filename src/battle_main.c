@@ -6066,6 +6066,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, u32 move, u32 battler, enum Mo
     switch (moveEffect)
     {
     case EFFECT_WEATHER_BALL:
+        if (ability == ABILITY_MEGA_SOL)
+            return TYPE_FIRE;
         if (state == MON_IN_BATTLE)
         {
             if (HasWeatherEffect())
