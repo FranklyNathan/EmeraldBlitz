@@ -2146,18 +2146,7 @@ static const u16 sCarnivineEggMoveLearnset[] = {
 
 #if P_FAMILY_FINNEON
 static const u16 sFinneonEggMoveLearnset[] = {
-    MOVE_SWEET_KISS,
-    MOVE_CHARM,
-    MOVE_FLAIL,
-    MOVE_AQUA_TAIL,
-    MOVE_SPLASH,
-    MOVE_PSYBEAM,
-    MOVE_TICKLE,
-    MOVE_AGILITY,
-    MOVE_BRINE,
     MOVE_AURORA_BEAM,
-    MOVE_SIGNAL_BEAM,
-    MOVE_CONFUSE_RAY,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FINNEON
