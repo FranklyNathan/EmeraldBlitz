@@ -365,6 +365,10 @@ struct PlayerAvatar
     // these two are timer history arrays which [0] is the active timer for acro bike. every element is backed up to the next element upon update.
     /*0x14*/ u8 dirTimerHistory[8];
     /*0x1C*/ u8 abStartSelectTimerHistory[8];
+    u8 bikeShuppetPassDirection;
+    u8 bikeShuppetPassObject; // Object event ID plus one, or zero outside a pass.
+    bool8 bikeShuppetPassExiting;
+    struct Coords16 bikeShuppetPassExit;
 };
 
 struct Camera

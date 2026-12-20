@@ -6704,27 +6704,37 @@ static bool8 IsMetatileDirectionallyImpassable(struct ObjectEvent *objectEvent, 
 
 u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, bool32 addCoords)
 {
-    u8 i;
-    struct ObjectEvent *curObject;
-
-    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
-        return OBJECT_EVENTS_COUNT; // follower cannot collide with other objects, but they can collide with it
-
     if (addCoords)
     {
         x += objectEvent->currentCoords.x;
         y += objectEvent->currentCoords.y;
     }
 
+    return GetObjectCollisionExcept(objectEvent, x, y, OBJECT_EVENTS_COUNT);
+}
+
+u32 GetObjectCollisionExcept(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 ignoredObjectId)
+{
+    u8 i;
+    struct ObjectEvent *curObject;
+
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
+        return OBJECT_EVENTS_COUNT; // follower cannot collide with other objects, but they can collide with it
+
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         curObject = &gObjectEvents[i];
-        if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
+        if (i != ignoredObjectId && curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
          )
         {
-            // check for collision if curObject is active, not the object in question, and not exempt from collisions
-            if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
+            // Reserve the landing tile while the player is crossing Shuppet's tile.
+            bool32 reservedByPlayer = i == gPlayerAvatar.objectEventId
+                && gPlayerAvatar.bikeShuppetPassDirection != DIR_NONE
+                && gPlayerAvatar.bikeShuppetPassExit.x == x && gPlayerAvatar.bikeShuppetPassExit.y == y;
+            if (reservedByPlayer
+             || (curObject->currentCoords.x == x && curObject->currentCoords.y == y)
+             || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
             {
                 if (AreElevationsCompatible(objectEvent->currentElevation, curObject->currentElevation))
                     return i;
@@ -9782,7 +9792,8 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
 static void UpdateObjectEventSpriteVisibility(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     sprite->invisible = FALSE;
-    if (objectEvent->invisible || objectEvent->offScreen)
+    if (objectEvent->invisible || objectEvent->offScreen
+     || gPlayerAvatar.bikeShuppetPassObject == objectEvent - gObjectEvents + 1)
         sprite->invisible = TRUE;
 }
 
