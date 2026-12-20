@@ -692,13 +692,15 @@ void CB2_StartWallClock(void)
     DecompressDataWithHeaderVram(gWallClockStart_Tilemap, (u16 *)BG_SCREEN_ADDR(7));
 
     taskId = CreateTask(Task_SetClock_WaitFadeIn, 0);
-    gTasks[taskId].tHours = 10;
-    gTasks[taskId].tMinutes = 0;
-    gTasks[taskId].tMoveDir = 0;
-    gTasks[taskId].tPeriod = 0;
-    gTasks[taskId].tMoveSpeed = 0;
-    gTasks[taskId].tMinuteHandAngle = 0;
-    gTasks[taskId].tHourHandAngle = 300;
+    if (FlagGet(FLAG_SET_WALL_CLOCK))
+    {
+        InitClockWithRtc(taskId);
+    }
+    else
+    {
+        gTasks[taskId].tHours = 10;
+        gTasks[taskId].tHourHandAngle = 300;
+    }
 
     spriteId = CreateSprite(&sSpriteTemplate_MinuteHand, 120, 80, 1);
     gSprites[spriteId].sTaskId = taskId;
@@ -712,11 +714,11 @@ void CB2_StartWallClock(void)
 
     spriteId = CreateSprite(&sSpriteTemplate_PM, 120, 80, 2);
     gSprites[spriteId].sTaskId = taskId;
-    gSprites[spriteId].data[1] = 45;
+    gSprites[spriteId].data[1] = gTasks[taskId].tPeriod == PERIOD_AM ? 45 : 90;
 
     spriteId = CreateSprite(&sSpriteTemplate_AM, 120, 80, 2);
     gSprites[spriteId].sTaskId = taskId;
-    gSprites[spriteId].data[1] = 90;
+    gSprites[spriteId].data[1] = gTasks[taskId].tPeriod == PERIOD_AM ? 90 : 135;
 
     WallClockInit();
 
@@ -792,6 +794,13 @@ static void Task_SetClock_WaitFadeIn(u8 taskId)
 
 static void Task_SetClock_HandleInput(u8 taskId)
 {
+    if (JOY_NEW(B_BUTTON) && FlagGet(FLAG_SET_WALL_CLOCK))
+    {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_SetClock_Exit;
+        return;
+    }
+
     if (gTasks[taskId].tMinuteHandAngle % 6)
     {
         gTasks[taskId].tMinuteHandAngle = CalcNewMinHandAngle(gTasks[taskId].tMinuteHandAngle, gTasks[taskId].tMoveDir, gTasks[taskId].tMoveSpeed);
@@ -867,7 +876,16 @@ static void Task_SetClock_HandleConfirmInput(u8 taskId)
 
 static void Task_SetClock_Confirmed(u8 taskId)
 {
-    RtcInitLocalTimeOffset(gTasks[taskId].tHours, gTasks[taskId].tMinutes);
+    if (FlagGet(FLAG_SET_WALL_CLOCK))
+    {
+        RtcCalcLocalTime();
+        RtcCalcLocalTimeOffset(gLocalTime.days, gTasks[taskId].tHours, gTasks[taskId].tMinutes, 0);
+    }
+    else
+    {
+        RtcInitLocalTimeOffset(gTasks[taskId].tHours, gTasks[taskId].tMinutes);
+    }
+    InitTimeBasedEvents();
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_SetClock_Exit;
 }

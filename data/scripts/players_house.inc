@@ -55,7 +55,7 @@ LittlerootTown_MaysHouse_2F_EventScript_WallClock::
 	end
 
 PlayersHouse_2F_EventScript_WallClock::
-	goto_if_set FLAG_SET_WALL_CLOCK, PlayersHouse_2F_EventScript_CheckWallClock
+	goto_if_set FLAG_SET_WALL_CLOCK, PlayersHouse_2F_EventScript_AdjustWallClock
 	call PlayersHouse_2F_EventScript_SetWallClock
 	delay 30
 	//setvar VAR_LITTLEROOT_INTRO_STATE, 6
@@ -134,6 +134,12 @@ PlayersHouse_2F_EventScript_CheckWallClock::
 	fadescreen FADE_TO_BLACK
 	special Special_ViewWallClock
 	waitstate
+	releaseall
+	end
+
+PlayersHouse_2F_EventScript_AdjustWallClock:
+	incrementgamestat GAME_STAT_CHECKED_CLOCK
+	call PlayersHouse_2F_EventScript_SetWallClock
 	releaseall
 	end
 
