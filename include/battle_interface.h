@@ -1,6 +1,8 @@
 #ifndef GUARD_BATTLE_INTERFACE_H
 #define GUARD_BATTLE_INTERFACE_H
 
+#define HEALTHBAR_RIGHT_EDGE_TILE 9
+
 #include "battle_controllers.h"
 
 // used for sBattlerCoords and sBattlerHealthboxCoords

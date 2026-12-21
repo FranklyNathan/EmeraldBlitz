@@ -65,7 +65,6 @@ SootopolisCity_Gym_1F_OnResume:
 	end
 
 SootopolisCity_Gym_1F_OnLoad:
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
 	special SetSootopolisGymCrackedIceMetatiles
 	goto_if_eq VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_WALLACE, SootopolisCity_Gym_1F_EventScript_End
 	goto_if_eq VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_ARCHIE, SootopolisCity_Gym_1F_EventScript_End
@@ -88,60 +87,9 @@ SootopolisCity_Gym_ArchieAppears:
 SootopolisCity_Gym_1F_EventScript_End:
 	end
 
-SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles::
-	goto_if_lt VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_StopCheckingStairs  @ All stairs ice
-	goto_if_lt VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_OpenFirstStairs
-	goto_if_lt VAR_ICE_STEP_COUNT, 67, SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs
-	setmetatile 8, 4, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 5, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs::
-	goto_if_eq VAR_SOOTOPOLIS_GYM_LAYOUT, 7, SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairsG
-	goto_if_eq VAR_SOOTOPOLIS_GYM_LAYOUT, 8, SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairsG
-	setmetatile 8, 10, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 11, METATILE_SootopolisGym_Stairs, FALSE
-	goto SootopolisCity_Gym_1F_EventScript_OpenFirstStairs
-
-SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairsG::
-	setmetatile 6, 10, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 6, 11, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 10, 10, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 10, 11, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_OpenFirstStairs::
-	setmetatile 8, 15, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 16, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_StopCheckingStairs::
-	return
-
 SootopolisCity_Gym_1F_OnFrame:
-	map_script_2 VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs
-	map_script_2 VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs
-	map_script_2 VAR_ICE_STEP_COUNT, 67, SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs
 	map_script_2 VAR_ICE_STEP_COUNT, 0, SootopolisCity_Gym_1F_EventScript_FallThroughIce
 	.2byte 0
-
-SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
-
-SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
-
-SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
 
 SootopolisCity_Gym_1F_EventScript_FallThroughIce::
 	lockall

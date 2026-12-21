@@ -309,7 +309,7 @@ void BtlController_EmitTwoReturnValues(u32 battler, u32 bufferId, u8 ret8, u32 r
 void BtlController_EmitChosenMonReturnValue(u32 battler, u32 bufferId, u8 partyId, u8 *battlePartyOrder);
 void BtlController_EmitOneReturnValue(u32 battler, u32 bufferId, u16 ret);
 void BtlController_EmitOneReturnValue_Duplicate(u32 battler, u32 bufferId, u16 ret);
-void BtlController_EmitHitAnimation(u32 battler, u32 bufferId);
+void BtlController_EmitHitAnimation(u32 battler, u32 bufferId, bool32 flashEffectiveness);
 void BtlController_EmitCantSwitch(u32 battler, u32 bufferId);
 void BtlController_EmitPlaySE(u32 battler, u32 bufferId, u16 songId);
 void BtlController_EmitPlayFanfareOrBGM(u32 battler, u32 bufferId, u16 songId, bool8 playBGM);

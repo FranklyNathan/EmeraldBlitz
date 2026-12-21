@@ -144,6 +144,26 @@ static const u16 sSpecialBattleStrings[] =
 };
 
 // code
+void BattleTv_RecordMoveEffectiveness(u16 move, bool32 superEffective, bool32 twoFoes)
+{
+    bool32 isLinkBattle = (gBattleTypeFlags & BATTLE_TYPE_LINK) != 0;
+    u8 moveSlot;
+
+    if (!isLinkBattle && (superEffective || twoFoes))
+        return;
+
+    moveSlot = GetBattlerMoveSlotId(gBattlerAttacker, move);
+    if (moveSlot >= MAX_MON_MOVES)
+    {
+        gBattleStruct->tv.side[GetBattlerSide(gBattlerAttacker)].faintCause = FNT_OTHER;
+        return;
+    }
+
+    AddMovePoints(PTS_EFFECTIVENESS, moveSlot, superEffective ? 0 : 1, 0);
+    if (!isLinkBattle && GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_HP, NULL) != 0)
+        TrySetBattleSeminarShow();
+}
+
 void BattleTv_SetDataBasedOnString(enum StringID stringId)
 {
     struct BattleTv *tvPtr;

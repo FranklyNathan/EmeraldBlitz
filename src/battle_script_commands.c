@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_tv.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
 #include "battle_gimmick.h"
@@ -2321,9 +2322,14 @@ static void DoublesHPBarReduction(void)
          || gBattleStruct->noResultString[battlerDef] != CAN_DAMAGE
          || DoesSubstituteBlockMove(gBattlerAttacker, battlerDef, gCurrentMove)
          || DoesDisguiseBlockMove(battlerDef, gCurrentMove))
+        {
+            EndHealthboxEffectivenessFlash(battlerDef);
             continue;
+        }
 
         s32 dmgUpdate = min(gBattleStruct->moveDamage[battlerDef], 10000);
+        if (dmgUpdate > 0 && (!gTestRunnerHeadless || gBattleTestRunnerState->forceMoveAnim))
+            StartHealthboxEffectivenessFlash(battlerDef);
         BtlController_EmitHealthBarUpdate(battlerDef, B_COMM_TO_CONTROLLER, dmgUpdate);
         MarkBattlerForControllerExec(battlerDef);
         if (usesStandardHitScript)
@@ -2346,6 +2352,7 @@ static void Cmd_healthbarupdate(void)
     switch (cmd->updateState)
     {
     case PASSIVE_HP_UPDATE:
+        EndHealthboxEffectivenessFlash(battler);
         BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, min(gBattleStruct->passiveHpUpdate[battler], 10000));
         MarkBattlerForControllerExec(battler);
         break;
@@ -2358,16 +2365,23 @@ static void Cmd_healthbarupdate(void)
         }
         else if (DoesSubstituteBlockMove(gBattlerAttacker, battler, gCurrentMove))
         {
+            EndHealthboxEffectivenessFlash(battler);
             PrepareStringBattle(STRINGID_SUBSTITUTEDAMAGED, battler);
         }
         else if (!(gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT)
               && !DoesDisguiseBlockMove(battler, gCurrentMove))
         {
             s32 damage = min(gBattleStruct->moveDamage[battler], 10000);
+            if (damage > 0 && (!gTestRunnerHeadless || gBattleTestRunnerState->forceMoveAnim))
+                StartHealthboxEffectivenessFlash(battler);
             BtlController_EmitHealthBarUpdate(battler, B_COMM_TO_CONTROLLER, damage);
             MarkBattlerForControllerExec(battler);
             if (IsOnPlayerSide(battler) && damage > 0)
                 gBattleResults.playerMonWasDamaged = TRUE;
+        }
+        else
+        {
+            EndHealthboxEffectivenessFlash(battler);
         }
         break;
     }
@@ -2690,36 +2704,23 @@ static void Cmd_resultmessage(void)
         switch (*moveResultFlags & ~MOVE_RESULT_MISSED)
         {
         case MOVE_RESULT_SUPER_EFFECTIVE:
-            if (IsDoubleSpreadMove())
+            if (IsDoubleSpreadMove() ? (ShouldPrintTwoFoesMessage(MOVE_RESULT_SUPER_EFFECTIVE)
+                                       || !ShouldRelyOnTwoFoesMessage(MOVE_RESULT_SUPER_EFFECTIVE)) : !gMultiHitCounter)
             {
-                if (ShouldPrintTwoFoesMessage(MOVE_RESULT_SUPER_EFFECTIVE))
-                    stringId = STRINGID_SUPEREFFECTIVETWOFOES;
-                else if (ShouldRelyOnTwoFoesMessage(MOVE_RESULT_SUPER_EFFECTIVE))
-                    stringId = 0; // Was handled or will be handled as a double string
-                else
-                    stringId = STRINGID_SUPEREFFECTIVE;
-            }
-            else if (!gMultiHitCounter)  // Don't print effectiveness on each hit in a multi hit attack
-            {
-                stringId = STRINGID_SUPEREFFECTIVE;
-            }
-            if (stringId == STRINGID_SUPEREFFECTIVE || stringId == STRINGID_SUPEREFFECTIVETWOFOES)
+                BattleTv_RecordMoveEffectiveness(gCurrentMove, TRUE, FALSE);
                 TryInitializeTrainerSlidePlayerLandsFirstSuperEffectiveHit(gBattlerTarget);
+            }
             break;
         case MOVE_RESULT_NOT_VERY_EFFECTIVE:
             if (IsDoubleSpreadMove())
             {
                 if (ShouldPrintTwoFoesMessage(MOVE_RESULT_NOT_VERY_EFFECTIVE))
-                    stringId = STRINGID_NOTVERYEFFECTIVETWOFOES;
-                else if (ShouldRelyOnTwoFoesMessage(MOVE_RESULT_NOT_VERY_EFFECTIVE))
-                    stringId = 0; // Was handled or will be handled as a double string
-                else
-                    stringId = STRINGID_NOTVERYEFFECTIVE; // Needs a string
+                    BattleTv_RecordMoveEffectiveness(gCurrentMove, FALSE, TRUE);
+                else if (!ShouldRelyOnTwoFoesMessage(MOVE_RESULT_NOT_VERY_EFFECTIVE))
+                    BattleTv_RecordMoveEffectiveness(gCurrentMove, FALSE, FALSE);
             }
             else if (!gMultiHitCounter)
-            {
-                stringId = STRINGID_NOTVERYEFFECTIVE;
-            }
+                BattleTv_RecordMoveEffectiveness(gCurrentMove, FALSE, FALSE);
             break;
         case MOVE_RESULT_ONE_HIT_KO:
             stringId = STRINGID_ONEHITKO;
@@ -6205,6 +6206,9 @@ static void Cmd_moveend(void)
         switch (gBattleScripting.moveendState)
         {
         case MOVEEND_SET_VALUES:
+            // Clear a hit tint if the move ended without starting an HP drain.
+            for (i = 0; i < gBattlersCount; i++)
+                EndHealthboxEffectivenessFlash(i);
             gBattleScripting.savedDmg += gBattleStruct->moveDamage[gBattlerTarget];
             gBattleStruct->eventState.moveEndBattler = 0;
             gBattleScripting.moveendState++;
@@ -8629,6 +8633,14 @@ static void Cmd_yesnoboxstoplearningmove(void)
     }
 }
 
+static bool32 ShouldFlashEffectivenessOnHit(u32 battler)
+{
+    return gBattleStruct->moveDamage[battler] > 0
+        && gBattleStruct->passiveHpUpdate[battler] <= 0
+        && !DoesSubstituteBlockMove(gBattlerAttacker, battler, gCurrentMove)
+        && !DoesDisguiseBlockMove(battler, gCurrentMove);
+}
+
 // TODO: passive damage hit anim for sub
 static void Cmd_hitanimation(void)
 {
@@ -8644,7 +8656,8 @@ static void Cmd_hitanimation(void)
              || !(DoesSubstituteBlockMove(gBattlerAttacker, battler, gCurrentMove))
              || gDisableStructs[battler].substituteHP == 0)
             {
-                BtlController_EmitHitAnimation(battler, B_COMM_TO_CONTROLLER);
+                BtlController_EmitHitAnimation(battler, B_COMM_TO_CONTROLLER,
+                                               cmd->battler == BS_TARGET && ShouldFlashEffectivenessOnHit(battler));
                 MarkBattlerForControllerExec(battler);
             }
         }
@@ -8661,7 +8674,7 @@ static void Cmd_hitanimation(void)
             if (!(DoesSubstituteBlockMove(gBattlerAttacker, battlerDef, gCurrentMove))
              || gDisableStructs[battlerDef].substituteHP == 0)
             {
-                BtlController_EmitHitAnimation(battlerDef, B_COMM_TO_CONTROLLER);
+                BtlController_EmitHitAnimation(battlerDef, B_COMM_TO_CONTROLLER, ShouldFlashEffectivenessOnHit(battlerDef));
                 MarkBattlerForControllerExec(battlerDef);
             }
         }

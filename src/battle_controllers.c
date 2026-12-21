@@ -1231,10 +1231,10 @@ void BtlController_EmitOneReturnValue_Duplicate(u32 battler, u32 bufferId, u16 r
     PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, 4);
 }
 
-void BtlController_EmitHitAnimation(u32 battler, u32 bufferId)
+void BtlController_EmitHitAnimation(u32 battler, u32 bufferId, bool32 flashEffectiveness)
 {
     gBattleResources->transferBuffer[0] = CONTROLLER_HITANIMATION;
-    gBattleResources->transferBuffer[1] = CONTROLLER_HITANIMATION;
+    gBattleResources->transferBuffer[1] = flashEffectiveness;
     gBattleResources->transferBuffer[2] = CONTROLLER_HITANIMATION;
     gBattleResources->transferBuffer[3] = CONTROLLER_HITANIMATION;
     PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, 4);
@@ -2120,6 +2120,7 @@ void Controller_WaitForHealthBar(u32 battler)
     }
     else
     {
+        EndHealthboxEffectivenessFlash(battler);
         if (IsOnPlayerSide(battler))
             HandleLowHpMusicChange(GetBattlerMon(battler), battler);
         BtlController_Complete(battler);
@@ -2669,6 +2670,8 @@ void BtlController_HandleHitAnimation(u32 battler)
         gDoingBattleAnim = TRUE;
         gSprites[gBattlerSpriteIds[battler]].data[1] = 0;
         DoHitAnimHealthboxEffect(battler);
+        if (gBattleResources->bufferA[battler][1] == TRUE)
+            StartHealthboxEffectivenessFlash(battler);
         gBattlerControllerFuncs[battler] = Controller_HitAnimation;
     }
 }

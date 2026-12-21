@@ -5,6 +5,8 @@
 #include "graphics.h"
 #include "main.h"
 #include "m4a.h"
+#include "palette.h"
+#include "constants/rgb.h"
 #include "pokeball.h"
 #include "pokemon.h"
 #include "sound.h"
@@ -1564,6 +1566,85 @@ static void SpriteCB_HealthboxSlideIn(struct Sprite *sprite)
 #undef sSpeedX
 #undef sSpeedY
 #undef sDelayTimer
+
+#define TAG_HEALTHBOX_FLASH_PAL 0xD640
+
+static u8 sHealthboxFlashOrigPalNum[MAX_BATTLERS_COUNT];
+
+static u16 TintHealthboxColor(u16 color, u16 target)
+{
+    s32 r = color & 0x1F;
+    s32 g = (color >> 5) & 0x1F;
+    s32 b = (color >> 10) & 0x1F;
+
+    r += ((target & 0x1F) - r) * 3 / 4;
+    g += (((target >> 5) & 0x1F) - g) * 3 / 4;
+    b += (((target >> 10) & 0x1F) - b) * 3 / 4;
+    return r | (g << 5) | (b << 10);
+}
+
+void StartHealthboxEffectivenessFlash(u8 battler)
+{
+    u16 moveResult = gBattleStruct->moveResultFlags[battler];
+    u16 colors[16];
+    u16 flashTarget;
+    u8 healthboxSpriteId = gHealthboxSpriteIds[battler];
+    u8 healthbarSpriteId;
+    u8 origPalNum;
+    u8 tempPalNum;
+    u16 tag = TAG_HEALTHBOX_FLASH_PAL + battler;
+    struct SpritePalette pal = {colors, tag};
+
+    if (moveResult & MOVE_RESULT_NO_EFFECT)
+        return;
+    if (moveResult & MOVE_RESULT_SUPER_EFFECTIVE)
+        flashTarget = RGB(27, 13, 13);
+    else if (moveResult & MOVE_RESULT_NOT_VERY_EFFECTIVE)
+        flashTarget = RGB(7, 15, 24);
+    else
+        return;
+
+    if (healthboxSpriteId >= MAX_SPRITES || !gSprites[healthboxSpriteId].inUse
+     || IndexOfSpritePaletteTag(tag) != 0xFF)
+        return;
+    healthbarSpriteId = gSprites[healthboxSpriteId].data[5];
+    if (healthbarSpriteId >= MAX_SPRITES || !gSprites[healthbarSpriteId].inUse)
+        return;
+
+    origPalNum = gSprites[healthbarSpriteId].oam.paletteNum;
+    CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(origPalNum)], colors, sizeof(colors));
+    // Palette index 2 draws the white HP outline, including both end caps.
+    colors[2] = TintHealthboxColor(colors[2], flashTarget);
+
+    tempPalNum = LoadSpritePalette(&pal);
+    if (tempPalNum != 0xFF)
+    {
+        sHealthboxFlashOrigPalNum[battler] = origPalNum;
+        gSprites[healthbarSpriteId].oam.paletteNum = tempPalNum;
+    }
+}
+
+void EndHealthboxEffectivenessFlash(u8 battler)
+{
+    u16 tag = TAG_HEALTHBOX_FLASH_PAL + battler;
+    u8 tempPalNum = IndexOfSpritePaletteTag(tag);
+    u8 healthboxSpriteId;
+    u8 healthbarSpriteId;
+
+    if (tempPalNum == 0xFF)
+        return;
+
+    healthboxSpriteId = gHealthboxSpriteIds[battler];
+    if (healthboxSpriteId < MAX_SPRITES && gSprites[healthboxSpriteId].inUse)
+    {
+        healthbarSpriteId = gSprites[healthboxSpriteId].data[5];
+        if (healthbarSpriteId < MAX_SPRITES
+         && gSprites[healthbarSpriteId].inUse
+         && gSprites[healthbarSpriteId].oam.paletteNum == tempPalNum)
+            gSprites[healthbarSpriteId].oam.paletteNum = sHealthboxFlashOrigPalNum[battler];
+    }
+    FreeSpritePaletteByTag(tag);
+}
 
 void DoHitAnimHealthboxEffect(u8 battler)
 {

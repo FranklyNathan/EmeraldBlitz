@@ -338,8 +338,25 @@ static const struct SpriteTemplate sHealthbarSpriteTemplates[MAX_BATTLERS_COUNT]
     }
 };
 
+// Draw the two right-edge pixels with the bar palette instead of the box palette.
+// In 4bpp, the low nibble is the leftmost pixel and palette index 2 is white.
+static const u32 sHealthbarRightEdgeGfx[8] = {
+    [3] = 2,
+    [4] = 2,
+};
+
+#define HEALTHBAR_RIGHT_EDGE_SUBSPRITE  \
+    {                                   \
+        .x = 48,                        \
+        .y = 0,                         \
+        .shape = SPRITE_SHAPE(8x8),      \
+        .size = SPRITE_SIZE(8x8),        \
+        .tileOffset = HEALTHBAR_RIGHT_EDGE_TILE, \
+        .priority = 1                   \
+    }
+
 /*  v-- Origin
-[0  +  ][1     ]   64x8
+[0  +  ][1     ][]   64x8 + right edge
 */
 static const struct Subsprite sHealthBar_Subsprites_Player[] =
 {
@@ -358,7 +375,8 @@ static const struct Subsprite sHealthBar_Subsprites_Player[] =
         .size = SPRITE_SIZE(32x8),
         .tileOffset = 4,
         .priority = 1
-    }
+    },
+    HEALTHBAR_RIGHT_EDGE_SUBSPRITE,
 };
 
 /*       v-- Origin
@@ -390,8 +408,11 @@ static const struct Subsprite sHealthBar_Subsprites_Opponent[] =
         .size = SPRITE_SIZE(8x8),
         .tileOffset = 8,
         .priority = 1
-    }
+    },
+    HEALTHBAR_RIGHT_EDGE_SUBSPRITE,
 };
+
+#undef HEALTHBAR_RIGHT_EDGE_SUBSPRITE
 
 static const struct SubspriteTable sHealthBar_SubspriteTables[] =
 {
@@ -721,6 +742,9 @@ u8 CreateBattlerHealthboxSprites(u8 battler)
     healthBarSpritePtr->oam.priority = 1;
 
     CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_1), (void *)(OBJ_VRAM0 + healthBarSpritePtr->oam.tileNum * TILE_SIZE_4BPP), 64);
+    CpuCopy32(sHealthbarRightEdgeGfx,
+              (void *)(OBJ_VRAM0 + (healthBarSpritePtr->oam.tileNum + HEALTHBAR_RIGHT_EDGE_TILE) * TILE_SIZE_4BPP),
+              sizeof(sHealthbarRightEdgeGfx));
 
     gSprites[healthboxLeftSpriteId].hMain_HealthBarSpriteId = healthbarSpriteId;
     gSprites[healthboxLeftSpriteId].hMain_Battler = battler;
