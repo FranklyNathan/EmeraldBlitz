@@ -11205,6 +11205,75 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #endif //P_FAMILY_FARFETCHD
 
 #if P_FAMILY_DODUO
+    [SPECIES_DODUNO] =
+    {
+        .baseHP        = 35,
+        .baseAttack    = 50,
+        .baseDefense   = 35,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 25,
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_FLYING),
+        .catchRate = 190,
+        .expYield = 52,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FLYING),
+        .abilities = { ABILITY_RUN_AWAY, ABILITY_EARLY_BIRD, ABILITY_TANGLED_FEET },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Doduno"),
+        .cryId = CRY_DODUO,
+        .natDexNum = NATIONAL_DEX_DODUNO,
+        .categoryName = _("One Head"),
+        .height = 7,
+        .weight = 150,
+        .description = COMPOUND_STRING(
+            "This rare Pokémon has only one head.\n"
+            "It runs clumsily but with great spirit,\n"
+            "practicing for the day it will grow a\n"
+            "second head and become a Doduo."),
+        .pokemonScale = 256,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Doduno,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Doduno,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 6,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_Doduno,
+        .shinyPalette = gMonShinyPalette_Doduno,
+        .iconSprite = gMonIcon_Doduno,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 10, SHADOW_SIZE_S)
+        FOOTPRINT(Doduno)
+        OVERWORLD(
+            sPicTable_Doduno,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Doduno,
+            gShinyOverworldPalette_Doduno
+        )
+        .levelUpLearnset = sDoduoLevelUpLearnset,
+        .teachableLearnset = sDoduoTeachableLearnset,
+        .eggMoveLearnset = sDoduoEggMoveLearnset,
+        .evolutions = EVOLUTION({EVO_LEVEL, 10, SPECIES_DODUO}),
+    },
+
     [SPECIES_DODUO] =
     {
         .baseHP        = 35,

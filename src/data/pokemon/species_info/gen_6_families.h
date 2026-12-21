@@ -7435,76 +7435,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     },
 #endif //P_FAMILY_HOOPA
 
-#if P_FAMILY_VOLCANION
-    [SPECIES_VOLCANION] =
-    {
-        .baseHP        = 80,
-        .baseAttack    = 110,
-        .baseDefense   = 120,
-        .baseSpeed     = 70,
-        .baseSpAttack  = 130,
-        .baseSpDefense = 90,
-        .types = MON_TYPES(TYPE_FIRE, TYPE_WATER),
-        .catchRate = 3,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 300 : 270,
-        .evYield_SpAttack = 3,
-        .genderRatio = MON_GENDERLESS,
-        .eggCycles = 120,
-        .friendship = 100,
-        .growthRate = GROWTH_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_WATER_ABSORB, ABILITY_NONE, ABILITY_NONE },
-        .bodyColor = BODY_COLOR_BROWN,
-        .speciesName = _("Volcanion"),
-        .cryId = CRY_VOLCANION,
-        .natDexNum = NATIONAL_DEX_VOLCANION,
-        .categoryName = _("Steam"),
-        .height = 17,
-        .weight = 1950,
-        .description = COMPOUND_STRING(
-            "It lets out billows of steam from the arms\n"
-            "on its back and disappears into the dense\n"
-            "fog. It's said to live in mountains where\n"
-            "humans do not tread."),
-        .pokemonScale = 259,
-        .pokemonOffset = 0,
-        .trainerScale = 290,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_Volcanion,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
-        .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 45),
-            ANIMCMD_FRAME(0, 10),
-        ),
-        .frontAnimId = ANIM_V_SHAKE_TWICE,
-        .backPic = gMonBackPic_Volcanion,
-        .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 3,
-        .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
-        .palette = gMonPalette_Volcanion,
-        .shinyPalette = gMonShinyPalette_Volcanion,
-        .iconSprite = gMonIcon_Volcanion,
-        .iconPalIndex = 0,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 12, SHADOW_SIZE_XL_BATTLE_ONLY)
-        FOOTPRINT(Volcanion)
-        OVERWORLD(
-            sPicTable_Volcanion,
-            SIZE_32x32,
-            SHADOW_SIZE_M,
-            TRACKS_FOOT,
-            sAnimTable_Following,
-            gOverworldPalette_Volcanion,
-            gShinyOverworldPalette_Volcanion
-        )
-        .isMythical = TRUE,
-        .isFrontierBanned = TRUE,
-        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
-        .levelUpLearnset = sVolcanionLevelUpLearnset,
-        .teachableLearnset = sVolcanionTeachableLearnset,
-    },
-#endif //P_FAMILY_VOLCANION
+// P_FAMILY_VOLCANION slot repurposed as SPECIES_DODUNO (see gen_1_families.h)
 
 #ifdef __INTELLISENSE__
 };

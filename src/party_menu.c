@@ -3613,6 +3613,8 @@ static bool8 PartyMonCanEvolve(u16 species, u8 level)
          || species == SPECIES_TYRUNT
          || species == SPECIES_ARCHEN
          || species == SPECIES_ANORITH
+         || species == SPECIES_OMANYTE
+         || species == SPECIES_KABUTO
          || species == SPECIES_WAILMER
          //|| species == SPECIES_PONYTA_GALAR
         )) || (VarGet(VAR_BADGE_COUNT) >= 2 && (
@@ -3650,6 +3652,7 @@ static bool8 PartyMonCanEvolve(u16 species, u8 level)
          || species == SPECIES_LOTAD
          || species == SPECIES_BLIPBUG
          || species == SPECIES_CHIMCHAR
+         || species == SPECIES_DODUNO
          || species == SPECIES_PICHU
          || species == SPECIES_CLEFFA
          || species == SPECIES_IGGLYBUFF

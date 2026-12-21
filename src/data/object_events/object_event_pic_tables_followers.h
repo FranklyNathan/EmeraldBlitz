@@ -5076,11 +5076,11 @@ static const struct SpriteFrameImage sPicTable_HoopaUnbound[] = {
 };
 #endif //P_FAMILY_HOOPA
 
-#if P_FAMILY_VOLCANION
-static const struct SpriteFrameImage sPicTable_Volcanion[] = {
-    overworld_ascending_frames(gObjectEventPic_Volcanion, 4, 4),
+#if P_FAMILY_DODUO
+static const struct SpriteFrameImage sPicTable_Doduno[] = {
+    overworld_ascending_frames(gObjectEventPic_Doduno, 4, 4),
 };
-#endif //P_FAMILY_VOLCANION
+#endif //P_FAMILY_DODUO
 
 #if P_FAMILY_ROWLET
 static const struct SpriteFrameImage sPicTable_Rowlet[] = {

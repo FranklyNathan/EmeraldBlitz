@@ -21382,23 +21382,23 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_HOOPA
 
-#if P_FAMILY_VOLCANION
-    const u32 gMonFrontPic_Volcanion[] = INCBIN_U32("graphics/pokemon/volcanion/anim_front.4bpp.smol");
-    const u16 gMonPalette_Volcanion[] = INCBIN_U16("graphics/pokemon/volcanion/normal.gbapal");
-    const u32 gMonBackPic_Volcanion[] = INCBIN_U32("graphics/pokemon/volcanion/back.4bpp.smol");
-    const u16 gMonShinyPalette_Volcanion[] = INCBIN_U16("graphics/pokemon/volcanion/shiny.gbapal");
-    const u8 gMonIcon_Volcanion[] = INCBIN_U8("graphics/pokemon/volcanion/icon.4bpp");
+#if P_FAMILY_DODUO
+    const u32 gMonFrontPic_Doduno[] = INCBIN_U32("graphics/pokemon/doduno/anim_front.4bpp.smol");
+    const u16 gMonPalette_Doduno[] = INCBIN_U16("graphics/pokemon/doduno/normal.gbapal");
+    const u32 gMonBackPic_Doduno[] = INCBIN_U32("graphics/pokemon/doduno/back.4bpp.smol");
+    const u16 gMonShinyPalette_Doduno[] = INCBIN_U16("graphics/pokemon/doduno/shiny.gbapal");
+    const u8 gMonIcon_Doduno[] = INCBIN_U8("graphics/pokemon/doduno/icon.4bpp");
 #if P_FOOTPRINTS
-    const u8 gMonFootprint_Volcanion[] = INCBIN_U8("graphics/pokemon/volcanion/footprint.1bpp");
+    const u8 gMonFootprint_Doduno[] = INCBIN_U8("graphics/pokemon/doduo/footprint.1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_Volcanion[] = INCBIN_COMP("graphics/pokemon/volcanion/overworld.4bpp");
+    const u32 gObjectEventPic_Doduno[] = INCBIN_COMP("graphics/pokemon/doduno/overworld.4bpp");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    const u16 gOverworldPalette_Volcanion[] = INCBIN_U16("graphics/pokemon/volcanion/overworld_normal.gbapal");
-    const u16 gShinyOverworldPalette_Volcanion[] = INCBIN_U16("graphics/pokemon/volcanion/overworld_shiny.gbapal");
+    const u16 gOverworldPalette_Doduno[] = INCBIN_U16("graphics/pokemon/doduno/overworld_normal.gbapal");
+    const u16 gShinyOverworldPalette_Doduno[] = INCBIN_U16("graphics/pokemon/doduno/overworld_shiny.gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
-#endif //P_FAMILY_VOLCANION
+#endif //P_FAMILY_DODUO
 
 #if P_FAMILY_ROWLET
     const u32 gMonFrontPic_Rowlet[] = INCBIN_U32("graphics/pokemon/rowlet/anim_front.4bpp.smol");

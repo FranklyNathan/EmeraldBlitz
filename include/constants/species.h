@@ -761,7 +761,7 @@
 #define SPECIES_DIANCIE                                 719
 #define SPECIES_HOOPA                                   SPECIES_HOOPA_CONFINED
 #define SPECIES_HOOPA_CONFINED                          720
-#define SPECIES_VOLCANION                               721
+#define SPECIES_DODUNO                                  721
 #define SPECIES_ROWLET                                  722
 #define SPECIES_DARTRIX                                 723
 #define SPECIES_DECIDUEYE                               724
