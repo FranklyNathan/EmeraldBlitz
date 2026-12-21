@@ -803,6 +803,7 @@ struct BattleStruct
     u8 padding3:4;
     u8 spreadStatDrops[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS][3];
     u8 spreadStatDropMessageCount;
+    u8 koMeterAttackerPlusOne[MAX_BATTLERS_COUNT];
 };
 
 struct AiBattleData

@@ -2016,6 +2016,164 @@ static void UpdateLeftNoOfBallsTextOnHealthbox(u8 healthboxSpriteId)
     RemoveWindowOnHealthbox(windowId);
 }
 
+enum
+{
+    KO_METER_PIPS = 10,
+    KO_METER_MAX = 30,
+    KO_METER_PIP_WIDTH = 5,
+    KO_METER_PIP_STRIDE = KO_METER_PIP_WIDTH + 1,
+};
+
+#define TAG_KO_METER_PALETTE 0xD644
+
+static void SpriteCB_KoMeter(struct Sprite *sprite)
+{
+    const struct Sprite *healthbox = &gSprites[sprite->data[0]];
+
+    if (!healthbox->inUse || healthbox->oam.tileNum != sprite->data[1]
+     || healthbox->hMain_Battler != sprite->data[2])
+    {
+        DestroySprite(sprite);
+        FreeSpritePaletteByTag(TAG_KO_METER_PALETTE);
+        return;
+    }
+
+    sprite->x = healthbox->x;
+    sprite->y = healthbox->y + 16;
+    sprite->x2 = healthbox->x2;
+    sprite->y2 = healthbox->y2;
+    sprite->coordOffsetEnabled = healthbox->coordOffsetEnabled;
+    // Battle animations move the healthbox in front of their background layers.
+    sprite->oam.priority = healthbox->oam.priority;
+    sprite->invisible = healthbox->invisible;
+}
+
+static const struct SpriteTemplate sKoMeterTemplate =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_KO_METER_PALETTE,
+    .oam = &sOamData_Healthbar,
+    .anims = gDummySpriteAnimTable,
+    .images = (const struct SpriteFrameImage[]){{.size = 8 * TILE_SIZE_4BPP}},
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_KoMeter,
+};
+
+static struct Sprite *GetKoMeterSprite(u8 healthboxId, bool32 create)
+{
+    static const u16 colors[16] = {
+        [1] = RGB(8, 25, 31), [2] = RGB(31, 17, 5), [3] = RGB(23, 12, 31),
+        [4] = RGB(5, 17, 24), [5] = RGB(20, 9, 2), [6] = RGB(14, 6, 21),
+    };
+    static const struct SpritePalette palette = {colors, TAG_KO_METER_PALETTE};
+    static const struct Subsprite halves[] = {
+        {.x = 0,  .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 0},
+        {.x = 32, .shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .tileOffset = 4},
+    };
+    static const struct SubspriteTable table = {ARRAY_COUNT(halves), halves};
+
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].template == &sKoMeterTemplate && gSprites[i].data[0] == healthboxId)
+            return &gSprites[i];
+
+    if (!create || LoadSpritePalette(&palette) == 0xFF)
+        return NULL;
+
+    u8 id = CreateSprite(&sKoMeterTemplate, 0, 0, 0);
+    if (id == MAX_SPRITES)
+    {
+        FreeSpritePaletteByTag(TAG_KO_METER_PALETTE);
+        return NULL;
+    }
+
+    struct Sprite *sprite = &gSprites[id];
+    sprite->data[0] = healthboxId;
+    sprite->data[1] = gSprites[healthboxId].oam.tileNum;
+    sprite->data[2] = gSprites[healthboxId].hMain_Battler;
+    sprite->animBeginning = FALSE;
+    sprite->animPaused = TRUE;
+    SetSubspriteTables(sprite, &table);
+    sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    SpriteCB_KoMeter(sprite);
+    return sprite;
+}
+
+static void DrawHealthboxKoMeter(u8 spriteId, u32 count, u32 revealWidth)
+{
+    u32 tiles[8][8] = {0};
+    struct Sprite *sprite = GetKoMeterSprite(spriteId, count != 0);
+
+    if (sprite == NULL)
+        return;
+
+    count = min(count, KO_METER_MAX);
+    for (u32 x = 0; x < KO_METER_PIPS * KO_METER_PIP_STRIDE - 1; x++)
+    {
+        u32 pip = (x + 1) / KO_METER_PIP_STRIDE;
+        bool32 divider = (x + 1) % KO_METER_PIP_STRIDE == 0;
+        u32 step = divider ? 0 : x % KO_METER_PIP_STRIDE + (pip != 0);
+        u32 displayedCount = count;
+
+        if (count != 0 && pip == (count - 1) % KO_METER_PIPS && step >= revealWidth)
+            displayedCount--;
+        if (displayedCount <= pip)
+            continue;
+
+        u32 tier = (displayedCount - 1 - pip) / KO_METER_PIPS;
+        u32 color = 1 + tier + (divider ? 3 : 0);
+        u32 pixel = color << ((x % 8) * 4);
+        tiles[x / 8][3] |= pixel;
+        tiles[x / 8][4] |= pixel;
+    }
+
+    CpuCopy32(tiles, (void *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), sizeof(tiles));
+}
+
+static void Task_AnimateHealthboxKoMeter(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 battler = data[0];
+    u8 spriteId = data[1];
+
+    if (gHealthboxSpriteIds[battler] != spriteId || !gSprites[spriteId].inUse
+     || gBattlerPartyIndexes[battler] != data[2])
+    {
+        DestroyTask(taskId);
+        return;
+    }
+
+    DrawHealthboxKoMeter(spriteId, data[3], ++data[4]);
+    if (data[4] == KO_METER_PIP_WIDTH + (data[3] % KO_METER_PIPS != 1))
+        DestroyTask(taskId);
+}
+
+void AnimateHealthboxKoMeter(u32 battler)
+{
+    u8 spriteId = gHealthboxSpriteIds[battler];
+    u32 count;
+    u8 taskId;
+
+    if (!IsOnPlayerSide(battler) || GetBattlerCoordsIndex(battler) != BATTLE_COORDS_SINGLES
+     || gTestRunnerHeadless || spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse)
+        return;
+
+    count = GetMonData(GetBattlerMon(battler), MON_DATA_KO_COUNT);
+    if (count == 0 || count > KO_METER_MAX)
+        return;
+
+    if (GetTaskCount() >= NUM_TASKS)
+    {
+        DrawHealthboxKoMeter(spriteId, count, KO_METER_PIP_STRIDE);
+        return;
+    }
+
+    taskId = CreateTask(Task_AnimateHealthboxKoMeter, 0);
+    gTasks[taskId].data[0] = battler;
+    gTasks[taskId].data[1] = spriteId;
+    gTasks[taskId].data[2] = gBattlerPartyIndexes[battler];
+    gTasks[taskId].data[3] = count;
+}
+
 void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elementId)
 {
     u32 battler = gSprites[healthboxSpriteId].hMain_Battler;
@@ -2044,22 +2202,7 @@ void UpdateHealthboxAttribute(u8 healthboxSpriteId, struct Pokemon *mon, u8 elem
         }
 
         if (!isDoubles && (elementId == HEALTHBOX_EXP_BAR || elementId == HEALTHBOX_ALL))
-        {
-            u16 species;
-            u32 exp, currLevelExp;
-            s32 currExpBarValue, maxExpBarValue;
-            u8 level;
-
-            LoadBattleBarGfx(3);
-            species = GetMonData(mon, MON_DATA_SPECIES);
-            level = GetMonData(mon, MON_DATA_LEVEL);
-            exp = GetMonData(mon, MON_DATA_EXP);
-            currLevelExp = gExperienceTables[gSpeciesInfo[species].growthRate][level];
-            currExpBarValue = exp - currLevelExp;
-            maxExpBarValue = gExperienceTables[gSpeciesInfo[species].growthRate][level + 1] - currLevelExp;
-            SetBattleBarStruct(battler, healthboxSpriteId, maxExpBarValue, currExpBarValue, isDoubles);
-            MoveBattleBar(battler, healthboxSpriteId, EXP_BAR, 0);
-        }
+            DrawHealthboxKoMeter(healthboxSpriteId, GetMonData(mon, MON_DATA_KO_COUNT), KO_METER_PIP_STRIDE);
         if (elementId == HEALTHBOX_NICK || elementId == HEALTHBOX_ALL)
             UpdateNickInHealthbox(healthboxSpriteId, mon);
         if (elementId == HEALTHBOX_STATUS_ICON || elementId == HEALTHBOX_ALL)
@@ -2127,7 +2270,7 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
                     B_EXPBAR_PIXELS / 8, expFraction);
     }
 
-    if (whichBar == EXP_BAR || (whichBar == HEALTH_BAR && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars))
+    if (whichBar == HEALTH_BAR && !gBattleSpritesDataPtr->battlerData[battler].hpNumbersNoBars)
         MoveBattleBarGraphically(battler, whichBar);
 
     if (currentBarValue == -1)
@@ -2139,7 +2282,7 @@ s32 MoveBattleBar(u8 battler, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
 {
     u8 array[8];
-    u8 filledPixelsCount, level;
+    u8 filledPixelsCount;
     u8 barElementId;
     u8 i;
 
@@ -2168,28 +2311,6 @@ static void MoveBattleBarGraphically(u8 battler, u8 whichBar)
             else
                 CpuCopy32(GetHealthboxElementGfxPtr(barElementId) + array[i] * 32,
                           (void *)(OBJ_VRAM0 + 64 + (i + gSprites[healthbarSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
-        }
-        break;
-    case EXP_BAR:
-        CalcBarFilledPixels(gBattleSpritesDataPtr->battleBars[battler].maxValue,
-                    gBattleSpritesDataPtr->battleBars[battler].oldValue,
-                    gBattleSpritesDataPtr->battleBars[battler].receivedValue,
-                    &gBattleSpritesDataPtr->battleBars[battler].currValue,
-                    array, B_EXPBAR_PIXELS / 8);
-        level = GetMonData(GetBattlerMon(battler), MON_DATA_LEVEL);
-        if (level >= MAX_LEVEL)
-        {
-            for (i = 0; i < 8; i++)
-                array[i] = 0;
-        }
-        for (i = 0; i < 8; i++)
-        {
-            if (i < 4)
-                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + (gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum + 0x24 + i) * TILE_SIZE_4BPP), 32);
-            else
-                CpuCopy32(GetHealthboxElementGfxPtr(HEALTHBOX_GFX_12) + array[i] * 32,
-                          (void *)(OBJ_VRAM0 + 0xB80 + (i + gSprites[gBattleSpritesDataPtr->battleBars[battler].healthboxSpriteId].oam.tileNum) * TILE_SIZE_4BPP), 32);
         }
         break;
     }

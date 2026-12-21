@@ -4405,6 +4405,7 @@ static void Cmd_tryfaintmon(void)
                     if (koCount < 0xFFFF)
                         koCount++;
                     SetMonData(GetBattlerMon(gBattlerAttacker), MON_DATA_KO_COUNT, &koCount);
+                    gBattleStruct->koMeterAttackerPlusOne[battler] = gBattlerAttacker + 1;
                 }
             }
 
@@ -4448,6 +4449,11 @@ if (GetActiveGimmick(battler) == GIMMICK_MEGA)
     }
 
     BtlController_EmitFaintAnimation(battler, B_COMM_TO_CONTROLLER);
+    if (gBattleStruct->koMeterAttackerPlusOne[battler] != 0)
+    {
+        AnimateHealthboxKoMeter(gBattleStruct->koMeterAttackerPlusOne[battler] - 1);
+        gBattleStruct->koMeterAttackerPlusOne[battler] = 0;
+    }
     MarkBattlerForControllerExec(battler);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
@@ -5593,6 +5599,7 @@ static void PlayAnimation(u32 battler, u8 animId, const u16 *argPtr, const u8 *n
      || animId == B_ANIM_MEGA_EVOLUTION
      || animId == B_ANIM_ILLUSION_OFF
      || animId == B_ANIM_FORM_CHANGE
+     || animId == B_ANIM_MEGA_REVERT
      || animId == B_ANIM_SUBSTITUTE_FADE
      || animId == B_ANIM_PRIMAL_REVERSION
      || animId == B_ANIM_ULTRA_BURST

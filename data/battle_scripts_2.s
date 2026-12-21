@@ -51,8 +51,7 @@ BattleScript_ItemRestoreHPRet:
 	clearmoveresultflags MOVE_RESULT_NO_EFFECT
 	healthbarupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
 	datahpupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
-	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
-	waitmessage B_WAIT_TIME_LONG
+	waitstate
 	return
 
 BattleScript_ItemRestoreHP::
@@ -69,8 +68,6 @@ BattleScript_ItemRestoreHPEnd:
 BattleScript_ItemRestoreHP_Party::
 	jumpifbyte CMP_EQUAL, gBattleCommunication, TRUE, BattleScript_ItemRestoreHP_SendOutRevivedBattler
 	clearmoveresultflags MOVE_RESULT_NO_EFFECT
-	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
-	waitmessage B_WAIT_TIME_LONG
 	return
 
 BattleScript_ItemRestoreHP_SendOutRevivedBattler:

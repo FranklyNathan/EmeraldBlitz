@@ -310,7 +310,7 @@ static void HandleInputChooseAction(u32 battler)
         PlaySE(SE_SELECT);
         TryHideLastUsedBall();
 
-        if (gActionSelectionCursor[battler] == 3 && (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        if (gActionSelectionCursor[battler] == 1 && (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         {
             // Open enemy party menu
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
@@ -324,20 +324,17 @@ static void HandleInputChooseAction(u32 battler)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, 0);
             break;
         case 1: // Top right
-            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_ITEM, 0);
+            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
             break;
         case 2: // Bottom left
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
-            break;
-        case 3: // Bottom right
-            BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
             break;
         }
         BtlController_Complete(battler);
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
-        if (gActionSelectionCursor[battler] & 1) // if is B_ACTION_USE_ITEM or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] == 1)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -347,7 +344,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        if (!(gActionSelectionCursor[battler] & 1)) // if is B_ACTION_USE_MOVE or B_ACTION_SWITCH
+        if (gActionSelectionCursor[battler] == 0)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -357,7 +354,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_UP))
     {
-        if (gActionSelectionCursor[battler] & 2) // if is B_ACTION_SWITCH or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] == 2)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -367,7 +364,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        if (!(gActionSelectionCursor[battler] & 2)) // if is B_ACTION_USE_MOVE or B_ACTION_USE_ITEM
+        if (gActionSelectionCursor[battler] == 0)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -397,7 +394,7 @@ static void HandleInputChooseAction(u32 battler)
             {
                 PlaySE(SE_SELECT);
                 ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-                gActionSelectionCursor[battler] = 3;
+                gActionSelectionCursor[battler] = 1;
                 ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
             }
         }
@@ -2027,6 +2024,7 @@ static void HandleChooseActionAfterDma3(u32 battler)
 
 static void PlayerHandleChooseAction(u32 battler)
 {
+    static const u8 sText_BattleMenuWild[] = _("Battle{CLEAR_TO 56}Run\nPokémon");
     extern const u8 gText_BattleMenuTrainer[];
     s32 i;
 
@@ -2036,11 +2034,13 @@ static void PlayerHandleChooseAction(u32 battler)
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         BattlePutTextOnWindow(gText_BattleMenuTrainer, B_WIN_ACTION_MENU);
     else
-        BattlePutTextOnWindow(gText_BattleMenu, B_WIN_ACTION_MENU);
+        BattlePutTextOnWindow(sText_BattleMenuWild, B_WIN_ACTION_MENU);
 
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAt(i);
 
+    if (gActionSelectionCursor[battler] >= 3)
+        gActionSelectionCursor[battler] = 0;
     TryRestoreLastUsedBall();
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);

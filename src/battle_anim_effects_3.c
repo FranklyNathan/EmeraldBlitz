@@ -2587,10 +2587,11 @@ void AnimTask_TransformMon(u8 taskId)
             SetAnimBgAttribute(2, BG_ANIM_MOSAIC, 1);
 
         gTasks[taskId].data[10] = gBattleAnimArgs[0];
+        gTasks[taskId].data[9] = gBattleAnimArgs[1];
         gTasks[taskId].data[0]++;
         break;
     case 1:
-        if (gTasks[taskId].data[2]++ > 1)
+        if (++gTasks[taskId].data[2] >= gTasks[taskId].data[9])
         {
             gTasks[taskId].data[2] = 0;
             gTasks[taskId].data[1]++;
@@ -2648,7 +2649,7 @@ void AnimTask_TransformMon(u8 taskId)
         gTasks[taskId].data[0]++;
         break;
     case 3:
-        if (gTasks[taskId].data[2]++ > 1)
+        if (++gTasks[taskId].data[2] >= gTasks[taskId].data[9])
         {
             gTasks[taskId].data[2] = 0;
             gTasks[taskId].data[1]--;

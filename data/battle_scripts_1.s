@@ -8127,8 +8127,6 @@ BattleScript_ActivateTeraformZero_End:
 
 BattleScript_QuickClawActivation::
 	flushtextbox
-	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
-	waitanimation
 	printstring STRINGID_CANACTFASTERTHANKSTO
 	waitmessage B_WAIT_TIME_LONG
 	end2
@@ -8796,7 +8794,7 @@ BattleScript_MegaEvolutionEnds::
 	setspriteignore0hp TRUE
 	call BattleScript_SwapFromSubstitute
 	undomegas BS_SCRIPTING
-	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_REVERT
 	waitanimation
 	call BattleScript_SwapToSubstitute
 	setspriteignore0hp FALSE
@@ -8807,11 +8805,10 @@ BattleScript_MegaEvolutionEnds_Ret::
 	setspriteignore0hp TRUE
 	call BattleScript_SwapFromSubstitute
 	undomegas BS_SCRIPTING
-	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
+	playanimation BS_SCRIPTING, B_ANIM_MEGA_REVERT
 	waitanimation
 	call BattleScript_SwapToSubstitute
 	setspriteignore0hp FALSE
-	pause B_WAIT_TIME_SHORT
 	return
 
 BattleScript_MoveBlockedByDynamax::
