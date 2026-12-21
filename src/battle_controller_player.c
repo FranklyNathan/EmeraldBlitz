@@ -9,6 +9,7 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
+#include "battle_util.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "bg.h"
@@ -235,6 +236,42 @@ static u32 GetNextBall(u32 ballId)
     return ballId;
 }
 
+static void HandleInputChooseAction(u32 battler);
+
+static void WaitForTauntCry(u32 battler)
+{
+    if (!IsCryPlayingOrClearCrySongs())
+    {
+        TryRestoreLastUsedBall();
+        gBattlerControllerFuncs[battler] = HandleInputChooseAction;
+    }
+}
+
+static void WaitForTauntAnimation(u32 battler)
+{
+    struct Sprite *sprite = &gSprites[gBattlerSpriteIds[battler]];
+
+    if (sprite->callback == SpriteCallbackDummy)
+        WaitForTauntCry(battler);
+}
+
+static void PlayBattleMenuTaunt(u32 battler)
+{
+    u8 spriteId = gBattlerSpriteIds[battler];
+    u16 species = GetBattlerVisualSpecies(battler);
+
+    PlayCry_Normal(species, SOUND_PAN_ATTACKER);
+    gBattlerControllerFuncs[battler] = WaitForTauntCry;
+    if (spriteId < MAX_SPRITES && gSprites[spriteId].inUse
+     && !gSprites[spriteId].invisible && !gBattleSpritesDataPtr->battlerData[battler].behindSubstitute
+     && GetTaskCount() < NUM_TASKS)
+    {
+        EndBounceEffect(battler, BOUNCE_MON);
+        BattleAnimateBackSprite(&gSprites[spriteId], species);
+        gBattlerControllerFuncs[battler] = WaitForTauntAnimation;
+    }
+}
+
 static void HandleInputChooseAction(u32 battler)
 {
     u16 itemId = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
@@ -329,12 +366,15 @@ static void HandleInputChooseAction(u32 battler)
         case 2: // Bottom left
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
             break;
+        case 3: // Bottom right
+            PlayBattleMenuTaunt(battler);
+            return;
         }
         BtlController_Complete(battler);
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
-        if (gActionSelectionCursor[battler] == 1)
+        if (gActionSelectionCursor[battler] & 1)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -344,7 +384,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        if (gActionSelectionCursor[battler] == 0)
+        if (!(gActionSelectionCursor[battler] & 1))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -354,7 +394,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_UP))
     {
-        if (gActionSelectionCursor[battler] == 2)
+        if (gActionSelectionCursor[battler] & 2)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -364,7 +404,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        if (gActionSelectionCursor[battler] == 0)
+        if (!(gActionSelectionCursor[battler] & 2))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -2024,7 +2064,7 @@ static void HandleChooseActionAfterDma3(u32 battler)
 
 static void PlayerHandleChooseAction(u32 battler)
 {
-    static const u8 sText_BattleMenuWild[] = _("Battle{CLEAR_TO 56}Run\nPokémon");
+    static const u8 sText_BattleMenuWild[] = _("Battle{CLEAR_TO 56}Run\nPokémon{CLEAR_TO 56}TAUNT");
     extern const u8 gText_BattleMenuTrainer[];
     s32 i;
 
@@ -2039,8 +2079,6 @@ static void PlayerHandleChooseAction(u32 battler)
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAt(i);
 
-    if (gActionSelectionCursor[battler] >= 3)
-        gActionSelectionCursor[battler] = 0;
     TryRestoreLastUsedBall();
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);
