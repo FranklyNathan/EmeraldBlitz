@@ -57,7 +57,7 @@
 // - MOVE_ICE_PUNCH                                    //
 // - MOVE_THUNDER_PUNCH                                //
 // - MOVE_FIRE_PUNCH                                   //
-// - MOVE_HYPER_VOICE                                  //
+// - MOVE_WEATHER_BALL                                 //
 // - MOVE_SEED_BOMB                                    //
 // - MOVE_DARK_PULSE                                   //
 // - MOVE_BUG_BUZZ                                     //
@@ -159,6 +159,7 @@ static const u16 sBulbasaurTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -178,6 +179,7 @@ static const u16 sIvysaurTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -200,6 +202,7 @@ static const u16 sVenusaurTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_BULBASAUR
@@ -230,6 +233,7 @@ static const u16 sCharmanderTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -258,6 +262,7 @@ static const u16 sCharmeleonTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -295,6 +300,7 @@ static const u16 sCharizardTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CHARMANDER
@@ -327,6 +333,7 @@ static const u16 sSquirtleTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -358,6 +365,7 @@ static const u16 sWartortleTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -395,6 +403,7 @@ static const u16 sBlastoiseTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -1123,7 +1132,6 @@ static const u16 sCleffaTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -1159,7 +1167,6 @@ static const u16 sClefairyTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -1201,7 +1208,6 @@ static const u16 sClefableTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -1244,6 +1250,7 @@ static const u16 sVulpixTeachableLearnset[] = {
     MOVE_REFLECT,
     MOVE_REST,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -1265,6 +1272,7 @@ static const u16 sNinetalesTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -1285,6 +1293,7 @@ static const u16 sVulpixAlolaTeachableLearnset[] = {
     MOVE_RAIN_DANCE,
     MOVE_REFLECT,
     MOVE_REST,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -1307,6 +1316,7 @@ static const u16 sNinetalesAlolaTeachableLearnset[] = {
     MOVE_REFLECT,
     MOVE_REST,
     MOVE_SOLAR_BEAM,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -1322,7 +1332,6 @@ static const u16 sIgglybuffTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -1354,7 +1363,6 @@ static const u16 sJigglypuffTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -1395,7 +1403,6 @@ static const u16 sWigglytuffTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -1547,6 +1554,7 @@ static const u16 sVileplumeTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -1565,6 +1573,7 @@ static const u16 sBellossomTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -1762,7 +1771,6 @@ static const u16 sMeowthTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
@@ -1792,7 +1800,6 @@ static const u16 sPersianTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
@@ -1820,7 +1827,6 @@ static const u16 sMeowthAlolaTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
@@ -1847,7 +1853,6 @@ static const u16 sPersianAlolaTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
@@ -1879,7 +1884,6 @@ static const u16 sMeowthGalarTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -1908,7 +1912,6 @@ static const u16 sPerrserkerTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
@@ -2135,7 +2138,6 @@ static const u16 sArcanineTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_PLAY_ROUGH,
@@ -2179,7 +2181,6 @@ static const u16 sArcanineHisuiTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_OVERHEAT,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -2215,6 +2216,7 @@ static const u16 sPoliwagTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -2242,6 +2244,7 @@ static const u16 sPoliwhirlTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -2275,6 +2278,7 @@ static const u16 sPoliwrathTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -2288,7 +2292,6 @@ static const u16 sPolitoedTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -2305,6 +2308,7 @@ static const u16 sPolitoedTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -2488,6 +2492,7 @@ static const u16 sBellsproutTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -2506,6 +2511,7 @@ static const u16 sWeepinbellTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -2525,6 +2531,7 @@ static const u16 sVictreebelTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_BELLSPROUT
@@ -2582,6 +2589,7 @@ static const u16 sTentacruelTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TENTACOOL
@@ -2839,6 +2847,7 @@ static const u16 sSlowpokeTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -2883,6 +2892,7 @@ static const u16 sSlowbroTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -2930,6 +2940,7 @@ static const u16 sSlowkingTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -2961,6 +2972,7 @@ static const u16 sSlowpokeGalarTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -3000,6 +3012,7 @@ static const u16 sSlowbroGalarTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -3040,6 +3053,7 @@ static const u16 sSlowkingGalarTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -3219,6 +3233,7 @@ static const u16 sSeelTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -3242,6 +3257,7 @@ static const u16 sDewgongTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SEEL
@@ -3425,6 +3441,7 @@ static const u16 sCloysterTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SHELLDER
@@ -4304,7 +4321,6 @@ static const u16 sHappinyTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
@@ -4336,7 +4352,6 @@ static const u16 sChanseyTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -4381,7 +4396,6 @@ static const u16 sBlisseyTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -4522,6 +4536,7 @@ static const u16 sHorseaTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -4544,6 +4559,7 @@ static const u16 sSeadraTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -4567,6 +4583,7 @@ static const u16 sKingdraTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -4918,7 +4935,6 @@ static const u16 sJynxTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -5017,6 +5033,7 @@ static const u16 sElectivireTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -5080,7 +5097,6 @@ static const u16 sMagmortarTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
     MOVE_OVERHEAT,
@@ -5099,6 +5115,7 @@ static const u16 sMagmortarTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -5279,7 +5296,6 @@ static const u16 sLaprasTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -5297,6 +5313,7 @@ static const u16 sLaprasTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -5312,7 +5329,6 @@ static const u16 sDittoTeachableLearnset[] = {
 static const u16 sEeveeTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -5320,6 +5336,7 @@ static const u16 sEeveeTeachableLearnset[] = {
     MOVE_REST,
     MOVE_SHADOW_BALL,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5331,7 +5348,6 @@ static const u16 sVaporeonTeachableLearnset[] = {
     MOVE_FLIP_TURN,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -5349,6 +5365,7 @@ static const u16 sVaporeonTeachableLearnset[] = {
     MOVE_TAUNT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5356,7 +5373,6 @@ static const u16 sJolteonTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -5371,6 +5387,7 @@ static const u16 sJolteonTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5380,7 +5397,6 @@ static const u16 sFlareonTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_PLAY_ROUGH,
@@ -5394,6 +5410,7 @@ static const u16 sFlareonTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5404,7 +5421,6 @@ static const u16 sEspeonTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -5417,6 +5433,7 @@ static const u16 sEspeonTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_SUNNY_DAY,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -5427,7 +5444,6 @@ static const u16 sUmbreonTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -5440,6 +5456,7 @@ static const u16 sUmbreonTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -5453,7 +5470,6 @@ static const u16 sLeafeonTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
@@ -5467,6 +5483,7 @@ static const u16 sLeafeonTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_UNAVAILABLE,
 };
@@ -5477,7 +5494,6 @@ static const u16 sGlaceonTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -5492,6 +5508,7 @@ static const u16 sGlaceonTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -5503,7 +5520,6 @@ static const u16 sSylveonTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -5515,6 +5531,7 @@ static const u16 sSylveonTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_6_CROSS_EVOS
@@ -5772,7 +5789,6 @@ static const u16 sMunchlaxTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -5814,7 +5830,6 @@ static const u16 sSnorlaxTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -5868,6 +5883,7 @@ static const u16 sArticunoTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_SUNNY_DAY,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5880,7 +5896,6 @@ static const u16 sArticunoGalarTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -5917,6 +5932,7 @@ static const u16 sZapdosTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5966,6 +5982,7 @@ static const u16 sMoltresTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STEEL_WING,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -5978,7 +5995,6 @@ static const u16 sMoltresGalarTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -6045,6 +6061,7 @@ static const u16 sDragonairTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -6093,6 +6110,7 @@ static const u16 sDragoniteTeachableLearnset[] = {
     MOVE_THUNDER_PUNCH,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DRATINI
@@ -6142,6 +6160,7 @@ static const u16 sMewtwoTeachableLearnset[] = {
     MOVE_THUNDER_PUNCH,
     MOVE_TRICK_ROOM,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -6213,6 +6232,7 @@ static const u16 sMeganiumTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -6428,7 +6448,6 @@ static const u16 sSentretTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
@@ -6462,7 +6481,6 @@ static const u16 sFurretTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
@@ -6499,7 +6517,6 @@ static const u16 sHoothootTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
     MOVE_RAIN_DANCE,
@@ -6522,7 +6539,6 @@ static const u16 sNoctowlTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
     MOVE_RAIN_DANCE,
@@ -6682,7 +6698,6 @@ static const u16 sTogepiTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -6713,7 +6728,6 @@ static const u16 sTogeticTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -6747,7 +6761,6 @@ static const u16 sTogekissTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -6902,7 +6915,6 @@ static const u16 sAzurillTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -6927,7 +6939,6 @@ static const u16 sMarillTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -6957,7 +6968,6 @@ static const u16 sAzumarillTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -7175,6 +7185,7 @@ static const u16 sSunkernTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -7193,6 +7204,7 @@ static const u16 sSunfloraTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SUNKERN
@@ -7409,7 +7421,6 @@ static const u16 sMisdreavusTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -7436,7 +7447,6 @@ static const u16 sMismagiusTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -7483,7 +7493,6 @@ static const u16 sGirafarigTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
@@ -7513,7 +7522,6 @@ static const u16 sFarigirafTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -7601,7 +7609,6 @@ static const u16 sDunsparceTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
@@ -7641,7 +7648,6 @@ static const u16 sDudunsparceTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_MUD_SHOT,
     MOVE_POISON_JAB,
@@ -7744,7 +7750,6 @@ static const u16 sSnubbullTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_METRONOME,
     MOVE_OVERHEAT,
@@ -7781,7 +7786,6 @@ static const u16 sGranbullTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
     MOVE_METRONOME,
@@ -8069,7 +8073,6 @@ static const u16 sTeddiursaTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -8102,7 +8105,6 @@ static const u16 sUrsaringTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -8137,7 +8139,6 @@ static const u16 sUrsalunaTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -8166,7 +8167,6 @@ static const u16 sUrsalunaBloodmoonTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -8479,6 +8479,7 @@ static const u16 sDelibirdTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_THIEF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DELIBIRD
@@ -8573,7 +8574,6 @@ static const u16 sHoundourTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_OVERHEAT,
@@ -8598,7 +8598,6 @@ static const u16 sHoundoomTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_OVERHEAT,
@@ -8623,7 +8622,6 @@ static const u16 sPhanpyTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
@@ -8648,7 +8646,6 @@ static const u16 sDonphanTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
@@ -8788,6 +8785,7 @@ static const u16 sRaikouTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_RAIKOU
@@ -8814,6 +8812,7 @@ static const u16 sEnteiTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_ENTEI
@@ -8844,6 +8843,7 @@ static const u16 sSuicuneTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SUICUNE
@@ -8956,7 +8956,6 @@ static const u16 sLugiaTeachableLearnset[] = {
     MOVE_GIGA_DRAIN,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -8978,6 +8977,7 @@ static const u16 sLugiaTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -8997,7 +8997,6 @@ static const u16 sHoOhTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
@@ -9016,6 +9015,7 @@ static const u16 sHoOhTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -9046,6 +9046,7 @@ static const u16 sCelebiTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TRICK_ROOM,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -9297,6 +9298,7 @@ static const u16 sSwampertTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MUDKIP
@@ -9307,7 +9309,6 @@ static const u16 sPoochyenaTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -9327,7 +9328,6 @@ static const u16 sMightyenaTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -9350,7 +9350,6 @@ static const u16 sZigzagoonTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -9379,7 +9378,6 @@ static const u16 sLinooneTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -9409,7 +9407,6 @@ static const u16 sZigzagoonGalarTeachableLearnset[] = {
     MOVE_BLIZZARD,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -9435,7 +9432,6 @@ static const u16 sLinooneGalarTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -9465,7 +9461,6 @@ static const u16 sObstagoonTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -9560,6 +9555,7 @@ static const u16 sLotadTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_THIEF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -9575,7 +9571,6 @@ static const u16 sLombreTeachableLearnset[] = {
     MOVE_GIGA_DRAIN,
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -9595,6 +9590,7 @@ static const u16 sLombreTeachableLearnset[] = {
     MOVE_THUNDER_PUNCH,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -9611,7 +9607,6 @@ static const u16 sLudicoloTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -9631,6 +9626,7 @@ static const u16 sLudicoloTeachableLearnset[] = {
     MOVE_THUNDER_PUNCH,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -9678,6 +9674,7 @@ static const u16 sNuzleafTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -9708,6 +9705,7 @@ static const u16 sShiftryTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_UNAVAILABLE,
 };
@@ -9794,6 +9792,7 @@ static const u16 sPelipperTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_WINGULL
@@ -9805,7 +9804,6 @@ static const u16 sRaltsTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -9834,7 +9832,6 @@ static const u16 sKirliaTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -9863,7 +9860,6 @@ static const u16 sGardevoirTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -9898,7 +9894,6 @@ static const u16 sGalladeTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -9979,6 +9974,7 @@ static const u16 sMasquerainTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SURSKIT
@@ -10090,7 +10086,6 @@ static const u16 sVigorothTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -10138,7 +10133,6 @@ static const u16 sSlakingTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -10246,7 +10240,6 @@ static const u16 sWhismurTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -10273,7 +10266,6 @@ static const u16 sLoudredTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -10308,7 +10300,6 @@ static const u16 sExploudTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -10460,7 +10451,6 @@ static const u16 sSkittyTeachableLearnset[] = {
     MOVE_CALM_MIND,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -10486,7 +10476,6 @@ static const u16 sDelcattyTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -10777,7 +10766,6 @@ static const u16 sManectricTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_OVERHEAT,
@@ -10913,6 +10901,7 @@ static const u16 sBudewTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -10934,6 +10923,7 @@ static const u16 sRoseliaTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -10955,6 +10945,7 @@ static const u16 sRoseradeTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -11093,7 +11084,6 @@ static const u16 sWailmerTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_PROTECT,
@@ -11107,6 +11097,7 @@ static const u16 sWailmerTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11120,7 +11111,6 @@ static const u16 sWailordTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_PROTECT,
@@ -11134,6 +11124,7 @@ static const u16 sWailordTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11218,6 +11209,7 @@ static const u16 sTorkoalTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11262,7 +11254,6 @@ static const u16 sGrumpigTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -11295,7 +11286,6 @@ static const u16 sSpindaTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_METRONOME,
@@ -11468,7 +11458,6 @@ static const u16 sSwabluTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -11496,7 +11485,6 @@ static const u16 sAltariaTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
@@ -11508,6 +11496,7 @@ static const u16 sAltariaTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SWABLU
@@ -11615,6 +11604,7 @@ static const u16 sLunatoneTeachableLearnset[] = {
     MOVE_SANDSTORM,
     MOVE_SHADOW_BALL,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11645,6 +11635,7 @@ static const u16 sSolrockTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11700,6 +11691,7 @@ static const u16 sWhiscashTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -11967,6 +11959,7 @@ static const u16 sMiloticTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FEEBAS
@@ -11994,6 +11987,7 @@ static const u16 sCastformTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CASTFORM
@@ -12215,7 +12209,6 @@ static const u16 sChinglingTeachableLearnset[] = {
     MOVE_DAZZLING_GLEAM,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
@@ -12241,7 +12234,6 @@ static const u16 sChimechoTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
@@ -12319,6 +12311,7 @@ static const u16 sSnoruntTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SHADOW_BALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -12342,6 +12335,7 @@ static const u16 sGlalieTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_TAUNT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -12368,6 +12362,7 @@ static const u16 sFroslassTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_GEN_4_CROSS_EVOS
@@ -12579,7 +12574,6 @@ static const u16 sBagonTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -12605,7 +12599,6 @@ static const u16 sShelgonTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -12637,7 +12630,6 @@ static const u16 sSalamenceTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -12860,6 +12852,7 @@ static const u16 sLatiasTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -12902,6 +12895,7 @@ static const u16 sLatiosTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -13001,7 +12995,6 @@ static const u16 sRayquazaTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -13267,7 +13260,6 @@ static const u16 sTorterraTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_MUD_SHOT,
@@ -13404,6 +13396,7 @@ static const u16 sPiplupTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -13430,6 +13423,7 @@ static const u16 sPrinplupTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -13464,6 +13458,7 @@ static const u16 sEmpoleonTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_PIPLUP
@@ -13591,7 +13586,6 @@ static const u16 sKricketuneTeachableLearnset[] = {
     MOVE_GIGA_DRAIN,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_POUNCE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -14005,6 +13999,7 @@ static const u16 sCherubiTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -14021,6 +14016,7 @@ static const u16 sCherrimTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CHERUBI
@@ -14070,6 +14066,7 @@ static const u16 sGastrodonTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SHELLOS
@@ -14094,6 +14091,7 @@ static const u16 sDrifloonTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -14118,6 +14116,7 @@ static const u16 sDrifblimTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DRIFLOON
@@ -14127,7 +14126,6 @@ static const u16 sBunearyTeachableLearnset[] = {
     MOVE_CUT,
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
@@ -14153,7 +14151,6 @@ static const u16 sLopunnyTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
@@ -14181,7 +14178,6 @@ static const u16 sGlameowTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -14205,7 +14201,6 @@ static const u16 sPuruglyTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -14331,6 +14326,7 @@ static const u16 sBronzongTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -14341,7 +14337,6 @@ static const u16 sChatotTeachableLearnset[] = {
     MOVE_AERIAL_ACE,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -14550,6 +14545,7 @@ static const u16 sHippopotasTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -14560,7 +14556,6 @@ static const u16 sHippowdonTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -14573,6 +14568,7 @@ static const u16 sHippowdonTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_HIPPOPOTAS
@@ -14782,6 +14778,7 @@ static const u16 sSnoverTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_SOLAR_BEAM,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -14812,6 +14809,7 @@ static const u16 sAbomasnowTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SNOVER
@@ -14821,7 +14819,6 @@ static const u16 sRotomTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -14958,7 +14955,6 @@ static const u16 sDialgaTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
@@ -15000,7 +14996,6 @@ static const u16 sPalkiaTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_POWER_GEM,
@@ -15099,7 +15094,6 @@ static const u16 sGiratinaTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
@@ -15163,6 +15157,7 @@ static const u16 sPhioneTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -15189,6 +15184,7 @@ static const u16 sManaphyTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -15297,7 +15293,6 @@ static const u16 sArceusTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -15672,7 +15667,6 @@ static const u16 sLillipupTeachableLearnset[] = {
     MOVE_AERIAL_ACE,
     MOVE_CRUNCH,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -15690,7 +15684,6 @@ static const u16 sHerdierTeachableLearnset[] = {
     MOVE_AERIAL_ACE,
     MOVE_CRUNCH,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -15711,7 +15704,6 @@ static const u16 sStoutlandTeachableLearnset[] = {
     MOVE_CRUNCH,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -15735,7 +15727,6 @@ static const u16 sPurrloinTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -15757,7 +15748,6 @@ static const u16 sLiepardTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -16112,6 +16102,7 @@ static const u16 sGigalithTeachableLearnset[] = {
     MOVE_SANDSTORM,
     MOVE_SOLAR_BEAM,
     MOVE_STRENGTH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_ROGGENROLA
@@ -16229,7 +16220,6 @@ static const u16 sAudinoTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -16327,7 +16317,6 @@ static const u16 sConkeldurrTeachableLearnset[] = {
 static const u16 sTympoleTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -16337,13 +16326,13 @@ static const u16 sTympoleTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SURF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
 static const u16 sPalpitoadTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -16354,6 +16343,7 @@ static const u16 sPalpitoadTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SURF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -16364,7 +16354,6 @@ static const u16 sSeismitoadTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_MUD_SHOT,
@@ -16380,6 +16369,7 @@ static const u16 sSeismitoadTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SURF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TYMPOLE
@@ -16613,6 +16603,7 @@ static const u16 sLilligantTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -16633,6 +16624,7 @@ static const u16 sLilligantHisuiTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_HISUIAN_FORMS
@@ -16902,7 +16894,6 @@ static const u16 sMaractusTeachableLearnset[] = {
     MOVE_BULLET_SEED,
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
-    MOVE_HYPER_VOICE,
     MOVE_POISON_JAB,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -16910,6 +16901,7 @@ static const u16 sMaractusTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MARACTUS
@@ -17304,7 +17296,6 @@ static const u16 sZoruaTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -17327,7 +17318,6 @@ static const u16 sZoroarkTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
     MOVE_RAIN_DANCE,
@@ -17373,7 +17363,6 @@ static const u16 sZoroarkHisuiTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -17395,7 +17384,6 @@ static const u16 sMinccinoTeachableLearnset[] = {
     MOVE_CALM_MIND,
     MOVE_DAZZLING_GLEAM,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -17416,7 +17404,6 @@ static const u16 sCinccinoTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -17622,6 +17609,7 @@ static const u16 sSwannaTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_SURF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DUCKLETT
@@ -17633,7 +17621,6 @@ static const u16 sVanilliteTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -17651,7 +17638,6 @@ static const u16 sVanillishTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -17670,7 +17656,6 @@ static const u16 sVanilluxeTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -17679,6 +17664,7 @@ static const u16 sVanilluxeTeachableLearnset[] = {
     MOVE_REST,
     MOVE_TAUNT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_VANILLITE
@@ -18750,7 +18736,6 @@ static const u16 sBraviaryHisuiTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -18867,7 +18852,6 @@ static const u16 sDeinoTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_DRAGON_PULSE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -18886,7 +18870,6 @@ static const u16 sZweilousTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_DRAGON_PULSE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -18912,7 +18895,6 @@ static const u16 sHydreigonTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -19090,6 +19072,7 @@ static const u16 sTornadusTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TORNADUS
@@ -19119,6 +19102,7 @@ static const u16 sThundurusTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -19138,7 +19122,6 @@ static const u16 sReshiramTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
@@ -19156,6 +19139,7 @@ static const u16 sReshiramTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -19175,7 +19159,6 @@ static const u16 sZekromTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -19194,6 +19177,7 @@ static const u16 sZekromTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -19225,6 +19209,7 @@ static const u16 sLandorusTeachableLearnset[] = {
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_LANDORUS
@@ -19243,7 +19228,6 @@ static const u16 sKyuremTeachableLearnset[] = {
     MOVE_HAIL,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -19260,6 +19244,7 @@ static const u16 sKyuremTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_STRENGTH,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -19308,7 +19293,6 @@ static const u16 sMeloettaTeachableLearnset[] = {
     MOVE_FLIP_TURN,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
@@ -19519,7 +19503,6 @@ static const u16 sDelphoxTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
@@ -19625,6 +19608,7 @@ static const u16 sGreninjaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_FROAKIE
@@ -19778,6 +19762,7 @@ static const u16 sVivillonTeachableLearnset[] = {
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SCATTERBUG
@@ -19790,7 +19775,6 @@ static const u16 sLitleoTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
@@ -19813,7 +19797,6 @@ static const u16 sPyroarTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
@@ -19966,7 +19949,6 @@ static const u16 sPanchamTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -19999,7 +19981,6 @@ static const u16 sPangoroTeachableLearnset[] = {
     MOVE_GIGA_DRAIN,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_POISON_JAB,
     MOVE_PROTECT,
@@ -20029,7 +20010,6 @@ static const u16 sFurfrouTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -20447,6 +20427,7 @@ static const u16 sClauncherTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -20476,6 +20457,7 @@ static const u16 sClawitzerTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CLAUNCHER
@@ -20506,7 +20488,6 @@ static const u16 sHelioliskTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
@@ -20523,6 +20504,7 @@ static const u16 sHelioliskTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_HELIOPTILE
@@ -20538,7 +20520,6 @@ static const u16 sTyruntTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -20564,7 +20545,6 @@ static const u16 sTyrantrumTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -20589,7 +20569,6 @@ static const u16 sAmauraTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -20605,6 +20584,7 @@ static const u16 sAmauraTeachableLearnset[] = {
     MOVE_SANDSTORM,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -20618,7 +20598,6 @@ static const u16 sAurorusTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -20636,6 +20615,7 @@ static const u16 sAurorusTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -20798,6 +20778,7 @@ static const u16 sGoodraTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -20851,6 +20832,7 @@ static const u16 sGoodraHisuiTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_PUNCH,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_HISUIAN_FORMS
@@ -21065,7 +21047,6 @@ static const u16 sNoibatTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -21096,7 +21077,6 @@ static const u16 sNoivernTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -21122,7 +21102,6 @@ static const u16 sXerneasTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -21151,7 +21130,6 @@ static const u16 sYveltalTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
     MOVE_RAIN_DANCE,
@@ -21176,7 +21154,6 @@ static const u16 sZygardeTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PROTECT,
     MOVE_REST,
@@ -21308,6 +21285,7 @@ static const u16 sVolcanionTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_VOLCANION
@@ -21467,7 +21445,6 @@ static const u16 sPopplioTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLIP_TURN,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -21488,7 +21465,6 @@ static const u16 sBrionneTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLIP_TURN,
     MOVE_HAIL,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -21512,7 +21488,6 @@ static const u16 sPrimarinaTeachableLearnset[] = {
     MOVE_FLIP_TURN,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -21528,6 +21503,7 @@ static const u16 sPrimarinaTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_POPPLIO
@@ -21541,7 +21517,6 @@ static const u16 sPikipekTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_REST,
     MOVE_ROCK_SMASH,
@@ -21559,7 +21534,6 @@ static const u16 sTrumbeakTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_FACADE,
     MOVE_FLY,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_REST,
     MOVE_ROCK_SMASH,
@@ -21579,7 +21553,6 @@ static const u16 sToucannonTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
     MOVE_REST,
@@ -21820,7 +21793,6 @@ static const u16 sRockruffTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -21840,7 +21812,6 @@ static const u16 sLycanrocMiddayTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -21862,7 +21833,6 @@ static const u16 sLycanrocMidnightTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -21885,7 +21855,6 @@ static const u16 sLycanrocDuskTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -22059,6 +22028,7 @@ static const u16 sFomantisTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_UNAVAILABLE,
 };
@@ -22078,6 +22048,7 @@ static const u16 sLurantisTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_UNAVAILABLE,
 };
@@ -22111,6 +22082,7 @@ static const u16 sShiinoticTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_MORELULL
@@ -22142,7 +22114,6 @@ static const u16 sSalazzleTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_POISON_JAB,
@@ -22289,7 +22260,6 @@ static const u16 sOranguruTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_PSYCHIC,
@@ -22479,7 +22449,6 @@ static const u16 sSilvallyTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_PROTECT,
@@ -22562,7 +22531,6 @@ static const u16 sTurtonatorTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
@@ -22666,7 +22634,6 @@ static const u16 sDrampaTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -22771,7 +22738,6 @@ static const u16 sKommoOTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_IRON_TAIL,
     MOVE_POISON_JAB,
@@ -22801,7 +22767,6 @@ static const u16 sTapuKokoTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -22912,7 +22877,6 @@ static const u16 sSolgaleoTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
@@ -23119,7 +23083,6 @@ static const u16 sNecrozmaTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -23373,7 +23336,6 @@ static const u16 sRillaboomTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
     MOVE_REST,
@@ -23414,6 +23376,7 @@ static const u16 sRabootTeachableLearnset[] = {
     MOVE_REST,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -23433,6 +23396,7 @@ static const u16 sCinderaceTeachableLearnset[] = {
     MOVE_SHADOW_BALL,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -23451,6 +23415,7 @@ static const u16 sSobbleTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -23466,6 +23431,7 @@ static const u16 sDrizzileTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -23493,6 +23459,7 @@ static const u16 sInteleonTeachableLearnset[] = {
     MOVE_TAUNT,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SOBBLE
@@ -23503,7 +23470,6 @@ static const u16 sSkwovetTeachableLearnset[] = {
     MOVE_CRUNCH,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -23522,7 +23488,6 @@ static const u16 sGreedentTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -23676,7 +23641,6 @@ static const u16 sGossifleurTeachableLearnset[] = {
     MOVE_BULLET_SEED,
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_REST,
@@ -23690,13 +23654,13 @@ static const u16 sEldegossTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_PROTECT,
     MOVE_REST,
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_GOSSIFLEUR
@@ -23788,7 +23752,6 @@ static const u16 sBoltundTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
     MOVE_REST,
@@ -23999,6 +23962,7 @@ static const u16 sCramorantTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_THIEF,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CRAMORANT
@@ -24057,7 +24021,6 @@ static const u16 sToxtricityAmpedTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_METRONOME,
     MOVE_POISON_JAB,
     MOVE_PROTECT,
@@ -24079,7 +24042,6 @@ static const u16 sToxtricityLowKeyTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_METRONOME,
     MOVE_POISON_JAB,
     MOVE_PROTECT,
@@ -24408,6 +24370,7 @@ static const u16 sFrosmothTeachableLearnset[] = {
     MOVE_PROTECT,
     MOVE_REFLECT,
     MOVE_REST,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SNOM
@@ -24448,6 +24411,7 @@ static const u16 sEiscueTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -24458,7 +24422,6 @@ static const u16 sIndeedeeMTeachableLearnset[] = {
     MOVE_CALM_MIND,
     MOVE_DAZZLING_GLEAM,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -24474,7 +24437,6 @@ static const u16 sIndeedeeFTeachableLearnset[] = {
     MOVE_CALM_MIND,
     MOVE_DAZZLING_GLEAM,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
     MOVE_PLAY_ROUGH,
@@ -24586,7 +24548,6 @@ static const u16 sArctozoltTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_IRON_TAIL,
@@ -24768,7 +24729,6 @@ static const u16 sZacianTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_PLAY_ROUGH,
     MOVE_POISON_JAB,
@@ -24787,7 +24747,6 @@ static const u16 sZamazentaTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_PLAY_ROUGH,
@@ -24903,7 +24862,6 @@ static const u16 sZarudeTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -25087,6 +25045,7 @@ static const u16 sEnamorusTeachableLearnset[] = {
     MOVE_SLUDGE_BOMB,
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
@@ -25156,7 +25115,6 @@ static const u16 sFuecocoTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
     MOVE_REST,
@@ -25171,7 +25129,6 @@ static const u16 sCrocalorTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
-    MOVE_HYPER_VOICE,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
     MOVE_REST,
@@ -25188,7 +25145,6 @@ static const u16 sSkeledirgeTeachableLearnset[] = {
     MOVE_FIRE_BLAST,
     MOVE_FLAMETHROWER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_OVERHEAT,
     MOVE_PROTECT,
     MOVE_REST,
@@ -25252,7 +25208,6 @@ static const u16 sLechonkTeachableLearnset[] = {
     MOVE_BULLET_SEED,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -25271,7 +25226,6 @@ static const u16 sOinkologneTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -25421,7 +25375,6 @@ static const u16 sTandemausTeachableLearnset[] = {
     MOVE_CRUNCH,
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
-    MOVE_HYPER_VOICE,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -25443,7 +25396,6 @@ static const u16 sMausholdTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_MUD_SHOT,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
@@ -25502,6 +25454,7 @@ static const u16 sSmolivTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -25514,6 +25467,7 @@ static const u16 sDollivTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -25523,7 +25477,6 @@ static const u16 sArbolivaTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_GIGA_DRAIN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_METRONOME,
     MOVE_PROTECT,
@@ -25532,6 +25485,7 @@ static const u16 sArbolivaTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SOLAR_BEAM,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_SMOLIV
@@ -25546,7 +25500,6 @@ static const u16 sSquawkabillyTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_POUNCE,
     MOVE_PROTECT,
     MOVE_REST,
@@ -25655,6 +25608,7 @@ static const u16 sArmarougeTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TAUNT,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -25683,7 +25637,6 @@ static const u16 sCeruledgeTeachableLearnset[] = {
 
 #if P_FAMILY_TADBULB
 static const u16 sTadbulbTeachableLearnset[] = {
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -25694,12 +25647,12 @@ static const u16 sTadbulbTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
 static const u16 sBelliboltTeachableLearnset[] = {
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_MUD_SHOT,
     MOVE_PROTECT,
@@ -25710,6 +25663,7 @@ static const u16 sBelliboltTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TADBULB
@@ -25727,6 +25681,7 @@ static const u16 sWattrelTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 
@@ -25743,6 +25698,7 @@ static const u16 sKilowattrelTeachableLearnset[] = {
     MOVE_STEEL_WING,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_WATTREL
@@ -25773,7 +25729,6 @@ static const u16 sMabosstiffTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PLAY_ROUGH,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
@@ -25981,6 +25936,7 @@ static const u16 sRellorTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SLUDGE_BOMB,
     MOVE_THIEF,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_UNAVAILABLE,
 };
@@ -26008,6 +25964,7 @@ static const u16 sRabscaTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_THIEF,
     MOVE_TRICK_ROOM,
+    MOVE_WEATHER_BALL,
     MOVE_X_SCISSOR,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
@@ -26042,7 +25999,6 @@ static const u16 sEspathraTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLASH_CANNON,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_LIGHT_SCREEN,
     MOVE_POUNCE,
     MOVE_PROTECT,
@@ -26159,7 +26115,6 @@ static const u16 sBombirdierTeachableLearnset[] = {
     MOVE_FLY,
     MOVE_HONE_CLAWS,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -26200,7 +26155,6 @@ static const u16 sPalafinTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_FLIP_TURN,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -26263,7 +26217,6 @@ static const u16 sCyclizarTeachableLearnset[] = {
     MOVE_DRAGON_PULSE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_IRON_TAIL,
     MOVE_MUD_SHOT,
     MOVE_OVERHEAT,
@@ -26411,7 +26364,6 @@ static const u16 sCetoddleTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICY_WIND,
     MOVE_PLAY_ROUGH,
@@ -26430,7 +26382,6 @@ static const u16 sCetitanTeachableLearnset[] = {
     MOVE_FACADE,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -26550,7 +26501,6 @@ static const u16 sScreamTailTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_HAIL,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_BEAM,
     MOVE_ICE_PUNCH,
     MOVE_LIGHT_SCREEN,
@@ -26602,7 +26552,6 @@ static const u16 sFlutterManeTeachableLearnset[] = {
     MOVE_DARK_PULSE,
     MOVE_DAZZLING_GLEAM,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_POWER_GEM,
     MOVE_PROTECT,
@@ -26741,7 +26690,6 @@ static const u16 sIronJugulisTeachableLearnset[] = {
     MOVE_FLASH_CANNON,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_RAIN_DANCE,
     MOVE_REST,
@@ -27000,7 +26948,6 @@ static const u16 sRoaringMoonTeachableLearnset[] = {
     MOVE_FLAMETHROWER,
     MOVE_FLY,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_REST,
     MOVE_ROCK_SLIDE,
@@ -27022,7 +26969,6 @@ static const u16 sIronValiantTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FURY_CUTTER,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_LIGHT_SCREEN,
@@ -27118,6 +27064,7 @@ static const u16 sWalkingWakeTeachableLearnset[] = {
     MOVE_SURF,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_WALKING_WAKE
@@ -27277,6 +27224,7 @@ static const u16 sGougingFireTeachableLearnset[] = {
     MOVE_REST,
     MOVE_SCORCHING_SANDS,
     MOVE_SUNNY_DAY,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_GOUGING_FIRE
@@ -27291,7 +27239,6 @@ static const u16 sRagingBoltTeachableLearnset[] = {
     MOVE_EARTHQUAKE,
     MOVE_FACADE,
     MOVE_HYPER_BEAM,
-    MOVE_HYPER_VOICE,
     MOVE_PROTECT,
     MOVE_REST,
     MOVE_SHOCK_WAVE,
@@ -27300,6 +27247,7 @@ static const u16 sRagingBoltTeachableLearnset[] = {
     MOVE_TAUNT,
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
+    MOVE_WEATHER_BALL,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_RAGING_BOLT
@@ -27372,6 +27320,7 @@ static const u16 sTerapagosTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_WATER_PULSE,
+    MOVE_WEATHER_BALL,
     MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };

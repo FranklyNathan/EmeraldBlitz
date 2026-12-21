@@ -12507,19 +12507,19 @@ const struct Item gItemsInfo[] =
         .secondaryId = MOVE_FIRE_PUNCH,
     },
 
-    [ITEM_TM_HYPER_VOICE] =
+    [ITEM_TM_WEATHER_BALL] =
     {
-        .name = ITEM_NAME("Hyper Voice"),
+        .name = ITEM_NAME("Weather Ball"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "The user attacks with\n"
-            "a damaging burst of\n"
-            "sound."),
+            "Inflicts damage at\n"
+            "a distance using the\n"
+            "weather's power."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
-        .secondaryId = MOVE_HYPER_VOICE,
+        .secondaryId = MOVE_WEATHER_BALL,
     },
 
     [ITEM_TM_SEED_BOMB] =

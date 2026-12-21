@@ -6728,10 +6728,10 @@ u32 GetObjectCollisionExcept(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 i
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
          )
         {
-            // Reserve the landing tile while the player is crossing Shuppet's tile.
+            // Reserve the landing tile during a bike crossing.
             bool32 reservedByPlayer = i == gPlayerAvatar.objectEventId
-                && gPlayerAvatar.bikeShuppetPassDirection != DIR_NONE
-                && gPlayerAvatar.bikeShuppetPassExit.x == x && gPlayerAvatar.bikeShuppetPassExit.y == y;
+                && gPlayerAvatar.bikeObjectCrossingDirection != DIR_NONE
+                && gPlayerAvatar.bikeObjectCrossingExit.x == x && gPlayerAvatar.bikeObjectCrossingExit.y == y;
             if (reservedByPlayer
              || (curObject->currentCoords.x == x && curObject->currentCoords.y == y)
              || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
@@ -9793,7 +9793,7 @@ static void UpdateObjectEventSpriteVisibility(struct ObjectEvent *objectEvent, s
 {
     sprite->invisible = FALSE;
     if (objectEvent->invisible || objectEvent->offScreen
-     || gPlayerAvatar.bikeShuppetPassObject == objectEvent - gObjectEvents + 1)
+     || gPlayerAvatar.bikeHiddenShuppet == objectEvent - gObjectEvents + 1)
         sprite->invisible = TRUE;
 }
 
@@ -10245,6 +10245,13 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
         case MOVEMENT_ACTION_JUMP_2_UP:
         case MOVEMENT_ACTION_JUMP_2_LEFT:
         case MOVEMENT_ACTION_JUMP_2_RIGHT:
+            if (objEvent->isPlayer && gPlayerAvatar.bikeObjectCrossingDirection != DIR_NONE)
+            {
+                // Subpriority only sorts sprites. Use OAM priority to clear foreground map tiles too.
+                sprite->oam.priority = 0;
+                if (sprite->subspriteMode != SUBSPRITES_OFF)
+                    sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+            }
             sprite->subpriority = 0;
             return;
         }
@@ -10671,6 +10678,12 @@ static void DoGroundEffects_OnFinishStep(struct ObjectEvent *objEvent, struct Sp
 #endif
     {
         flags = 0;
+        if (objEvent->isPlayer && gPlayerAvatar.bikeObjectCrossingDirection != DIR_NONE
+         && objEvent->landingJump
+         && objEvent->movementActionId >= MOVEMENT_ACTION_JUMP_2_DOWN
+         && objEvent->movementActionId <= MOVEMENT_ACTION_JUMP_2_RIGHT
+         && sprite->subspriteMode == SUBSPRITES_IGNORE_PRIORITY)
+            sprite->subspriteMode = SUBSPRITES_ON;
         UpdateObjectEventElevationAndPriority(objEvent, sprite);
         GetAllGroundEffectFlags_OnFinishStep(objEvent, &flags);
         SetObjectEventSpriteOamTableForLongGrass(objEvent, sprite);

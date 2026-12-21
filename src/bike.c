@@ -16,9 +16,12 @@
 #include "rotating_gate.h"
 #include "sound.h"
 #include "constants/event_objects.h"
+#include "constants/metatile_labels.h"
 #include "constants/songs.h"
 #include "constants/species.h"
 #include "constants/vars.h"
+
+extern const struct Tileset gTileset_General;
 
 // this file's functions
 static void MovePlayerOnMachBike(u8, u16, u16);
@@ -133,7 +136,7 @@ static const struct BikeHistoryInputInfo sAcroBikeTricksList[] =
     {DIR_EAST, B_BUTTON, 0xF, 0xF, sAcroBikeJumpTimerList, sAcroBikeJumpTimerList, DIR_EAST},
 };
 
-static bool32 CanUseShuppetPassTile(s16 x, s16 y, u8 direction)
+static bool32 CanUseBikeCrossingTile(s16 x, s16 y, u8 direction)
 {
     u8 behavior = MapGridGetMetatileBehaviorAt(x, y);
 
@@ -149,11 +152,66 @@ static bool32 CanUseShuppetPassTile(s16 x, s16 y, u8 direction)
         && !CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y);
 }
 
+bool32 Bike_GetSignHopLanding(u8 direction, s16 *landingX, s16 *landingY)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent probe;
+    s16 x = player->currentCoords.x;
+    s16 y = player->currentCoords.y;
+
+    if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+     || direction < DIR_SOUTH || direction > DIR_EAST)
+        return FALSE;
+
+    MoveCoords(direction, &x, &y);
+    if (!MapGridGetCollisionAt(x, y)
+     || (!MetatileBehavior_IsSignpost(MapGridGetMetatileBehaviorAt(x, y))
+      && (gMapHeader.mapLayout->primaryTileset != &gTileset_General
+       || MapGridGetMetatileIdAt(x, y) != METATILE_General_Signpost))
+     || !CanUseBikeCrossingTile(player->currentCoords.x, player->currentCoords.y, direction)
+     || GetMapBorderIdAt(x, y) != CONNECTION_NONE
+     || GetObjectEventIdByPosition(x, y, 0) != OBJECT_EVENTS_COUNT
+     || GetObjectObjectCollidesWith(player, x, y, FALSE) != OBJECT_EVENTS_COUNT)
+        return FALSE;
+
+    probe = *player;
+    // Check the landing from the takeoff tile so the obstacle's directional
+    // collision doesn't block the jump over it.
+    MoveCoords(direction, &x, &y);
+    if (!CanUseBikeCrossingTile(x, y, direction)
+     || GetCollisionAtCoords(&probe, x, y, direction) != COLLISION_NONE
+     || probe.directionOverwrite != DIR_NONE)
+        return FALSE;
+
+    *landingX = x;
+    *landingY = y;
+    return TRUE;
+}
+
+static bool32 TryFlygonSignHop(u8 direction)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x, y;
+
+    if (!Bike_GetSignHopLanding(direction, &x, &y))
+        return FALSE;
+
+    gPlayerAvatar.bikeObjectCrossingDirection = direction;
+    gPlayerAvatar.bikeObjectCrossingExiting = TRUE;
+    gPlayerAvatar.bikeObjectCrossingExit.x = x;
+    gPlayerAvatar.bikeObjectCrossingExit.y = y;
+    gPlayerAvatar.runningState = MOVING;
+    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
+    player->directionOverwrite = DIR_NONE;
+    PlayerJumpLedge(direction);
+    return TRUE;
+}
+
 static bool32 TryBikeShuppetPass(u8 direction)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     struct ObjectEvent probe;
-    const struct ObjectEvent *shuppet;
+    const struct ObjectEvent *object;
     s16 x = player->currentCoords.x;
     s16 y = player->currentCoords.y;
     u8 objectId, facing;
@@ -168,37 +226,37 @@ static bool32 TryBikeShuppetPass(u8 direction)
     if (objectId == OBJECT_EVENTS_COUNT)
         return FALSE;
 
-    shuppet = &gObjectEvents[objectId];
-    facing = shuppet->facingDirection;
-    if (!(shuppet->graphicsId & OBJ_EVENT_MON)
-     || (shuppet->graphicsId & OBJ_EVENT_MON_SPECIES_MASK) != SPECIES_SHUPPET
-     || shuppet->currentCoords.x != x || shuppet->currentCoords.y != y
-     || shuppet->previousCoords.x != x || shuppet->previousCoords.y != y
+    object = &gObjectEvents[objectId];
+    facing = object->facingDirection;
+    if (!(object->graphicsId & OBJ_EVENT_MON)
+     || (object->graphicsId & OBJ_EVENT_MON_SPECIES_MASK) != SPECIES_SHUPPET
+     || object->currentCoords.x != x || object->currentCoords.y != y
+     || object->previousCoords.x != x || object->previousCoords.y != y
      || facing < DIR_SOUTH || facing > DIR_EAST
      || direction == facing || direction == GetOppositeDirection(facing))
         return FALSE;
 
     probe = *player;
-    if (!CanUseShuppetPassTile(x, y, direction)
+    if (!CanUseBikeCrossingTile(x, y, direction)
      || GetCollisionAtCoords(&probe, x, y, direction) != COLLISION_OBJECT_EVENT
      || GetObjectCollisionExcept(player, x, y, objectId) != OBJECT_EVENTS_COUNT)
         return FALSE;
 
-    // Check the landing tile from Shuppet's tile before committing to the pass.
+    // Check the landing tile from the object's tile before starting the crossing.
     probe.currentCoords.x = x;
     probe.currentCoords.y = y;
     probe.currentMetatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
     MoveCoords(direction, &x, &y);
-    if (!CanUseShuppetPassTile(x, y, direction)
+    if (!CanUseBikeCrossingTile(x, y, direction)
      || GetCollisionAtCoords(&probe, x, y, direction) != COLLISION_NONE
      || probe.directionOverwrite != DIR_NONE)
         return FALSE;
 
-    gPlayerAvatar.bikeShuppetPassDirection = direction;
-    gPlayerAvatar.bikeShuppetPassObject = objectId + 1;
-    gPlayerAvatar.bikeShuppetPassExiting = FALSE;
-    gPlayerAvatar.bikeShuppetPassExit.x = x;
-    gPlayerAvatar.bikeShuppetPassExit.y = y;
+    gPlayerAvatar.bikeObjectCrossingDirection = direction;
+    gPlayerAvatar.bikeHiddenShuppet = objectId + 1;
+    gPlayerAvatar.bikeObjectCrossingExiting = FALSE;
+    gPlayerAvatar.bikeObjectCrossingExit.x = x;
+    gPlayerAvatar.bikeObjectCrossingExit.y = y;
     gPlayerAvatar.runningState = MOVING;
     gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
     player->directionOverwrite = DIR_NONE;
@@ -206,20 +264,20 @@ static bool32 TryBikeShuppetPass(u8 direction)
     return TRUE;
 }
 
-bool32 Bike_ContinueShuppetPass(void)
+bool32 Bike_ContinueObjectCrossing(void)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    u8 direction = gPlayerAvatar.bikeShuppetPassDirection;
+    u8 direction = gPlayerAvatar.bikeObjectCrossingDirection;
     s16 x, y;
 
     if (direction == DIR_NONE)
         return FALSE;
     if (ObjectEventCheckHeldMovementStatus(player) == 0)
         return TRUE;
-    if (gPlayerAvatar.bikeShuppetPassExiting)
+    if (gPlayerAvatar.bikeObjectCrossingExiting)
     {
-        gPlayerAvatar.bikeShuppetPassDirection = DIR_NONE;
-        gPlayerAvatar.bikeShuppetPassObject = 0;
+        gPlayerAvatar.bikeObjectCrossingDirection = DIR_NONE;
+        gPlayerAvatar.bikeHiddenShuppet = 0;
         return FALSE;
     }
 
@@ -238,7 +296,7 @@ bool32 Bike_ContinueShuppetPass(void)
     }
 
     ObjectEventClearHeldMovementIfFinished(player);
-    gPlayerAvatar.bikeShuppetPassExiting = TRUE;
+    gPlayerAvatar.bikeObjectCrossingExiting = TRUE;
     PlayerWalkFaster(direction);
     return TRUE;
 }
@@ -672,6 +730,9 @@ static void AcroBikeTransition_Moving(u8 direction)
     collision = GetBikeCollision(direction);
     if (collision > 0 && collision < COLLISION_VERTICAL_RAIL)
     {
+        if (collision == COLLISION_IMPASSABLE && TryFlygonSignHop(direction))
+            return;
+
         if (collision == COLLISION_LEDGE_JUMP)
             PlayerJumpLedge(direction);
         else if (collision == COLLISION_OBJECT_EVENT && IsPlayerCollidingWithFarawayIslandMew(direction))

@@ -337,7 +337,6 @@ OldaleTown_House2_Basement_Mart_TMs:
 	.hword ITEM_TM_HAIL
 	.hword ITEM_TM_HONE_CLAWS
 	.hword ITEM_TM_HYPER_BEAM
-	.hword ITEM_TM_HYPER_VOICE
 	.hword ITEM_TM_ICE_BEAM
 	.hword ITEM_TM_ICE_PUNCH
 	.hword ITEM_TM_ICY_WIND
@@ -375,6 +374,7 @@ OldaleTown_House2_Basement_Mart_TMs:
 	.hword ITEM_TM_THUNDER_PUNCH
 	.hword ITEM_TM_TRICK_ROOM
 	.hword ITEM_TM_WATER_PULSE
+	.hword ITEM_TM_WEATHER_BALL
 	.hword ITEM_TM_X_SCISSOR
 	.hword ITEM_TM_ZEN_HEADBUTT
 	.hword ITEM_HM_CUT
@@ -413,6 +413,7 @@ OldaleTown_House2_Basement_Mart_MegaStones:
 	.hword ITEM_DRAGONINITE
 	.hword ITEM_DRAMPANITE
 	.hword ITEM_EELEKTROSSITE
+	.hword ITEM_EMBOARITE
 	.hword ITEM_EXCADRITE
 	.hword ITEM_FALINKSITE
 	.hword ITEM_FERALIGITE
@@ -434,6 +435,7 @@ OldaleTown_House2_Basement_Mart_MegaStones:
 	.hword ITEM_MANECTITE
 	.hword ITEM_MAWILITE
 	.hword ITEM_MEDICHAMITE
+	.hword ITEM_MEGANIUMITE
 	.hword ITEM_MEOWSTICITE
 	.hword ITEM_METAGROSSITE
 	.hword ITEM_PINSIRITE

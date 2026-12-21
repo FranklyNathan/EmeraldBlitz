@@ -887,21 +887,7 @@ static const u16 sDratiniEggMoveLearnset[] = {
 
 #if P_FAMILY_CHIKORITA
 static const u16 sChikoritaEggMoveLearnset[] = {
-    MOVE_VINE_WHIP,
-    MOVE_LEECH_SEED,
-    MOVE_COUNTER,
     MOVE_ANCIENT_POWER,
-    MOVE_FLAIL,
-    MOVE_NATURE_POWER,
-    MOVE_INGRAIN,
-    MOVE_GRASS_WHISTLE,
-    MOVE_LEAF_STORM,
-    MOVE_AROMATHERAPY,
-    MOVE_WRING_OUT,
-    MOVE_BODY_SLAM,
-    MOVE_REFRESH,
-    MOVE_HEAL_PULSE,
-    MOVE_GRASSY_TERRAIN,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_CHIKORITA
@@ -2167,18 +2153,7 @@ static const u16 sSnivyEggMoveLearnset[] = {
 
 #if P_FAMILY_TEPIG
 static const u16 sTepigEggMoveLearnset[] = {
-    MOVE_COVET,
-    MOVE_BODY_SLAM,
-    MOVE_THRASH,
     MOVE_MAGNITUDE,
-    MOVE_SUPERPOWER,
-    MOVE_CURSE,
-    MOVE_ENDEAVOR,
-    MOVE_YAWN,
-    MOVE_SLEEP_TALK,
-    MOVE_HEAVY_SLAM,
-    MOVE_SUCKER_PUNCH,
-    MOVE_BURN_UP,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_TEPIG

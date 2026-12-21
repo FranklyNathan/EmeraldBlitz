@@ -1660,7 +1660,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     struct FieldInput inputStruct;
 
     UpdatePlayerAvatarTransitionState();
-    if (Bike_ContinueShuppetPass())
+    if (Bike_ContinueObjectCrossing())
         return;
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);

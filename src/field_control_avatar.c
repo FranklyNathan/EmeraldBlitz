@@ -1258,6 +1258,12 @@ static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 m
         SetUpWalkIntoSignScript(Common_EventScript_ShowPokemartSign, playerDirection);
         return TRUE;
     case MB_SIGNPOST:
+        if (JOY_HELD(DPAD_UP) && !JOY_NEW(A_BUTTON))
+        {
+            s16 landingX, landingY;
+            if (Bike_GetSignHopLanding(playerDirection, &landingX, &landingY))
+                return FALSE;
+        }
         script = GetSignpostScriptAtMapPosition(position);
         if (script == NULL)
             return FALSE;
