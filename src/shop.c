@@ -1115,6 +1115,91 @@ bool8 IsInEliteFourArea(void)
     return (mapNum <= 10 || mapNum == 14 || mapNum >= 15);
 }
 
+struct ScottEvolutionPath
+{
+    u16 species;
+    const struct ScottEvolutionPath *previous;
+};
+
+static bool32 ScottEvolutionConditionIsPossible(const struct EvolutionParam *param, u16 species, u32 personality)
+{
+    const u32 ampedNatures = (1u << NATURE_HARDY) | (1u << NATURE_BRAVE) | (1u << NATURE_ADAMANT)
+                          | (1u << NATURE_NAUGHTY) | (1u << NATURE_DOCILE) | (1u << NATURE_IMPISH)
+                          | (1u << NATURE_LAX) | (1u << NATURE_HASTY) | (1u << NATURE_JOLLY)
+                          | (1u << NATURE_NAIVE) | (1u << NATURE_RASH) | (1u << NATURE_SASSY)
+                          | (1u << NATURE_QUIRKY);
+
+    switch (param->condition)
+    {
+    case IF_GENDER:
+        return GetGenderFromSpeciesAndPersonality(species, personality) == param->arg1;
+    case IF_PID_UPPER_MODULO_10_GT:
+        return (personality >> 16) % 10 > param->arg1;
+    case IF_PID_UPPER_MODULO_10_EQ:
+        return (personality >> 16) % 10 == param->arg1;
+    case IF_PID_UPPER_MODULO_10_LT:
+        return (personality >> 16) % 10 < param->arg1;
+    case IF_PID_MODULO_100_GT:
+        return personality % 100 > param->arg1;
+    case IF_PID_MODULO_100_EQ:
+        return personality % 100 == param->arg1;
+    case IF_PID_MODULO_100_LT:
+        return personality % 100 < param->arg1;
+    case IF_NATURE:
+        return GetNatureFromPersonality(personality) == param->arg1;
+    case IF_AMPED_NATURE:
+        return (ampedNatures >> GetNatureFromPersonality(personality)) & 1;
+    case IF_LOW_KEY_NATURE:
+        return !((ampedNatures >> GetNatureFromPersonality(personality)) & 1);
+    default:
+        // Level, items, friendship, and other requirements can change later.
+        return TRUE;
+    }
+}
+
+static bool32 ScottEvolutionCanLearnMove(u16 species, u16 move, u32 personality, const struct ScottEvolutionPath *previous)
+{
+    const struct Evolution *evolution = GetSpeciesEvolutions(species);
+    const struct ScottEvolutionPath path = {species, previous};
+
+    for (; evolution != NULL && evolution->method != EVOLUTIONS_END; evolution++)
+    {
+        u16 target = SanitizeSpeciesId(evolution->targetSpecies);
+        const struct EvolutionParam *param = evolution->params;
+        const struct ScottEvolutionPath *ancestor;
+
+        if (evolution->method == EVO_NONE || target == SPECIES_NONE)
+            continue;
+
+        for (; param != NULL && param->condition != CONDITIONS_END; param++)
+            if (!ScottEvolutionConditionIsPossible(param, species, personality))
+                break;
+        if (param != NULL && param->condition != CONDITIONS_END)
+            continue;
+
+        for (ancestor = &path; ancestor != NULL; ancestor = ancestor->previous)
+            if (ancestor->species == target)
+                break;
+        if (ancestor != NULL)
+            continue;
+
+        if (CanLearnTeachableMove(target, move) || ScottEvolutionCanLearnMove(target, move, personality, &path))
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool32 CanPreviewShopTm(struct BoxPokemon *mon, u16 species, u16 move, bool32 includeEvolutions)
+{
+    if (CanLearnTeachableMove(species, move))
+        return TRUE;
+
+    return includeEvolutions && move != MOVE_NONE
+        && GetBoxMonData(mon, MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
+        && ScottEvolutionCanLearnMove(species, move, GetBoxMonData(mon, MON_DATA_PERSONALITY), NULL);
+}
+
 void CreateShopPokemonIconSprites(u16 itemId, u8 *spriteIds)
 {
     LoadMonIconPalettes();
@@ -1125,6 +1210,7 @@ void CreateShopPokemonIconSprites(u16 itemId, u8 *spriteIds)
     u16 move = ItemIdToBattleMoveId(itemId);
     struct Pokemon tempMon;
     bool8 partyOnly = IsInEliteFourArea();
+    bool32 includeEvolutions = sIsScottTmShop && gSaveBlock2Ptr->optionsScottPreviews == OPTIONS_SCOTT_PREVIEWS_FULL;
 
     for (i = 0; i < MAX_SHOP_POKEMON_ICONS; i++)
     {
@@ -1137,7 +1223,7 @@ void CreateShopPokemonIconSprites(u16 itemId, u8 *spriteIds)
     {
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
         u16 hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
-        if (species != SPECIES_NONE && hp != 0 && CanLearnTeachableMove(species, move))
+        if (species != SPECIES_NONE && hp != 0 && CanPreviewShopTm(&gPlayerParty[i].box, species, move, includeEvolutions))
         {
             u16 x = 16 + (count % 4) * 24;
             u16 y = 112 + (count / 4) * 24;
@@ -1159,7 +1245,7 @@ void CreateShopPokemonIconSprites(u16 itemId, u8 *spriteIds)
                 {
                     BoxMonAtToMon(i, j, &tempMon);
                     u16 hp = GetMonData(&tempMon, MON_DATA_HP);
-                    if (hp != 0 && CanLearnTeachableMove(species, move))
+                    if (hp != 0 && CanPreviewShopTm(&tempMon.box, species, move, includeEvolutions))
                     {
                         u16 x = 16 + (count % 4) * 24;
                         u16 y = 112 + (count / 4) * 24;
@@ -1175,7 +1261,7 @@ void CreateShopPokemonIconSprites(u16 itemId, u8 *spriteIds)
         {
             u16 species = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SPECIES);
             u16 hp = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_HP);
-            if (species != SPECIES_NONE && hp != 0 && CanLearnTeachableMove(species, move))
+            if (species != SPECIES_NONE && hp != 0 && CanPreviewShopTm(&gSaveBlock1Ptr->daycare.mons[i].mon, species, move, includeEvolutions))
             {
                 u16 x = 16 + (count % 4) * 24;
                 u16 y = 112 + (count / 4) * 24;

@@ -17,13 +17,18 @@
 #include "gba/m4a_internal.h"
 #include "constants/rgb.h"
 
-#define tMenuSelection data[0]
-#define tTextSpeed data[1]
-#define tAutoHeal data[2]
-#define tShuppetGuides data[3]
-#define tBattleStyle data[4]
-#define tSound data[5]
-#define tWindowFrameType data[6]
+#define OPTIONS_VISIBLE_ROWS 7
+#define OPTION_ROW_HEIGHT 16
+
+#define tTextSpeed data[MENUITEM_TEXTSPEED]
+#define tAutoHeal data[MENUITEM_AUTO_HEAL]
+#define tShuppetGuides data[MENUITEM_SHUPPET_GUIDES]
+#define tBattleStyle data[MENUITEM_BATTLESTYLE]
+#define tSound data[MENUITEM_SOUND]
+#define tWindowFrameType data[MENUITEM_FRAMETYPE]
+#define tScottPreviews data[MENUITEM_SCOTT_PREVIEWS]
+#define tMenuSelection data[MENUITEM_COUNT]
+#define tTopRow data[MENUITEM_COUNT + 1]
 
 enum
 {
@@ -33,6 +38,7 @@ enum
     MENUITEM_BATTLESTYLE,
     MENUITEM_SOUND,
     MENUITEM_FRAMETYPE,
+    MENUITEM_SCOTT_PREVIEWS,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -43,35 +49,26 @@ enum
     WIN_OPTIONS
 };
 
-#define YPOS_TEXTSPEED       (MENUITEM_TEXTSPEED * 16)
-#define YPOS_AUTO_HEAL       (MENUITEM_AUTO_HEAL * 16)
-#define YPOS_SHUPPET_GUIDES  (MENUITEM_SHUPPET_GUIDES * 16)
-#define YPOS_BATTLESTYLE     (MENUITEM_BATTLESTYLE * 16)
-#define YPOS_SOUND           (MENUITEM_SOUND * 16)
-#define YPOS_FRAMETYPE       (MENUITEM_FRAMETYPE * 16)
-
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
 static void Task_OptionMenuSave(u8 taskId);
 static void Task_OptionMenuFadeOut(u8 taskId);
-static void HighlightOptionMenuItem(u8 selection);
+static void HighlightOptionMenuItem(u8 row);
+static void UpdateOptionMenuSelection(u8 taskId);
 static u8 TextSpeed_ProcessInput(u8 selection);
-static void TextSpeed_DrawChoices(u8 selection);
-static u8 AutoHeal_ProcessInput(u8 selection);
-static void AutoHeal_DrawChoices(u8 selection);
-static u8 ShuppetGuides_ProcessInput(u8 selection);
-static void ShuppetGuides_DrawChoices(u8 selection);
-static u8 BattleStyle_ProcessInput(u8 selection);
-static void BattleStyle_DrawChoices(u8 selection);
+static void TextSpeed_DrawChoices(u8 selection, u8 y);
+static u8 ToggleOption_ProcessInput(u8 selection);
+static void AutoHeal_DrawChoices(u8 selection, u8 y);
+static void ShuppetGuides_DrawChoices(u8 selection, u8 y);
+static void BattleStyle_DrawChoices(u8 selection, u8 y);
 static u8 Sound_ProcessInput(u8 selection);
-static void Sound_DrawChoices(u8 selection);
+static void Sound_DrawChoices(u8 selection, u8 y);
 static u8 FrameType_ProcessInput(u8 selection);
-static void FrameType_DrawChoices(u8 selection);
+static void FrameType_DrawChoices(u8 selection, u8 y);
 static void DrawHeaderText(void);
-static void DrawOptionMenuTexts(void);
+static void ScottPreviews_DrawChoices(u8 selection, u8 y);
+static void DrawOptionMenuRows(u8 taskId);
 static void DrawBgWindowFrames(void);
-
-EWRAM_DATA static bool8 sArrowPressed = FALSE;
 
 static const u8 gText_Option[]             = _("OPTION");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
@@ -85,6 +82,8 @@ static const u8 gText_FlygonDustOn[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_FlygonDustOff[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
 static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
+static const u8 gText_ScottFull[]           = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FULL");
+static const u8 gText_ScottCurrent[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}CURRENT");
 static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE");
 static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}");
 
@@ -92,15 +91,21 @@ static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_m
 // note: this is only used in the Japanese release
 static const u8 sEqualSignGfx[] = INCBIN_U8("graphics/interface/option_menu_equals_sign.4bpp");
 
-static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
+static const struct
 {
-    [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
-    [MENUITEM_AUTO_HEAL]  = COMPOUND_STRING("AUTO HEAL"),
-    [MENUITEM_SHUPPET_GUIDES] = COMPOUND_STRING("SHUPPET GUIDES"),
-    [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("FLYGON DUST"),
-    [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
-    [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
-    [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
+    const u8 *name;
+    u8 (*processInput)(u8 selection);
+    void (*drawChoices)(u8 selection, u8 y);
+} sOptionMenuItems[MENUITEM_COUNT] =
+{
+    [MENUITEM_TEXTSPEED] = {COMPOUND_STRING("TEXT SPEED"), TextSpeed_ProcessInput, TextSpeed_DrawChoices},
+    [MENUITEM_AUTO_HEAL] = {COMPOUND_STRING("AUTO HEAL"), ToggleOption_ProcessInput, AutoHeal_DrawChoices},
+    [MENUITEM_SHUPPET_GUIDES] = {COMPOUND_STRING("SHUPPET GUIDES"), ToggleOption_ProcessInput, ShuppetGuides_DrawChoices},
+    [MENUITEM_BATTLESTYLE] = {COMPOUND_STRING("FLYGON DUST"), ToggleOption_ProcessInput, BattleStyle_DrawChoices},
+    [MENUITEM_SOUND] = {COMPOUND_STRING("SOUND"), Sound_ProcessInput, Sound_DrawChoices},
+    [MENUITEM_FRAMETYPE] = {COMPOUND_STRING("FRAME"), FrameType_ProcessInput, FrameType_DrawChoices},
+    [MENUITEM_SCOTT_PREVIEWS] = {COMPOUND_STRING("SCOTT PREVIEWS"), ToggleOption_ProcessInput, ScottPreviews_DrawChoices},
+    [MENUITEM_CANCEL] = {COMPOUND_STRING("CANCEL")},
 };
 
 static const struct WindowTemplate sOptionMenuWinTemplates[] =
@@ -119,7 +124,7 @@ static const struct WindowTemplate sOptionMenuWinTemplates[] =
         .tilemapLeft = 2,
         .tilemapTop = 5,
         .width = 26,
-        .height = 14,
+        .height = OPTIONS_VISIBLE_ROWS * OPTION_ROW_HEIGHT / 8,
         .paletteNum = 1,
         .baseBlock = 0x36
     },
@@ -233,7 +238,6 @@ void CB2_InitOptionMenu(void)
         break;
     case 8:
         PutWindowTilemap(WIN_OPTIONS);
-        DrawOptionMenuTexts();
         gMain.state++;
     case 9:
         DrawBgWindowFrames();
@@ -244,20 +248,17 @@ void CB2_InitOptionMenu(void)
         u8 taskId = CreateTask(Task_OptionMenuFadeIn, 0);
 
         gTasks[taskId].tMenuSelection = 0;
+        gTasks[taskId].tTopRow = 0;
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tAutoHeal = gSaveBlock2Ptr->optionsAutoHeal;
         gTasks[taskId].tShuppetGuides = gSaveBlock2Ptr->optionsShuppetGuides;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
+        gTasks[taskId].tScottPreviews = gSaveBlock2Ptr->optionsScottPreviews;
 
-        TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-        AutoHeal_DrawChoices(gTasks[taskId].tAutoHeal);
-        ShuppetGuides_DrawChoices(gTasks[taskId].tShuppetGuides);
-        BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-        Sound_DrawChoices(gTasks[taskId].tSound);
-        FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        DrawOptionMenuRows(taskId);
+        HighlightOptionMenuItem(0);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
         gMain.state++;
@@ -277,98 +278,56 @@ static void Task_OptionMenuFadeIn(u8 taskId)
         gTasks[taskId].func = Task_OptionMenuProcessInput;
 }
 
-static void DrawAllOptionMenuChoices(u8 taskId)
+static void UpdateOptionMenuSelection(u8 taskId)
 {
-    TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-    AutoHeal_DrawChoices(gTasks[taskId].tAutoHeal);
-    ShuppetGuides_DrawChoices(gTasks[taskId].tShuppetGuides);
-    BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-    Sound_DrawChoices(gTasks[taskId].tSound);
-    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    struct Task *task = &gTasks[taskId];
+    u8 previousTop = task->tTopRow;
+
+    if (task->tMenuSelection < task->tTopRow)
+        task->tTopRow = task->tMenuSelection;
+    else if (task->tMenuSelection >= task->tTopRow + OPTIONS_VISIBLE_ROWS)
+        task->tTopRow = task->tMenuSelection - OPTIONS_VISIBLE_ROWS + 1;
+
+    if (previousTop != task->tTopRow)
+    {
+        DrawOptionMenuRows(taskId);
+        CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+    }
+
+    HighlightOptionMenuItem(task->tMenuSelection - task->tTopRow);
 }
 
 static void Task_OptionMenuProcessInput(u8 taskId)
 {
+    struct Task *task = &gTasks[taskId];
+    u8 item = task->tMenuSelection;
+
     if (JOY_NEW(A_BUTTON))
     {
-        if (gTasks[taskId].tMenuSelection == MENUITEM_CANCEL)
-            gTasks[taskId].func = Task_OptionMenuSave;
+        if (item == MENUITEM_CANCEL)
+            task->func = Task_OptionMenuSave;
     }
     else if (JOY_NEW(B_BUTTON))
+        task->func = Task_OptionMenuSave;
+    else if (JOY_REPEAT(DPAD_UP))
     {
-        gTasks[taskId].func = Task_OptionMenuSave;
+        task->tMenuSelection = item == 0 ? MENUITEM_CANCEL : item - 1;
+        UpdateOptionMenuSelection(taskId);
     }
-    else if (JOY_NEW(DPAD_UP))
+    else if (JOY_REPEAT(DPAD_DOWN))
     {
-        if (gTasks[taskId].tMenuSelection > 0)
-            gTasks[taskId].tMenuSelection--;
-        else
-            gTasks[taskId].tMenuSelection = MENUITEM_CANCEL;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        task->tMenuSelection = item == MENUITEM_CANCEL ? 0 : item + 1;
+        UpdateOptionMenuSelection(taskId);
     }
-    else if (JOY_NEW(DPAD_DOWN))
+    else if (sOptionMenuItems[item].processInput != NULL)
     {
-        if (gTasks[taskId].tMenuSelection < MENUITEM_CANCEL)
-            gTasks[taskId].tMenuSelection++;
-        else
-            gTasks[taskId].tMenuSelection = 0;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
-    }
-    else
-    {
-        u8 previousOption;
+        u8 previousOption = task->data[item];
+        u8 option = sOptionMenuItems[item].processInput(previousOption);
 
-        switch (gTasks[taskId].tMenuSelection)
+        if (option != previousOption)
         {
-        case MENUITEM_TEXTSPEED:
-            previousOption = gTasks[taskId].tTextSpeed;
-            gTasks[taskId].tTextSpeed = TextSpeed_ProcessInput(gTasks[taskId].tTextSpeed);
-
-            if (previousOption != gTasks[taskId].tTextSpeed)
-                TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-            break;
-        case MENUITEM_AUTO_HEAL:
-            previousOption = gTasks[taskId].tAutoHeal;
-            gTasks[taskId].tAutoHeal = AutoHeal_ProcessInput(gTasks[taskId].tAutoHeal);
-
-            if (previousOption != gTasks[taskId].tAutoHeal)
-                AutoHeal_DrawChoices(gTasks[taskId].tAutoHeal);
-            break;
-        case MENUITEM_SHUPPET_GUIDES:
-            previousOption = gTasks[taskId].tShuppetGuides;
-            gTasks[taskId].tShuppetGuides = ShuppetGuides_ProcessInput(gTasks[taskId].tShuppetGuides);
-
-            if (previousOption != gTasks[taskId].tShuppetGuides)
-                ShuppetGuides_DrawChoices(gTasks[taskId].tShuppetGuides);
-            break;
-        case MENUITEM_BATTLESTYLE:
-            previousOption = gTasks[taskId].tBattleStyle;
-            gTasks[taskId].tBattleStyle = BattleStyle_ProcessInput(gTasks[taskId].tBattleStyle);
-
-            if (previousOption != gTasks[taskId].tBattleStyle)
-                BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-            break;
-        case MENUITEM_SOUND:
-            previousOption = gTasks[taskId].tSound;
-            gTasks[taskId].tSound = Sound_ProcessInput(gTasks[taskId].tSound);
-
-            if (previousOption != gTasks[taskId].tSound)
-                Sound_DrawChoices(gTasks[taskId].tSound);
-            break;
-        case MENUITEM_FRAMETYPE:
-            previousOption = gTasks[taskId].tWindowFrameType;
-            gTasks[taskId].tWindowFrameType = FrameType_ProcessInput(gTasks[taskId].tWindowFrameType);
-
-            if (previousOption != gTasks[taskId].tWindowFrameType)
-                FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-            break;
-        default:
-            return;
-        }
-
-        if (sArrowPressed)
-        {
-            sArrowPressed = FALSE;
+            task->data[item] = option;
+            sOptionMenuItems[item].drawChoices(option, (item - task->tTopRow) * OPTION_ROW_HEIGHT);
             CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
         }
     }
@@ -383,6 +342,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_NORMAL;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    gSaveBlock2Ptr->optionsScottPreviews = gTasks[taskId].tScottPreviews;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -401,16 +361,13 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 static void HighlightOptionMenuItem(u8 index)
 {
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
-    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * OPTION_ROW_HEIGHT + 40, (index + 1) * OPTION_ROW_HEIGHT + 40));
 }
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
 {
     u8 dst[16];
     u16 i;
-
-    if (y > DISPLAY_HEIGHT - 40)
-        return;
 
     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
         dst[i] = *(text++);
@@ -434,7 +391,6 @@ static u8 TextSpeed_ProcessInput(u8 selection)
         else
             selection = 0;
 
-        sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
@@ -443,12 +399,11 @@ static u8 TextSpeed_ProcessInput(u8 selection)
         else
             selection = 2;
 
-        sArrowPressed = TRUE;
     }
     return selection;
 }
 
-static void TextSpeed_DrawChoices(u8 selection)
+static void TextSpeed_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[3];
     s32 widthSlow, widthMid, widthFast, xMid;
@@ -458,7 +413,7 @@ static void TextSpeed_DrawChoices(u8 selection)
     styles[2] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_TextSpeedSlow, 104, YPOS_TEXTSPEED, styles[0]);
+    DrawOptionMenuChoice(gText_TextSpeedSlow, 104, y, styles[0]);
 
     widthSlow = GetStringWidth(FONT_NORMAL, gText_TextSpeedSlow, 0);
     widthMid = GetStringWidth(FONT_NORMAL, gText_TextSpeedMid, 0);
@@ -466,23 +421,22 @@ static void TextSpeed_DrawChoices(u8 selection)
 
     widthMid -= 94;
     xMid = (widthSlow - widthMid - widthFast) / 2 + 104;
-    DrawOptionMenuChoice(gText_TextSpeedMid, xMid, YPOS_TEXTSPEED, styles[1]);
+    DrawOptionMenuChoice(gText_TextSpeedMid, xMid, y, styles[1]);
 
-    DrawOptionMenuChoice(gText_TextSpeedFast, GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedFast, 198), YPOS_TEXTSPEED, styles[2]);
+    DrawOptionMenuChoice(gText_TextSpeedFast, GetStringRightAlignXOffset(FONT_NORMAL, gText_TextSpeedFast, 198), y, styles[2]);
 }
 
-static u8 AutoHeal_ProcessInput(u8 selection)
+static u8 ToggleOption_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
     {
         selection ^= 1;
-        sArrowPressed = TRUE;
     }
 
     return selection;
 }
 
-static void AutoHeal_DrawChoices(u8 selection)
+static void AutoHeal_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[2];
 
@@ -490,22 +444,11 @@ static void AutoHeal_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_AutoHealOn, 104, YPOS_AUTO_HEAL, styles[0]);
-    DrawOptionMenuChoice(gText_AutoHealOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoHealOff, 198), YPOS_AUTO_HEAL, styles[1]);
+    DrawOptionMenuChoice(gText_AutoHealOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_AutoHealOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoHealOff, 198), y, styles[1]);
 }
 
-static u8 ShuppetGuides_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void ShuppetGuides_DrawChoices(u8 selection)
+static void ShuppetGuides_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[2];
 
@@ -513,22 +456,11 @@ static void ShuppetGuides_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_ShuppetGuidesOn, 104, YPOS_SHUPPET_GUIDES, styles[0]);
-    DrawOptionMenuChoice(gText_ShuppetGuidesOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_ShuppetGuidesOff, 198), YPOS_SHUPPET_GUIDES, styles[1]);
+    DrawOptionMenuChoice(gText_ShuppetGuidesOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_ShuppetGuidesOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_ShuppetGuidesOff, 198), y, styles[1]);
 }
 
-static u8 BattleStyle_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void BattleStyle_DrawChoices(u8 selection)
+static void BattleStyle_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[2];
 
@@ -536,8 +468,8 @@ static void BattleStyle_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_FlygonDustOn, 104, YPOS_BATTLESTYLE, styles[1]);
-    DrawOptionMenuChoice(gText_FlygonDustOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_FlygonDustOff, 198), YPOS_BATTLESTYLE, styles[0]);
+    DrawOptionMenuChoice(gText_FlygonDustOn, 104, y, styles[1]);
+    DrawOptionMenuChoice(gText_FlygonDustOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_FlygonDustOff, 198), y, styles[0]);
 }
 
 static u8 Sound_ProcessInput(u8 selection)
@@ -546,13 +478,12 @@ static u8 Sound_ProcessInput(u8 selection)
     {
         selection ^= 1;
         SetPokemonCryStereo(selection);
-        sArrowPressed = TRUE;
     }
 
     return selection;
 }
 
-static void Sound_DrawChoices(u8 selection)
+static void Sound_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[2];
 
@@ -560,8 +491,8 @@ static void Sound_DrawChoices(u8 selection)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_SoundMono, 104, YPOS_SOUND, styles[0]);
-    DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), YPOS_SOUND, styles[1]);
+    DrawOptionMenuChoice(gText_SoundMono, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_SoundStereo, GetStringRightAlignXOffset(FONT_NORMAL, gText_SoundStereo, 198), y, styles[1]);
 }
 
 static u8 FrameType_ProcessInput(u8 selection)
@@ -575,7 +506,6 @@ static u8 FrameType_ProcessInput(u8 selection)
 
         LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-        sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
@@ -586,12 +516,11 @@ static u8 FrameType_ProcessInput(u8 selection)
 
         LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
-        sArrowPressed = TRUE;
     }
     return selection;
 }
 
-static void FrameType_DrawChoices(u8 selection)
+static void FrameType_DrawChoices(u8 selection, u8 y)
 {
     u8 text[16] = {EOS};
     u8 n = selection + 1;
@@ -618,8 +547,8 @@ static void FrameType_DrawChoices(u8 selection)
 
     text[i] = EOS;
 
-    DrawOptionMenuChoice(gText_FrameType, 104, YPOS_FRAMETYPE, 0);
-    DrawOptionMenuChoice(text, 128, YPOS_FRAMETYPE, 1);
+    DrawOptionMenuChoice(gText_FrameType, 104, y, 0);
+    DrawOptionMenuChoice(text, 128, y, 1);
 }
 
 static void DrawHeaderText(void)
@@ -629,14 +558,27 @@ static void DrawHeaderText(void)
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
 }
 
-static void DrawOptionMenuTexts(void)
+static void ScottPreviews_DrawChoices(u8 selection, u8 y)
 {
-    u8 i;
+    DrawOptionMenuChoice(gText_ScottFull, 104, y, selection == OPTIONS_SCOTT_PREVIEWS_FULL);
+    DrawOptionMenuChoice(gText_ScottCurrent, GetStringRightAlignXOffset(FONT_NORMAL, gText_ScottCurrent, 198), y,
+                         selection == OPTIONS_SCOTT_PREVIEWS_CURRENT);
+}
+
+static void DrawOptionMenuRows(u8 taskId)
+{
+    u8 row;
+    u8 item = gTasks[taskId].tTopRow;
 
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
-    for (i = 0; i < MENUITEM_COUNT; i++)
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
-    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+    for (row = 0; row < OPTIONS_VISIBLE_ROWS && item < MENUITEM_COUNT; row++, item++)
+    {
+        u8 y = row * OPTION_ROW_HEIGHT;
+
+        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItems[item].name, 8, y + 1, TEXT_SKIP_DRAW, NULL);
+        if (sOptionMenuItems[item].drawChoices != NULL)
+            sOptionMenuItems[item].drawChoices(gTasks[taskId].data[item], y);
+    }
 }
 
 #define TILE_TOP_CORNER_L 0x1A2

@@ -280,18 +280,21 @@ Route117_PokemonDayCare_EventScript_ComeBackLater::
 	end
 
 Route117_PokemonDayCare_Movement_RetrieveDaycareMon:
-	delay_8
+	delay_16
 	face_left
+	delay_16
 	delay_8
 	face_right
+	delay_16
 	delay_8
 	face_up
-	walk_fast_up
+	walk_up
 	set_invisible
+	delay_16
 	delay_16
 	face_down
 	set_visible
-	walk_fast_down
+	walk_down
 	step_end
 
 @ Unused. Possibly a commented script, or a typo end added to the above Movement script

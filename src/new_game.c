@@ -118,6 +118,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->optionsShuppetGuides = OPTIONS_SHUPPET_GUIDES_ON;
     gSaveBlock2Ptr->optionsAutoHeal = OPTIONS_AUTO_HEAL_ON;
+    gSaveBlock2Ptr->optionsScottPreviews = OPTIONS_SCOTT_PREVIEWS_FULL;
 }
 
 static void ClearPokedexFlags(void)
