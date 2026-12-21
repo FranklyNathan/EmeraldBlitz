@@ -119,6 +119,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsShuppetGuides = OPTIONS_SHUPPET_GUIDES_ON;
     gSaveBlock2Ptr->optionsAutoHeal = OPTIONS_AUTO_HEAL_ON;
     gSaveBlock2Ptr->optionsScottPreviews = OPTIONS_SCOTT_PREVIEWS_FULL;
+    gSaveBlock2Ptr->optionsFollowingPokemon = OPTIONS_FOLLOWING_POKEMON_ON;
 }
 
 static void ClearPokedexFlags(void)

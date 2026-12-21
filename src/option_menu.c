@@ -27,6 +27,7 @@
 #define tSound data[MENUITEM_SOUND]
 #define tWindowFrameType data[MENUITEM_FRAMETYPE]
 #define tScottPreviews data[MENUITEM_SCOTT_PREVIEWS]
+#define tFollowingPokemon data[MENUITEM_FOLLOWING_POKEMON]
 #define tMenuSelection data[MENUITEM_COUNT]
 #define tTopRow data[MENUITEM_COUNT + 1]
 
@@ -39,6 +40,7 @@ enum
     MENUITEM_SOUND,
     MENUITEM_FRAMETYPE,
     MENUITEM_SCOTT_PREVIEWS,
+    MENUITEM_FOLLOWING_POKEMON,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -58,7 +60,7 @@ static void UpdateOptionMenuSelection(u8 taskId);
 static u8 TextSpeed_ProcessInput(u8 selection);
 static void TextSpeed_DrawChoices(u8 selection, u8 y);
 static u8 ToggleOption_ProcessInput(u8 selection);
-static void AutoHeal_DrawChoices(u8 selection, u8 y);
+static void OnOff_DrawChoices(u8 selection, u8 y);
 static void ShuppetGuides_DrawChoices(u8 selection, u8 y);
 static void BattleStyle_DrawChoices(u8 selection, u8 y);
 static u8 Sound_ProcessInput(u8 selection);
@@ -76,8 +78,8 @@ static const u8 gText_TextSpeedMid[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
 static const u8 gText_ShuppetGuidesOn[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_ShuppetGuidesOff[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
-static const u8 gText_AutoHealOn[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
-static const u8 gText_AutoHealOff[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_OptionOn[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_OptionOff[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_FlygonDustOn[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_FlygonDustOff[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
@@ -99,12 +101,13 @@ static const struct
 } sOptionMenuItems[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED] = {COMPOUND_STRING("TEXT SPEED"), TextSpeed_ProcessInput, TextSpeed_DrawChoices},
-    [MENUITEM_AUTO_HEAL] = {COMPOUND_STRING("AUTO HEAL"), ToggleOption_ProcessInput, AutoHeal_DrawChoices},
+    [MENUITEM_AUTO_HEAL] = {COMPOUND_STRING("AUTO HEAL"), ToggleOption_ProcessInput, OnOff_DrawChoices},
     [MENUITEM_SHUPPET_GUIDES] = {COMPOUND_STRING("SHUPPET GUIDES"), ToggleOption_ProcessInput, ShuppetGuides_DrawChoices},
     [MENUITEM_BATTLESTYLE] = {COMPOUND_STRING("FLYGON DUST"), ToggleOption_ProcessInput, BattleStyle_DrawChoices},
     [MENUITEM_SOUND] = {COMPOUND_STRING("SOUND"), Sound_ProcessInput, Sound_DrawChoices},
     [MENUITEM_FRAMETYPE] = {COMPOUND_STRING("FRAME"), FrameType_ProcessInput, FrameType_DrawChoices},
     [MENUITEM_SCOTT_PREVIEWS] = {COMPOUND_STRING("SCOTT PREVIEWS"), ToggleOption_ProcessInput, ScottPreviews_DrawChoices},
+    [MENUITEM_FOLLOWING_POKEMON] = {COMPOUND_STRING("FOLLOW POKéMON"), ToggleOption_ProcessInput, OnOff_DrawChoices},
     [MENUITEM_CANCEL] = {COMPOUND_STRING("CANCEL")},
 };
 
@@ -256,6 +259,8 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
         gTasks[taskId].tScottPreviews = gSaveBlock2Ptr->optionsScottPreviews;
+        gTasks[taskId].tFollowingPokemon = gSaveBlock2Ptr->optionsFollowingPokemon == OPTIONS_FOLLOWING_POKEMON_OFF
+                                            ? OPTIONS_FOLLOWING_POKEMON_OFF : OPTIONS_FOLLOWING_POKEMON_ON;
 
         DrawOptionMenuRows(taskId);
         HighlightOptionMenuItem(0);
@@ -343,6 +348,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsButtonMode = OPTIONS_BUTTON_MODE_NORMAL;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
     gSaveBlock2Ptr->optionsScottPreviews = gTasks[taskId].tScottPreviews;
+    gSaveBlock2Ptr->optionsFollowingPokemon = gTasks[taskId].tFollowingPokemon;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -436,7 +442,7 @@ static u8 ToggleOption_ProcessInput(u8 selection)
     return selection;
 }
 
-static void AutoHeal_DrawChoices(u8 selection, u8 y)
+static void OnOff_DrawChoices(u8 selection, u8 y)
 {
     u8 styles[2];
 
@@ -444,8 +450,8 @@ static void AutoHeal_DrawChoices(u8 selection, u8 y)
     styles[1] = 0;
     styles[selection] = 1;
 
-    DrawOptionMenuChoice(gText_AutoHealOn, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_AutoHealOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoHealOff, 198), y, styles[1]);
+    DrawOptionMenuChoice(gText_OptionOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_OptionOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_OptionOff, 198), y, styles[1]);
 }
 
 static void ShuppetGuides_DrawChoices(u8 selection, u8 y)

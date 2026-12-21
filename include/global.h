@@ -599,7 +599,7 @@ struct SaveBlock2
              u16 optionsShuppetGuides:1; // OPTIONS_SHUPPET_GUIDES_[OFF/ON]
              u16 optionsAutoHeal:1; // OPTIONS_AUTO_HEAL_[ON/OFF]
              u16 optionsScottPreviews:1; // OPTIONS_SCOTT_PREVIEWS_[FULL/CURRENT]
-             //u16 padding2;
+    /*0x16*/ u8 optionsFollowingPokemon;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];
     /*0x98*/ struct Time localTimeOffset;
