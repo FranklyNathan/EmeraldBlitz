@@ -597,3 +597,4 @@ gSpecials::
 	def_special Special_BufferGrandPrixPosterName
 	def_special StartBedroomBlackjack
 	def_special SetBedroomDodunoMoves
+	def_special SetBedroomPoster

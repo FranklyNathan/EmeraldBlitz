@@ -103,15 +103,28 @@
 #define METATILE_BikeShop_Wall_Edge_Top            0x281
 
 // gTileset_BrendansMaysHouse
-#define METATILE_BrendansMaysHouse_BookOnTable       0x293
-#define METATILE_BrendansMaysHouse_BrendanPC_Off     0x25A
-#define METATILE_BrendansMaysHouse_BrendanPC_On      0x27F
-#define METATILE_BrendansMaysHouse_MayPC_Off         0x259
-#define METATILE_BrendansMaysHouse_MayPC_On          0x27E
-#define METATILE_BrendansMaysHouse_MovingBox_Closed  0x268
-#define METATILE_BrendansMaysHouse_BoxStackTop       0x26A
-#define METATILE_BrendansMaysHouse_MovingBox_Open    0x270
-#define METATILE_BrendansMaysHouse_MovingBox_TwoFlapsOpen 0x2C4
+#define METATILE_BrendansMaysHouse_BookOnTable             0x293
+#define METATILE_BrendansMaysHouse_BoxStackTop             0x26A
+#define METATILE_BrendansMaysHouse_BrendanPC_Off           0x25A
+#define METATILE_BrendansMaysHouse_BrendanPC_On            0x27F
+#define METATILE_BrendansMaysHouse_Dresser_BottomLeft      0x2C7
+#define METATILE_BrendansMaysHouse_Dresser_BottomRight     0x2C8
+#define METATILE_BrendansMaysHouse_Dresser_TopLeft         0x2C5
+#define METATILE_BrendansMaysHouse_Dresser_TopRight        0x2C6
+#define METATILE_BrendansMaysHouse_GreenPoster             0x2C9
+#define METATILE_BrendansMaysHouse_RedPoster               0x2CA
+#define METATILE_BrendansMaysHouse_BluePoster              0x2CB
+#define METATILE_BrendansMaysHouse_LongPoster_Left         0x2CC
+#define METATILE_BrendansMaysHouse_LongPoster_Right        0x2CD
+#define METATILE_BrendansMaysHouse_SeaPoster_Left          0x2CE
+#define METATILE_BrendansMaysHouse_SeaPoster_Right         0x2CF
+#define METATILE_BrendansMaysHouse_SkyPoster_Left          0x2D0
+#define METATILE_BrendansMaysHouse_SkyPoster_Right         0x2D1
+#define METATILE_BrendansMaysHouse_MayPC_Off               0x259
+#define METATILE_BrendansMaysHouse_MayPC_On                0x27E
+#define METATILE_BrendansMaysHouse_MovingBox_Closed        0x268
+#define METATILE_BrendansMaysHouse_MovingBox_Open          0x270
+#define METATILE_BrendansMaysHouse_MovingBox_TwoFlapsOpen  0x2C4
 
 // gTileset_Building
 #define METATILE_Building_PC_Off  0x004
@@ -176,7 +189,6 @@
 
 // gTileset_Fallarbor
 #define METATILE_Fallarbor_AshField                  0x218
-#define METATILE_Fallarbor_TrainerTips               0x216
 #define METATILE_Fallarbor_AshGrass                  0x20A
 #define METATILE_Fallarbor_BrownCaveEntrance_Bottom  0x261
 #define METATILE_Fallarbor_BrownCaveEntrance_Top     0x259
@@ -190,6 +202,7 @@
 #define METATILE_Fallarbor_RedCaveEntrance_Bottom    0x34F
 #define METATILE_Fallarbor_RedCaveEntrance_Top       0x347
 #define METATILE_Fallarbor_RedRockWall               0x269
+#define METATILE_Fallarbor_TrainerTips               0x216
 
 // gTileset_Fortree
 #define METATILE_Fortree_BridgeOverGrass_Lowered           0x24F
@@ -220,8 +233,6 @@
 #define METATILE_General_Door_PokeCenter       0x061
 #define METATILE_General_Door_PokeMart         0x041
 #define METATILE_General_Grass                 0x001
-#define METATILE_General_Signpost              0x003
-#define METATILE_General_TrainerTips           0x01B
 #define METATILE_General_Grass_TreeLeft        0x1CE
 #define METATILE_General_Grass_TreeRight       0x1CF
 #define METATILE_General_Grass_TreeUp          0x00E
@@ -243,10 +254,12 @@
 #define METATILE_General_SecretBase_TreeRight  0x027
 #define METATILE_General_SecretBase_VineLeft   0x036
 #define METATILE_General_SecretBase_VineRight  0x037
+#define METATILE_General_Signpost              0x003
 #define METATILE_General_TallGrass             0x00D
 #define METATILE_General_TallGrass_TreeLeft    0x1C6
 #define METATILE_General_TallGrass_TreeRight   0x1C7
 #define METATILE_General_TallGrass_TreeUp      0x025
+#define METATILE_General_TrainerTips           0x01B
 #define METATILE_General_YellowCaveIndent      0x1A8
 #define METATILE_General_YellowCaveOpen        0x1A9
 
@@ -719,7 +732,7 @@
 #define METATILE_Shop_Laptop1_Normal  0x29D
 #define METATILE_Shop_Laptop2_Flash   0x260
 #define METATILE_Shop_Laptop2_Normal  0x2A5
-#define METATILE_Shop_TrainerTips      0x293
+#define METATILE_Shop_TrainerTips     0x293
 
 // gTileset_Slateport
 #define METATILE_Slateport_Door             0x2DC

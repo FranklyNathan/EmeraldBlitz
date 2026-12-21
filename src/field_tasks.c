@@ -8,6 +8,7 @@
 #include "field_player_avatar.h"
 #include "field_special_scene.h"
 #include "field_tasks.h"
+#include "field_weather.h"
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
@@ -480,55 +481,25 @@ static void Task_BrendanHouseSparkle(u8 taskId)
 
     if (mapNum == brendanHouse || mapNum == mayHouse)
     {
+        // Wait for the room to fade in before loading the sparkle sprites.
+        if (!IsWeatherNotFadingIn())
+            return;
+
         if (data[0] == 0)
         {
-            if (mapNum == brendanHouse)
+            if (!FlagGet(FLAG_UNUSED_0x266))
             {
-                if (!FlagGet(FLAG_UNUSED_0x265))
-                {
-                    gFieldEffectArguments[0] = 0;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
-                if (!FlagGet(FLAG_UNUSED_0x266))
-                {
-                    gFieldEffectArguments[0] = 1;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
-                if (!FlagGet(FLAG_UNUSED_0x267))
-                {
-                    gFieldEffectArguments[0] = 5;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
+                gFieldEffectArguments[0] = mapNum == brendanHouse ? 4 : 6;
+                gFieldEffectArguments[1] = 1;
+                gFieldEffectArguments[2] = 2; // Priority
+                FieldEffectStart(FLDEFF_SPARKLE);
             }
-            else // May's House
+            if (!FlagGet(FLAG_UNUSED_0x267))
             {
-                if (!FlagGet(FLAG_UNUSED_0x267))
-                {
-                    gFieldEffectArguments[0] = 3;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
-                if (!FlagGet(FLAG_UNUSED_0x266))
-                {
-                    gFieldEffectArguments[0] = 7;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
-                if (!FlagGet(FLAG_UNUSED_0x265))
-                {
-                    gFieldEffectArguments[0] = 8;
-                    gFieldEffectArguments[1] = 1;
-                    gFieldEffectArguments[2] = 2; // Priority
-                    FieldEffectStart(FLDEFF_SPARKLE);
-                }
+                gFieldEffectArguments[0] = 5;
+                gFieldEffectArguments[1] = 1;
+                gFieldEffectArguments[2] = 2; // Priority
+                FieldEffectStart(FLDEFF_SPARKLE);
             }
             data[0] = 60; // Spawn every 60 frames (~1 second)
         }

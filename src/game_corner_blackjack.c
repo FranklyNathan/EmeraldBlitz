@@ -1955,8 +1955,9 @@ static void SetMode(u16 num)
 
 static void InitBJScreen(void)
 {
-
     SetVBlankCallback(NULL);
+    // The field reload recreates its tasks after Blackjack exits.
+    ResetTasks();
     ResetAllBgsCoordinates();
     ResetVramOamAndBgCntRegs();
     ResetBgsAndClearDma3BusyFlags(0);

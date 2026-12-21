@@ -13,7 +13,7 @@ static const struct HealLocation sHealLocations[NUM_HEAL_LOCATIONS - 1] = {
     [HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F - 1] = {
         .mapGroup = MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F),
         .mapNum = MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F),
-        .x = 4,
+        .x = 6,
         .y = 2,
     },
     [HEAL_LOCATION_PETALBURG_CITY - 1] = {

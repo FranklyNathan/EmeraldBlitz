@@ -13,7 +13,7 @@
     {
       "id": "HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
       "map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
-      "x": 4,
+      "x": 6,
       "y": 2,
       "respawn_map": "MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
       "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",

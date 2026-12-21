@@ -1,7 +1,12 @@
 LittlerootTown_BrendansHouse_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PlayersHouse_2F_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
 	.byte 0
+
+PlayersHouse_2F_OnLoad::
+	special SetBedroomPoster
+	end
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
 	call_if_unset FLAG_GAVE_STARTER_EEVEE, LittlerootTown_BrendansHouse_2F_EventScript_GiveEevee
@@ -255,7 +260,6 @@ LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast:
 
 LittlerootTown_BrendansHouse_2F_EventScript_PC::
 	lockall
-	setflag FLAG_UNUSED_0x265
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
 	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
@@ -382,12 +386,20 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC::
 	releaseall
 	end
 
-PlayersHouse_2F_EventScript_Notebook::
+PlayersHouse_2F_EventScript_PokemonStorage::
 	lock
 	setflag FLAG_UNUSED_0x266
 	call EventScript_ChooseGiftPokemon
 	release
 	end
+
+PlayersHouse_2F_EventScript_UnpackedBoxes::
+	msgbox PlayersHouse_2F_Text_UnpackedBoxes, MSGBOX_SIGN
+	end
+
+PlayersHouse_2F_Text_UnpackedBoxes:
+	.string "Looks like {PLAYER} still has some unpacking\n"
+	.string "to do…$"
 
 PlayersHouse_2F_EventScript_Blackjack::
 	msgbox PlayersHouse_2F_Text_PlayBlackjack, MSGBOX_YESNO
@@ -402,7 +414,7 @@ PlayersHouse_2F_EventScript_LeaveArcade:
 	return
 
 PlayersHouse_2F_Text_PlayBlackjack:
-	.string "Play Blackjack for Pokédollars?$"
+	.string "Play blackjack for Pokédollars?$"
 
 PlayersHouse_2F_Text_BlackjackBroke:
 	.string "Oops, looks like the game broke.$"
@@ -531,8 +543,7 @@ PlayersHouse_2F_Text_AncientPokemon:
 	.string "{PLAYER} received an ancient POKéMON!$"
 
 LittlerootTown_BrendansHouse_2F_Text_PaletteChoice:
-	.string "Would you like to customize your\n"
-	.string "player palette?$"
+	.string "Customize your palette?$"
 
 LittlerootTown_BrendansHouse_2F_Text_SelectPalette:
 	.string "Select a palette:$"

@@ -33,6 +33,7 @@
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "mystery_gift.h"
+#include "new_game.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokeblock.h"
@@ -5139,4 +5140,29 @@ void SetBedroomDodunoMoves(void)
     SetMonMoveSlot(&gEnemyParty[0], MOVE_TEATIME, 0);
     for (u32 slot = 1; slot < MAX_MON_MOVES; slot++)
         SetMonMoveSlot(&gEnemyParty[0], MOVE_NONE, slot);
+}
+
+void SetBedroomPoster(void)
+{
+    static const u16 sPosterTiles[][2] =
+    {
+        {METATILE_BrendansMaysHouse_GreenPoster},
+        {METATILE_BrendansMaysHouse_RedPoster},
+        {METATILE_BrendansMaysHouse_BluePoster},
+        {METATILE_BrendansMaysHouse_LongPoster_Left, METATILE_BrendansMaysHouse_LongPoster_Right},
+        {METATILE_BrendansMaysHouse_SeaPoster_Left, METATILE_BrendansMaysHouse_SeaPoster_Right},
+        {METATILE_BrendansMaysHouse_SkyPoster_Left, METATILE_BrendansMaysHouse_SkyPoster_Right},
+    };
+    bool32 isMay = gSaveBlock2Ptr->playerGender == FEMALE;
+    u8 room = isMay ? MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F) : MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+    s16 x = MAP_OFFSET + (isMay ? 0 : 9);
+    // The Trainer ID is generated on New Game, so the poster stays fixed for this save.
+    u32 poster = GetTrainerId(gSaveBlock2Ptr->playerTrainerId) % ARRAY_COUNT(sPosterTiles);
+
+    if (gSaveBlock1Ptr->location.mapNum != room)
+        return;
+
+    MapGridSetMetatileIdAt(x, MAP_OFFSET, sPosterTiles[poster][0] | MAPGRID_IMPASSABLE);
+    if (sPosterTiles[poster][1] != 0)
+        MapGridSetMetatileIdAt(x + 1, MAP_OFFSET, sPosterTiles[poster][1] | MAPGRID_IMPASSABLE);
 }

@@ -57,7 +57,7 @@ EventScript_ChooseGiftPokemon2_NoMsg::
 	return
 
 Text_ChooseAGiftPokemon:
-	.string "{PLAYER} checked their notes…\n"
+	.string "{PLAYER} opened their storage…\n"
 	.string "Let's see which POKéMON they drafted!$"
 
 gText_ReceivedGiftMon::
