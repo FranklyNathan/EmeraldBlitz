@@ -388,6 +388,21 @@ PlayersHouse_2F_EventScript_Notebook::
 	release
 	end
 
+PlayersHouse_2F_EventScript_Blackjack::
+	lockall
+	msgbox PlayersHouse_2F_Text_PlayBlackjack, MSGBOX_YESNO
+	closemessage
+	goto_if_eq VAR_RESULT, NO, PlayersHouse_2F_EventScript_LeaveArcade
+	specialvar VAR_RESULT, StartBedroomBlackjack
+	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
+	waitstate
+PlayersHouse_2F_EventScript_LeaveArcade:
+	releaseall
+	end
+
+PlayersHouse_2F_Text_PlayBlackjack:
+	.string "Play Blackjack with 100 practice chips?$"
+
 PlayersHouse_2F_EventScript_GameCube::
 	msgbox PlayersHouse_2F_Text_ItsAGameCube, MSGBOX_SIGN
 	end
