@@ -55,7 +55,7 @@
     F(ICE_PUNCH) \
     F(THUNDER_PUNCH) \
     F(FIRE_PUNCH) \
-    F(WEATHER_BALL) \
+    F(TRI_ATTACK) \
     F(SEED_BOMB) \
     F(DARK_PULSE) \
     F(BUG_BUZZ) \

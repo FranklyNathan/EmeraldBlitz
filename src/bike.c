@@ -22,6 +22,10 @@
 #include "constants/vars.h"
 
 extern const struct Tileset gTileset_General;
+extern const struct Tileset gTileset_Dewford;
+extern const struct Tileset gTileset_Fallarbor;
+extern const struct Tileset gTileset_Shop;
+extern const struct Tileset gTileset_Slateport;
 
 // this file's functions
 static void MovePlayerOnMachBike(u8, u16, u16);
@@ -152,6 +156,31 @@ static bool32 CanUseBikeCrossingTile(s16 x, s16 y, u8 direction)
         && !CheckForRotatingGatePuzzleCollisionWithoutAnimation(direction, x, y);
 }
 
+static bool32 IsBikeHopSign(s16 x, s16 y)
+{
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+
+    if (MetatileBehavior_IsSignpost(MapGridGetMetatileBehaviorAt(x, y)))
+        return TRUE;
+
+    switch (MapGridGetMetatileIdAt(x, y))
+    {
+    case METATILE_General_Signpost:
+    case METATILE_General_TrainerTips:
+        return layout->primaryTileset == &gTileset_General;
+    case METATILE_Dewford_TrainerTips:
+        return layout->secondaryTileset == &gTileset_Dewford;
+    case METATILE_Fallarbor_TrainerTips:
+        return layout->secondaryTileset == &gTileset_Fallarbor;
+    case METATILE_Shop_TrainerTips:
+        return layout->secondaryTileset == &gTileset_Shop;
+    case METATILE_Slateport_TrainerTips:
+        return layout->secondaryTileset == &gTileset_Slateport;
+    default:
+        return FALSE;
+    }
+}
+
 bool32 Bike_GetSignHopLanding(u8 direction, s16 *landingX, s16 *landingY)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
@@ -165,9 +194,7 @@ bool32 Bike_GetSignHopLanding(u8 direction, s16 *landingX, s16 *landingY)
 
     MoveCoords(direction, &x, &y);
     if (!MapGridGetCollisionAt(x, y)
-     || (!MetatileBehavior_IsSignpost(MapGridGetMetatileBehaviorAt(x, y))
-      && (gMapHeader.mapLayout->primaryTileset != &gTileset_General
-       || MapGridGetMetatileIdAt(x, y) != METATILE_General_Signpost))
+     || !IsBikeHopSign(x, y)
      || !CanUseBikeCrossingTile(player->currentCoords.x, player->currentCoords.y, direction)
      || GetMapBorderIdAt(x, y) != CONNECTION_NONE
      || GetObjectEventIdByPosition(x, y, 0) != OBJECT_EVENTS_COUNT

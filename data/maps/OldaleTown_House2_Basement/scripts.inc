@@ -374,7 +374,7 @@ OldaleTown_House2_Basement_Mart_TMs:
 	.hword ITEM_TM_THUNDER_PUNCH
 	.hword ITEM_TM_TRICK_ROOM
 	.hword ITEM_TM_WATER_PULSE
-	.hword ITEM_TM_WEATHER_BALL
+	.hword ITEM_TM_TRI_ATTACK
 	.hword ITEM_TM_X_SCISSOR
 	.hword ITEM_TM_ZEN_HEADBUTT
 	.hword ITEM_HM_CUT

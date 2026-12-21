@@ -142,6 +142,7 @@
 // gTileset_Dewford
 #define METATILE_Dewford_Door              0x225
 #define METATILE_Dewford_Door_BattleTower  0x25D
+#define METATILE_Dewford_TrainerTips       0x232
 
 // gTileset_EliteFour
 #define METATILE_EliteFour_EntryDoor_ClosedBottom    0x20E
@@ -173,6 +174,7 @@
 
 // gTileset_Fallarbor
 #define METATILE_Fallarbor_AshField                  0x218
+#define METATILE_Fallarbor_TrainerTips               0x216
 #define METATILE_Fallarbor_AshGrass                  0x20A
 #define METATILE_Fallarbor_BrownCaveEntrance_Bottom  0x261
 #define METATILE_Fallarbor_BrownCaveEntrance_Top     0x259
@@ -217,6 +219,7 @@
 #define METATILE_General_Door_PokeMart         0x041
 #define METATILE_General_Grass                 0x001
 #define METATILE_General_Signpost              0x003
+#define METATILE_General_TrainerTips           0x01B
 #define METATILE_General_Grass_TreeLeft        0x1CE
 #define METATILE_General_Grass_TreeRight       0x1CF
 #define METATILE_General_Grass_TreeUp          0x00E
@@ -714,10 +717,12 @@
 #define METATILE_Shop_Laptop1_Normal  0x29D
 #define METATILE_Shop_Laptop2_Flash   0x260
 #define METATILE_Shop_Laptop2_Normal  0x2A5
+#define METATILE_Shop_TrainerTips      0x293
 
 // gTileset_Slateport
 #define METATILE_Slateport_Door             0x2DC
 #define METATILE_Slateport_Door_BattleTent  0x393
+#define METATILE_Slateport_TrainerTips      0x294
 
 // gTileset_Sootopolis
 #define METATILE_Sootopolis_Door             0x21E

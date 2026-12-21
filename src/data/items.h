@@ -12507,19 +12507,19 @@ const struct Item gItemsInfo[] =
         .secondaryId = MOVE_FIRE_PUNCH,
     },
 
-    [ITEM_TM_WEATHER_BALL] =
+    [ITEM_TM_TRI_ATTACK] =
     {
-        .name = ITEM_NAME("Weather Ball"),
+        .name = ITEM_NAME("Tri Attack"),
         .price = 3000,
         .description = COMPOUND_STRING(
-            "Inflicts damage at\n"
-            "a distance using the\n"
-            "weather's power."),
+            "The User strikes with\n"
+            "with a simultaneous\n"
+            "three-beam attack."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
-        .secondaryId = MOVE_WEATHER_BALL,
+        .secondaryId = MOVE_TRI_ATTACK,
     },
 
     [ITEM_TM_SEED_BOMB] =

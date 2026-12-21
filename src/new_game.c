@@ -22,6 +22,7 @@
 #include "tv.h"
 #include "coins.h"
 #include "text.h"
+#include "string_util.h"
 #include "trainer_card.h"
 #include "overworld.h"
 #include "mail.h"
@@ -52,9 +53,11 @@
 #include "preset_settings.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
+extern const u8 LittlerootTown_BrendansHouse_2F_EventScript_GiveEevee[];
+extern const u8 LittlerootTown_MaysHouse_2F_EventScript_GiveEevee[];
 
 static void ClearFrontierRecord(void);
-static void WarpToTruck(void);
+static void WarpToTruck(bool32 startInNathansLair);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -143,7 +146,7 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
-static void WarpToTruck(void)
+static void WarpToTruck(bool32 startInNathansLair)
 {
 if (gSaveBlock2Ptr->playerGender != MALE)    
     {
@@ -157,7 +160,6 @@ if (gSaveBlock2Ptr->playerGender != MALE)
         VarSet (VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2);
         VarSet(VAR_0x8004, 14);
     SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F), -1, 7, 4);
-    WarpIntoMap();
     }
 else
     {SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F), MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F), -1, 1, 4);
@@ -170,8 +172,12 @@ else
         FlagSet(FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK);
         VarSet (VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 2);
         VarSet(VAR_0x8004, 5);
-    WarpIntoMap();
     }
+
+    if (startInNathansLair)
+        SetWarpDestination(MAP_GROUP(MAP_OLDALE_TOWN_HOUSE2_BASEMENT), MAP_NUM(MAP_OLDALE_TOWN_HOUSE2_BASEMENT), WARP_ID_NONE, 13, 11);
+
+    WarpIntoMap();
 }
 
 void Sav2_ClearSetDefault(void)
@@ -192,6 +198,9 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
+    static const u8 sTestingPlayerName[] = _("Testing");
+    bool32 startInNathansLair = StringCompare(gSaveBlock2Ptr->playerName, sTestingPlayerName) == 0;
+
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
 
@@ -237,7 +246,7 @@ void NewGameInitData(void)
     InitDewfordTrend();
     ResetFanClub();
     ResetLotteryCorner();
-    WarpToTruck();
+    WarpToTruck(startInNathansLair);
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
@@ -272,6 +281,12 @@ void NewGameInitData(void)
     ResetDexNav();
     ClearFollowerNPCData();
     ApplyPlayerNamePresetSettings();
+
+    // The normal starter is given by the bedroom's map transition script.
+    if (startInNathansLair && !FlagGet(FLAG_GAVE_STARTER_EEVEE))
+        RunScriptImmediately(gSaveBlock2Ptr->playerGender == MALE
+                           ? LittlerootTown_BrendansHouse_2F_EventScript_GiveEevee
+                           : LittlerootTown_MaysHouse_2F_EventScript_GiveEevee);
 }
 
 static void ResetMiniGamesRecords(void)
