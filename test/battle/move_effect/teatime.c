@@ -133,7 +133,7 @@ SINGLE_BATTLE_TEST("Teatime fails if no Pokémon is holding a Berry")
     } SCENE {
         MESSAGE("Wobbuffet used Teatime!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Oh, this is just delightful");
     }
 }
 

@@ -313,11 +313,12 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC::
 	end
 
 LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC::
+	goto_if_set FLAG_BEDROOM_BLACKJACK_BROKEN, PlayersHouse_2F_EventScript_BlackjackOutOfOrder
 	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
-	goto PlayersHouse_2F_EventScript_PaletteCustomization
-	end
+	call PlayersHouse_2F_EventScript_Blackjack
+	goto LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC
 
 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE

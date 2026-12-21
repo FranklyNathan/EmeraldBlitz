@@ -45,7 +45,7 @@
 
 #define FLAG_BEDROOM_BLACKJACK_BROKEN 0x20
 #define FLAG_WHITEOUT_LAIR    0x21 // Set when player whites out, enables LAIR menu option
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_BEDROOM_DODUNO_ENCOUNTERED 0x22
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag

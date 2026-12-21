@@ -262,20 +262,23 @@ LittlerootTown_BrendansHouse_2F_EventScript_PC::
 	end
 
 LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
+	goto_if_set FLAG_BEDROOM_BLACKJACK_BROKEN, PlayersHouse_2F_EventScript_BlackjackOutOfOrder
 	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
-	goto PlayersHouse_2F_EventScript_PaletteCustomization
+	call PlayersHouse_2F_EventScript_Blackjack
+	goto LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC
 
 PlayersHouse_2F_EventScript_PaletteCustomization::
+	lockall
 	msgbox LittlerootTown_BrendansHouse_2F_Text_PaletteChoice, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, PlayersHouse_2F_EventScript_PCTurnOn
+	goto_if_eq VAR_RESULT, NO, PlayersHouse_2F_EventScript_FinishPaletteCustomization
 	call PlayersHouse_2F_EventScript_ShowPaletteMenu
-	goto PlayersHouse_2F_EventScript_PCTurnOn
+	goto PlayersHouse_2F_EventScript_FinishPaletteCustomization
 
 PlayersHouse_2F_EventScript_DefaultPalette::
 	setvar VAR_PLAYER_PALETTE_CHOICE, 0
-	goto PlayersHouse_2F_EventScript_PCTurnOn
+	goto PlayersHouse_2F_EventScript_FinishPaletteCustomization
 
 PlayersHouse_2F_EventScript_ShowPaletteMenu::
 	message LittlerootTown_BrendansHouse_2F_Text_SelectPalette
@@ -362,10 +365,8 @@ PlayersHouse_2F_EventScript_SelectBlackPalette::
 	msgbox LittlerootTown_BrendansHouse_2F_Text_PaletteSelectedBlack, MSGBOX_DEFAULT
 	return
 
-PlayersHouse_2F_EventScript_PCTurnOn::
+PlayersHouse_2F_EventScript_FinishPaletteCustomization:
 	callnative UpdatePlayerPalette
-	playse SE_PC_OFF
-	special DoPCTurnOffEffect
 	releaseall
 	end
 
@@ -389,8 +390,6 @@ PlayersHouse_2F_EventScript_Notebook::
 	end
 
 PlayersHouse_2F_EventScript_Blackjack::
-	lockall
-	goto_if_set FLAG_BEDROOM_BLACKJACK_BROKEN, PlayersHouse_2F_EventScript_BlackjackOutOfOrder
 	msgbox PlayersHouse_2F_Text_PlayBlackjack, MSGBOX_YESNO
 	closemessage
 	goto_if_eq VAR_RESULT, NO, PlayersHouse_2F_EventScript_LeaveArcade
@@ -400,8 +399,7 @@ PlayersHouse_2F_EventScript_Blackjack::
 	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
 	msgbox PlayersHouse_2F_Text_BlackjackBroke, MSGBOX_DEFAULT
 PlayersHouse_2F_EventScript_LeaveArcade:
-	releaseall
-	end
+	return
 
 PlayersHouse_2F_Text_PlayBlackjack:
 	.string "Play Blackjack for Pokédollars?$"
@@ -409,12 +407,13 @@ PlayersHouse_2F_Text_PlayBlackjack:
 PlayersHouse_2F_Text_BlackjackBroke:
 	.string "Oops, looks like the game broke.$"
 
-PlayersHouse_2F_EventScript_BlackjackOutOfOrder:
+PlayersHouse_2F_EventScript_BlackjackOutOfOrder::
 	msgbox PlayersHouse_2F_Text_BlackjackOutOfOrder, MSGBOX_DEFAULT
-	goto PlayersHouse_2F_EventScript_LeaveArcade
+	releaseall
+	end
 
 PlayersHouse_2F_Text_BlackjackOutOfOrder:
-	.string "Looks like it's out of order…$"
+	.string "Looks like it won't turn on anymore...$"
 
 PlayersHouse_2F_EventScript_GameCube::
 	msgbox PlayersHouse_2F_Text_ItsAGameCube, MSGBOX_SIGN
@@ -435,6 +434,32 @@ PlayersHouse_2F_EventScript_Receive_Fossil::
 	clearflag FLAG_UNUSED_0x264
 	releaseall
 	end
+
+PlayersHouse_2F_EventScript_DodunoBox::
+	lockall
+	goto_if_set FLAG_BEDROOM_DODUNO_ENCOUNTERED, PlayersHouse_2F_EventScript_DodunoBoxAfterBattle
+	msgbox PlayersHouse_2F_Text_DodunoBoxFirst, MSGBOX_DEFAULT
+	closemessage
+	setwildbattle SPECIES_DODUNO, 8
+	special SetBedroomDodunoMoves
+	setflag FLAG_BEDROOM_DODUNO_ENCOUNTERED
+	dowildbattle
+	releaseall
+	end
+
+PlayersHouse_2F_EventScript_DodunoBoxAfterBattle:
+	msgbox PlayersHouse_2F_Text_DodunoBoxAfterBattle, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PlayersHouse_2F_Text_DodunoBoxFirst:
+	.string "{PLAYER} peered into the box...\n"
+	.string "A Pokémon lept out!$"
+
+PlayersHouse_2F_Text_DodunoBoxAfterBattle:
+	.string "{PLAYER} peered into the box...\p"
+	.string "Doduno looks to be having a grand\n"
+	.string "old time in there.$"
 
 LittlerootTown_BrendansHouse_2F_EventScript_MailBox::
 	lock

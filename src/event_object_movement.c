@@ -38,6 +38,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "tilesets.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
 #include "util.h"
@@ -51,6 +52,7 @@
 #include "constants/items.h"
 #include "constants/mauville_old_man.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/metatile_labels.h"
 #include "constants/rgb.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
@@ -10177,8 +10179,15 @@ static void UpdateObjectEventElevationAndPriority(struct ObjectEvent *objEvent, 
             objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     }
 
-    sprite->subspriteTableNum = sElevationToSubspriteTableNum[objEvent->previousElevation];
-    sprite->oam.priority = sElevationToPriority[objEvent->previousElevation];
+    // The box tops are passable from both the raised furniture and the floor.
+    // Draw behind them even when the transition tile retains the furniture's elevation.
+    if (objEvent->previousElevation == 4
+     && objEvent->currentElevation == 0
+     && gMapHeader.mapLayout->secondaryTileset == &gTileset_BrendansMaysHouse
+     && MapGridGetMetatileIdAt(objEvent->currentCoords.x, objEvent->currentCoords.y) == METATILE_BrendansMaysHouse_BoxStackTop)
+        InitObjectPriorityByElevation(sprite, 3);
+    else
+        InitObjectPriorityByElevation(sprite, objEvent->previousElevation);
 }
 
 static void InitObjectPriorityByElevation(struct Sprite *sprite, u8 elevation)

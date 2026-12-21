@@ -230,7 +230,7 @@
       "x": 7,
       "y": 7,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -252,11 +252,19 @@
   "bg_events": [
     {
       "type": "sign",
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PlayersHouse_2F_EventScript_DodunoBox"
+    },
+    {
+      "type": "sign",
       "x": 4,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "PlayersHouse_2F_EventScript_Blackjack"
+      "script": "PlayersHouse_2F_EventScript_PaletteCustomization"
     },
     {
       "type": "sign",
@@ -292,7 +300,7 @@
     },
     {
       "type": "sign",
-      "x": 8,
+      "x": 0,
       "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

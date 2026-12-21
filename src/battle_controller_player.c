@@ -38,6 +38,7 @@
 #include "constants/battle_move_effects.h"
 #include "constants/battle_partner.h"
 #include "constants/items.h"
+#include "constants/maps.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/songs.h"
@@ -236,6 +237,18 @@ static u32 GetNextBall(u32 ballId)
     return ballId;
 }
 
+static bool32 BattleMenuShowsEnemy(void)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        return TRUE;
+
+    // The bedroom encounter uses the trainer menu without changing its battle type.
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
+        && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
+         || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F))
+        && GetMonData(&gEnemyParty[0], MON_DATA_SPECIES) == SPECIES_DODUNO;
+}
+
 static void HandleInputChooseAction(u32 battler);
 
 static void WaitForTauntCry(u32 battler)
@@ -347,7 +360,7 @@ static void HandleInputChooseAction(u32 battler)
         PlaySE(SE_SELECT);
         TryHideLastUsedBall();
 
-        if (gActionSelectionCursor[battler] == 1 && (gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        if (gActionSelectionCursor[battler] == 1 && BattleMenuShowsEnemy())
         {
             // Open enemy party menu
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
@@ -428,15 +441,12 @@ static void HandleInputChooseAction(u32 battler)
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_CANCEL_PARTNER, 0);
             BtlController_Complete(battler);
         }
-        else if (B_QUICK_MOVE_CURSOR_TO_RUN)
+        else if (B_QUICK_MOVE_CURSOR_TO_RUN && !BattleMenuShowsEnemy())
         {
-            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)) // If wild battle, pressing B moves cursor to "Run".
-            {
-                PlaySE(SE_SELECT);
-                ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
-                gActionSelectionCursor[battler] = 1;
-                ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-            }
+            PlaySE(SE_SELECT);
+            ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
+            gActionSelectionCursor[battler] = 1;
+            ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
         }
     }
     else if (JOY_NEW(START_BUTTON))
@@ -2071,7 +2081,7 @@ static void PlayerHandleChooseAction(u32 battler)
     gBattlerControllerFuncs[battler] = HandleChooseActionAfterDma3;
     BattleTv_ClearExplosionFaintCause();
 
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    if (BattleMenuShowsEnemy())
         BattlePutTextOnWindow(gText_BattleMenuTrainer, B_WIN_ACTION_MENU);
     else
         BattlePutTextOnWindow(sText_BattleMenuWild, B_WIN_ACTION_MENU);

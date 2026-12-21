@@ -422,16 +422,7 @@ static const u16 sFarfetchdGalarEggMoveLearnset[] = {
 
 #if P_FAMILY_DODUO
 static const u16 sDoduoEggMoveLearnset[] = {
-    MOVE_QUICK_ATTACK,
-    MOVE_SUPERSONIC,
-    MOVE_HAZE,
-    MOVE_FEINT_ATTACK,
-    MOVE_FLAIL,
-    MOVE_ENDEAVOR,
-    MOVE_MIRROR_MOVE,
     MOVE_BRAVE_BIRD,
-    MOVE_NATURAL_GIFT,
-    MOVE_ASSURANCE,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_DODUO
@@ -802,20 +793,7 @@ static const u16 sEeveeEggMoveLearnset[] = {
 
 #if P_FAMILY_OMANYTE
 static const u16 sOmanyteEggMoveLearnset[] = {
-    MOVE_BUBBLE_BEAM,
-    MOVE_AURORA_BEAM,
-    MOVE_SLAM,
-    MOVE_SUPERSONIC,
-    MOVE_HAZE,
     MOVE_SPIKES,
-    MOVE_KNOCK_OFF,
-    MOVE_WRING_OUT,
-    MOVE_TOXIC_SPIKES,
-    MOVE_MUDDY_WATER,
-    MOVE_BIDE,
-    MOVE_WATER_PULSE,
-    MOVE_WHIRLPOOL,
-    MOVE_REFLECT_TYPE,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_OMANYTE
@@ -825,15 +803,11 @@ static const u16 sKabutoEggMoveLearnset[] = {
     MOVE_BUBBLE_BEAM,
     MOVE_AURORA_BEAM,
     MOVE_RAPID_SPIN,
-    MOVE_FLAIL,
     MOVE_KNOCK_OFF,
-    MOVE_CONFUSE_RAY,
     MOVE_MUD_SHOT,
     MOVE_ICY_WIND,
     MOVE_SCREECH,
     MOVE_GIGA_DRAIN,
-    MOVE_FORESIGHT,
-    MOVE_TAKE_DOWN,
     MOVE_UNAVAILABLE,
 };
 #endif //P_FAMILY_KABUTO
@@ -929,7 +903,6 @@ static const u16 sSentretEggMoveLearnset[] = {
 #if P_FAMILY_HOOTHOOT
 static const u16 sHoothootEggMoveLearnset[] = {
     MOVE_MIRROR_MOVE,
-    MOVE_SUPERSONIC,
     MOVE_FEINT_ATTACK,
     MOVE_WING_ATTACK,
     MOVE_WHIRLWIND,

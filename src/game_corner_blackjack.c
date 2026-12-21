@@ -111,6 +111,7 @@ enum
 enum
 {
     BJ_STATE_INIT,
+    BJ_STATE_FADE_IN,
     BJ_STATE_PROCESS_INPUT,
     BJ_STATE_COMPLETED_WAIT_FOR_SOUND,
     BJ_STATE_PROCESS_COMPLETED_INPUT,
@@ -2026,10 +2027,9 @@ static void InitBJScreen(void)
 
 	CopyBgTilemapBufferToVram(BJ_BG_BASE);
 	CopyBgTilemapBufferToVram(BJ_WIN_MENU);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_BG2_ON);
-    ShowBg(BJ_BG_BASE);
-	ShowBg(BJ_WIN_MENU);
-    BeginNormalPaletteFade(0xFFFFFFFF, 0, 16, 0, RGB_BLACK);
+    // Keep the display dark until the background, windows, and sprites are ready.
+    BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+    BuildOamBuffer();
     SetVBlankCallback(BJVBlankCallback);
     SetMainCallback2(BJMainCallback);
     CreateTask(BJMain, 1);
@@ -2047,6 +2047,16 @@ static void BJMain(u8 taskId)
     switch (sBlackJack->state)
     {
     case BJ_STATE_INIT:
+        if (FreeTempTileDataBuffersIfPossible() || IsDma3ManagerBusyWithBgCopy())
+            break;
+
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+        ShowBg(BJ_BG_BASE);
+        ShowBg(BJ_WIN_MENU);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        sBlackJack->state = BJ_STATE_FADE_IN;
+        break;
+    case BJ_STATE_FADE_IN:
         if (!gPaletteFade.active) {
             sBlackJack->state = BJ_STATE_PROCESS_INPUT;
 		}

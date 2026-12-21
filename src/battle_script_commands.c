@@ -2729,7 +2729,7 @@ static void Cmd_resultmessage(void)
             stringId = STRINGID_PKMNENDUREDHIT;
             break;
         case MOVE_RESULT_FAILED:
-            stringId = STRINGID_BUTITFAILED;
+            stringId = gCurrentMove == MOVE_TEATIME ? STRINGID_TEATIME_FAILED : STRINGID_BUTITFAILED;
             break;
         case MOVE_RESULT_DOESNT_AFFECT_FOE:
             if (IsDoubleSpreadMove())
@@ -2787,7 +2787,7 @@ static void Cmd_resultmessage(void)
             }
             else if (*moveResultFlags & MOVE_RESULT_FAILED)
             {
-                stringId = STRINGID_BUTITFAILED;
+                stringId = gCurrentMove == MOVE_TEATIME ? STRINGID_TEATIME_FAILED : STRINGID_BUTITFAILED;
             }
             else if (B_AFFECTION_MECHANICS == TRUE && (*moveResultFlags & MOVE_RESULT_FOE_ENDURED_AFFECTION))
             {
@@ -6297,6 +6297,8 @@ static void Cmd_moveend(void)
 
                 // Not strictly a protect effect, but works the same way
                 if (IsBattlerUsingBeakBlast(gBattlerTarget)
+                 // A charging move hasn't made contact yet. Power Herb clears multipleTurns before it hits.
+                 && !(gProtectStructs[gBattlerAttacker].chargingTurn && gBattleMons[gBattlerAttacker].volatiles.multipleTurns)
                  && CanBeBurned(gBattlerAttacker, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker))
                  && !(gBattleStruct->moveResultFlags[gBattlerTarget] & MOVE_RESULT_NO_EFFECT))
                 {

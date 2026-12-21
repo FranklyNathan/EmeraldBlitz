@@ -112,6 +112,24 @@ SINGLE_BATTLE_TEST("Beak Blast burns only when contact moves are used")
     }
 }
 
+SINGLE_BATTLE_TEST("Beak Blast only burns Fly if it makes contact that turn")
+{
+    bool32 lands;
+    PARAMETRIZE { lands = FALSE; }
+    PARAMETRIZE { lands = TRUE; }
+
+    GIVEN {
+        ASSUME(MoveMakesContact(MOVE_FLY));
+        ASSUME(GetMovePriority(MOVE_BEAK_BLAST) < GetMovePriority(MOVE_FLY));
+        PLAYER(SPECIES_TOUCANNON) { Ability(ABILITY_NO_GUARD); }
+        OPPONENT(SPECIES_SKARMORY) { if (lands) Item(ITEM_POWER_HERB); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_BEAK_BLAST); MOVE(opponent, MOVE_FLY); }
+    } THEN {
+        EXPECT_EQ(opponent->status1, lands ? STATUS1_BURN : STATUS1_NONE);
+    }
+}
+
 SINGLE_BATTLE_TEST("Beak Blast doesn't burn fire types")
 {
     GIVEN {

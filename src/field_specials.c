@@ -5133,3 +5133,10 @@ void Special_BufferGrandPrixPosterName(void)
 
     StringCopy(gStringVar1, sGrandPrixPosterNames[sGrandPrixPosterNameIndex]);
 }
+
+void SetBedroomDodunoMoves(void)
+{
+    SetMonMoveSlot(&gEnemyParty[0], MOVE_TEATIME, 0);
+    for (u32 slot = 1; slot < MAX_MON_MOVES; slot++)
+        SetMonMoveSlot(&gEnemyParty[0], MOVE_NONE, slot);
+}
