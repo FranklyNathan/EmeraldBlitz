@@ -1,6 +1,7 @@
 // Blackjack adapted from heyopc/pokeemerald-gamecorner-expansion.
 #include "global.h"
 #include "malloc.h"
+#include "money.h"
 #include "bg.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -38,9 +39,9 @@ static const u8 sText_YouLose[] = _("You lose!");
 static const u8 sText_YouWin[] = _("You win!");
 static const u8 sText_Push[] = _("PUSH!");
 static const u8 sText_BlackJack[] = _("BLACKJACK!");
-static const u8 sText_Betting[] = _("Bet: {STR_VAR_1} chips.");
-static const u8 sText_NoBetting[] = _("Bet: 0 chips.");
-static const u8 sText_NoMoney[] = _("You need more chips.");
+static const u8 sText_Betting[] = _("Bet: ¥{STR_VAR_1}.");
+static const u8 sText_NoBetting[] = _("Bet: ¥0.");
+static const u8 sText_NoMoney[] = _("You need more money.");
 
 enum
 {
@@ -152,7 +153,9 @@ enum {
 #define bustState BUST_0
 #define pushState PUSH_0
 
-#define MAX_SPRITES_CREDIT 4
+#define MAX_SPRITES_CREDIT MAX_MONEY_DIGITS
+#define BJ_MAX_HANDS 3
+#define BJ_MAX_BET 100
 #define MAX_SPRITES_PLAYER 2
 #define MAX_SPRITES_DEALER 2
 
@@ -160,9 +163,9 @@ enum {
 #define MAX_DEALER_CARDS 9
 
 struct BlackJack {
-    u16 chips;
+    u8 handsPlayed;
     u8 textWindowId;
-    u16 bet;
+    u32 bet;
     u16 dealerTotal;
     u16 playerTotal;
     u16 options;
@@ -327,7 +330,7 @@ static const u16 sCursorTiles_Pal[] = INCBIN_U16("graphics/blackjack/cursor.gbap
 static const u32 sPopup_Gfx[] = INCBIN_U32("graphics/blackjack/popup.4bpp.lz");
 
 static void ShowHelpBar(const u8 *str);
-static void SetCreditDigits(u16);
+static void SetCreditDigits(u32);
 static void SetPlayerDigits(u16);
 static void SetDealerDigits(u16);
 static void CreatePlayerSprites();
@@ -1652,14 +1655,13 @@ static const struct SpriteTemplate sSpriteTemplate_Option3 =
 
 bool8 StartBedroomBlackjack(void)
 {
-    if (GetTaskCount() >= NUM_TASKS)
+    if (FlagGet(FLAG_BEDROOM_BLACKJACK_BROKEN) || GetTaskCount() >= NUM_TASKS)
         return FALSE;
 
     sBlackJack = AllocZeroed(sizeof(struct BlackJack));
     if (sBlackJack == NULL)
         return FALSE;
 
-    sBlackJack->chips = 100;
     CreateTask(FadeToBJScreen, 0);
     return TRUE;
 }
@@ -1763,34 +1765,16 @@ static void BJMainCallback(void)
     UpdatePaletteFade();
 }
 
-static void SetCreditDigits(u16 num)
+static void SetCreditDigits(u32 amount)
 {
-    u8 i;
-    u16 d = 1000;
-
-    for (i = 0; i < 4; i++)
+    for (u32 i = MAX_SPRITES_CREDIT; i > 0; i--)
     {
-        u8 digit = num / d;
-
-        gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].invisible = FALSE;
-
-        gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].oam.tileNum =
-            gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].sheetTileStart + (digit * 2);
-
-        gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].oam.priority = 2;
-
-        num = num % d;
-        d = d / 10;
+        struct Sprite *digitSprite = &gSprites[sBlackJack->CreditSpriteIds[i - 1]];
+        digitSprite->invisible = amount == 0 && i != MAX_SPRITES_CREDIT;
+        digitSprite->oam.tileNum = digitSprite->sheetTileStart + (amount % 10) * 2;
+        digitSprite->oam.priority = 2;
+        amount /= 10;
     }
-
-    for (i = 0; i < 4; i++) {
-        if (gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].invisible == FALSE) {
-
-        } else {
-            gSprites[sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS]].invisible = FALSE;
-        }
-    }
-
     BuildOamBuffer();
 }
 
@@ -1875,18 +1859,8 @@ static void CreateCreditSprites(void)
 
     for (i = 0; i < MAX_SPRITES_CREDIT; i++)
     {
-		if (i == 0){
-        sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS] = CreateSprite(&sSpriteTemplate_CreditDigit, 188, 39, 2);
-		}
-		if (i == 1){
-        sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS] = CreateSprite(&sSpriteTemplate_CreditDigit, 8 + 188, 39, 2);
-		}
-		if (i == 2){
-        sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS] = CreateSprite(&sSpriteTemplate_CreditDigit, 16 + 188, 39, 2);
-		}
-		if (i == 3){
-        sBlackJack->CreditSpriteIds[i + SPR_CREDIT_DIGITS] = CreateSprite(&sSpriteTemplate_CreditDigit, 24 + 188, 39, 2);
-		}
+        u32 x = 212 - (MAX_SPRITES_CREDIT - 1 - i) * 8;
+        sBlackJack->CreditSpriteIds[i] = CreateSprite(&sSpriteTemplate_CreditDigit, x, 39, 2);
     }
 }
 
@@ -2002,7 +1976,7 @@ static void InitBJScreen(void)
 	sBlackJack->playerTotal = 0;
 	sBlackJack->dealerTotal = 0;
 
-	if ((sBlackJack->chips) >= 10) // If you can afford to play
+	if ((GetMoney(&gSaveBlock1Ptr->money)) >= 10) // If you can afford to play
 		{
 		sBlackJack->options = 0; // 0 = Bet, 1 = Hit, 2 = Double, 3 = Insurance, 4 = None
 		}
@@ -2016,7 +1990,7 @@ static void InitBJScreen(void)
 
 	CreatePlayerSprites();
 	CreateDealerSprites();
-	SetCreditDigits(sBlackJack->chips);
+	SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 	SetPlayerDigits(sBlackJack->playerTotal);
 	SetDealerDigits(sBlackJack->dealerTotal);
 	CreateCursorSprite();
@@ -2039,8 +2013,6 @@ static void InitBJScreen(void)
 	sBlackJack->exitToggle =  0;
 	AdjustCards();
 	ShuffleCards();
-
-	gSprites[sBlackJack->CreditSpriteIds[0 + SPR_CREDIT_DIGITS]].x = 188;
 
 	DeactivateAllTextPrinters();
 
@@ -2116,17 +2088,10 @@ static void ShowMessage(const u8 *str)
 
 static void PrintInitMessage(void)
 {
-	u8 bet;
-	bet = sBlackJack->bet;
-
-	if (sBlackJack->chips > 9) { // You can play
-	ConvertUIntToDecimalStringN(gStringVar1, bet, STR_CONV_MODE_LEFT_ALIGN, 3);
-		ShowMessage(sText_NoBetting);
-	}
-	else
-	{
-		ShowMessage(sText_NoMoney);
-	}
+    if (GetMoney(&gSaveBlock1Ptr->money) >= 10)
+        ShowMessage(sText_NoBetting);
+    else
+        ShowMessage(sText_NoMoney);
 }
 
 static void HandleInput_BJComplete(void)
@@ -2221,11 +2186,20 @@ static void DeleteCards(void)
 
 static void Reset(void)
 {
+    sBlackJack->bet = 0;
+    if (++sBlackJack->handsPlayed >= BJ_MAX_HANDS)
+    {
+        FlagSet(FLAG_BEDROOM_BLACKJACK_BROKEN);
+        sBlackJack->resetRound = TRUE;
+        sBlackJack->state = BJ_STATE_START_EXIT;
+        return;
+    }
+
 	HideAllCards();
 	BuildOamBuffer();
 	BGrefresh();
 	sBlackJack->hasBlackjack = FALSE;
-	sBlackJack->bet = 0;
+	sBlackJack->hasInsurance = FALSE;
 	sBlackJack->dealerTotal = 0;
 	sBlackJack->playerTotal = 0;
 	sBlackJack->numDealerCards = 0;
@@ -2236,12 +2210,12 @@ static void Reset(void)
 	gSprites[sBlackJack->LogoId].invisible = FALSE;
 	SetDealerDigits(sBlackJack->dealerTotal);
 	SetPlayerDigits(sBlackJack->playerTotal);
-	SetCreditDigits(sBlackJack->chips);
+	SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 	DeleteCards();
 	LoadSpritePalettes(sSpritePalettes);
 	ShuffleCards();
 	AdjustCards();
-	sBlackJack->options = 0;
+	sBlackJack->options = GetMoney(&gSaveBlock1Ptr->money) >= 10 ? 0 : 4;
 	SetMode(sBlackJack->options);
 	sBlackJack->exitToggle = 0;
 	sBlackJack->resetRound = TRUE;
@@ -2274,8 +2248,8 @@ static void Push(void)
         case PUSH_2:
 
             PlaySE(SE_SHOP);
-            sBlackJack->chips = min(9999, sBlackJack->chips + (sBlackJack->bet));
-            SetCreditDigits(sBlackJack->chips);
+            AddMoney(&gSaveBlock1Ptr->money, sBlackJack->bet);
+            SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
             sBlackJack->waitTimer = 30;
             sBlackJack->pushState = 3;
             break;
@@ -2387,7 +2361,6 @@ static void ProcessLose(void)
 
 static void Win(void)
 {
-	u16 winnings;
 
 	switch (sBlackJack->winState)
 	{
@@ -2413,42 +2386,8 @@ static void Win(void)
 		case WIN_2:
 
 			PlaySE(SE_SHOP);
-			if (((sBlackJack->bet * 2) + sBlackJack->chips) < 9999)
-			{
-				if (sBlackJack->hasBlackjack == TRUE)
-				{
-					// 3:2 payout
-					winnings = (sBlackJack->bet * 3) / 2;
-
-					if ((sBlackJack->chips + winnings) <= 9999)
-					{
-						sBlackJack->chips = min(9999, sBlackJack->chips + (winnings));
-					}
-					else
-					{
-						sBlackJack->chips = 9999;
-					}
-				}
-				else
-				{
-					// Regular 1:1 payout
-					winnings = sBlackJack->bet * 2;
-
-					if ((sBlackJack->chips + winnings) <= 9999)
-					{
-						sBlackJack->chips = min(9999, sBlackJack->chips + (winnings));
-					}
-					else
-					{
-						sBlackJack->chips = 9999;
-					}
-				}
-			}
-			else
-			{
-				sBlackJack->chips = 9999;
-			}
-			SetCreditDigits(sBlackJack->chips);
+            AddMoney(&gSaveBlock1Ptr->money, sBlackJack->bet * 2);
+			SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 			sBlackJack->waitTimer = 30;
 			sBlackJack->winState = WIN_3;
 			break;
@@ -2535,7 +2474,7 @@ static void Stand(void)
 			{
 				if (sBlackJack->dealerTotal == 21)
 				{
-					sBlackJack->chips = min(9999, sBlackJack->chips + (sBlackJack->bet));
+					AddMoney(&gSaveBlock1Ptr->money, sBlackJack->bet);
 					sBlackJack->hasInsurance = FALSE;
 				}
 				else {
@@ -2698,9 +2637,9 @@ static void Double(void)
 		case DOUBLE_0:
 
 			PlaySE(SE_SHOP);
-			sBlackJack->chips = sBlackJack->chips - sBlackJack->bet;
+			RemoveMoney(&gSaveBlock1Ptr->money, sBlackJack->bet);
 			sBlackJack->bet = (sBlackJack->bet * 2);
-			SetCreditDigits(sBlackJack->chips);
+			SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 			sBlackJack->options = 4;
 			SetMode(sBlackJack->options);
 			sBlackJack->waitTimer = 100000;
@@ -2876,15 +2815,15 @@ static void AButton(void)
 		{
 			if (sBlackJack->options == 0) // +100
 			{
-				if ((sBlackJack->chips) > 9) // enough
+				if (sBlackJack->bet + 10 <= BJ_MAX_BET && IsEnoughMoney(&gSaveBlock1Ptr->money, 10))
 				{
 					BGrefresh();
 					PlaySE(SE_VEND);
-					sBlackJack->chips -= 10;
+					RemoveMoney(&gSaveBlock1Ptr->money, 10);
 					sBlackJack->bet = (sBlackJack->bet + 10);
 					bet = sBlackJack->bet;
 					num = CountDigits(sBlackJack->bet);
-					SetCreditDigits(sBlackJack->chips);
+					SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 					ConvertUIntToDecimalStringN(gStringVar1, bet, STR_CONV_MODE_LEADING_ZEROS, num);
 					gStringVar4[0] = '\0';
 					StringExpandPlaceholders(gStringVar4, sText_Betting);
@@ -2924,11 +2863,11 @@ static void AButton(void)
 				{
 					BGrefresh();
 					PlaySE(SE_VEND);
-					sBlackJack->chips = min(9999, sBlackJack->chips + (10));
+					AddMoney(&gSaveBlock1Ptr->money, 10);
 					sBlackJack->bet = (sBlackJack->bet - 10);
 					bet = sBlackJack->bet;
 					num = CountDigits(sBlackJack->bet);
-					SetCreditDigits(sBlackJack->chips);
+					SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 					ConvertUIntToDecimalStringN(gStringVar1, bet, STR_CONV_MODE_LEADING_ZEROS, num);
 					gStringVar4[0] = '\0';
 					StringExpandPlaceholders(gStringVar4, sText_Betting);
@@ -3020,7 +2959,7 @@ static void AButton(void)
 						if ((sBlackJack->playerTotal >= 9) && (sBlackJack->playerTotal <= 11) &&
 							(sBlackJack->dealerTotal != 11))
 						{
-							if (sBlackJack->chips > sBlackJack->bet) {
+							if (IsEnoughMoney(&gSaveBlock1Ptr->money, sBlackJack->bet)) {
 							sBlackJack->options = 2;
 							SetMode(sBlackJack->options);
 							}
@@ -3034,7 +2973,7 @@ static void AButton(void)
 
 						if ((sBlackJack->dealerTotal == 11))
 						{
-							if (sBlackJack->chips > (sBlackJack->bet / 2)) {
+							if (IsEnoughMoney(&gSaveBlock1Ptr->money, sBlackJack->bet / 2)) {
 							sBlackJack->options = 3;
 							SetMode(sBlackJack->options);
 							}
@@ -3067,8 +3006,8 @@ static void AButton(void)
 				PlaySE(SE_SHOP);
 				sBlackJack->options = 4;
 				SetMode(sBlackJack->options);
-				sBlackJack->chips -= sBlackJack->bet / 2;
-				SetCreditDigits(sBlackJack->chips);
+				RemoveMoney(&gSaveBlock1Ptr->money, sBlackJack->bet / 2);
+				SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 				// delay?
 				sBlackJack->hasInsurance = TRUE;
 				sBlackJack->options = 1;
@@ -3336,9 +3275,9 @@ static void ShowHelpBar(const u8 *str)
 
 static void StartExitBJ(void)
 {
-	if (sBlackJack->bet > 0)
+	if (sBlackJack->bet > 0 && !sBlackJack->exitToggle)
 	{
-		sBlackJack->chips = min(9999, sBlackJack->chips + (sBlackJack->bet));
+		AddMoney(&gSaveBlock1Ptr->money, sBlackJack->bet);
 		sBlackJack->bet = 0;
 	}
     BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
@@ -3349,6 +3288,7 @@ static void ExitBJ(void)
 {
     if (!gPaletteFade.active)
     {
+        gSpecialVar_Result = sBlackJack->handsPlayed >= BJ_MAX_HANDS;
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         Free(GetBgTilemapBuffer(BJ_BG_BASE));
         FreeAllWindowBuffers();

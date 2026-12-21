@@ -390,18 +390,31 @@ PlayersHouse_2F_EventScript_Notebook::
 
 PlayersHouse_2F_EventScript_Blackjack::
 	lockall
+	goto_if_set FLAG_BEDROOM_BLACKJACK_BROKEN, PlayersHouse_2F_EventScript_BlackjackOutOfOrder
 	msgbox PlayersHouse_2F_Text_PlayBlackjack, MSGBOX_YESNO
 	closemessage
 	goto_if_eq VAR_RESULT, NO, PlayersHouse_2F_EventScript_LeaveArcade
 	specialvar VAR_RESULT, StartBedroomBlackjack
 	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
 	waitstate
+	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
+	msgbox PlayersHouse_2F_Text_BlackjackBroke, MSGBOX_DEFAULT
 PlayersHouse_2F_EventScript_LeaveArcade:
 	releaseall
 	end
 
 PlayersHouse_2F_Text_PlayBlackjack:
-	.string "Play Blackjack with 100 practice chips?$"
+	.string "Play Blackjack for Pokédollars?$"
+
+PlayersHouse_2F_Text_BlackjackBroke:
+	.string "Oops, looks like the game broke.$"
+
+PlayersHouse_2F_EventScript_BlackjackOutOfOrder:
+	msgbox PlayersHouse_2F_Text_BlackjackOutOfOrder, MSGBOX_DEFAULT
+	goto PlayersHouse_2F_EventScript_LeaveArcade
+
+PlayersHouse_2F_Text_BlackjackOutOfOrder:
+	.string "Looks like it's out of order…$"
 
 PlayersHouse_2F_EventScript_GameCube::
 	msgbox PlayersHouse_2F_Text_ItsAGameCube, MSGBOX_SIGN
