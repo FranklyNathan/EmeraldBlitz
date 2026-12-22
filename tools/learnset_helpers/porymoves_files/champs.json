@@ -468,5 +468,29 @@
     ],
     "TutorMoves": [],
     "EggMoves": []
+  },
+  "MEOWSTIC-M": {
+    "LevelMoves": [],
+    "TMMoves": [
+      "MOVE_TRI_ATTACK"
+    ],
+    "TutorMoves": [],
+    "EggMoves": []
+  },
+  "MEOWSTIC-F": {
+    "LevelMoves": [],
+    "TMMoves": [
+      "MOVE_TRI_ATTACK"
+    ],
+    "TutorMoves": [],
+    "EggMoves": []
+  },
+  "DRAMPA": {
+    "LevelMoves": [],
+    "TMMoves": [
+      "MOVE_TRI_ATTACK"
+    ],
+    "TutorMoves": [],
+    "EggMoves": []
   }
 }

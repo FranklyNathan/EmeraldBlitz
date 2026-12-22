@@ -103,6 +103,7 @@
 #define METATILE_BikeShop_Wall_Edge_Top            0x281
 
 // gTileset_BrendansMaysHouse
+#define METATILE_BrendansMaysHouse_BluePoster              0x2CB
 #define METATILE_BrendansMaysHouse_BookOnTable             0x293
 #define METATILE_BrendansMaysHouse_BoxStackTop             0x26A
 #define METATILE_BrendansMaysHouse_BrendanPC_Off           0x25A
@@ -112,19 +113,18 @@
 #define METATILE_BrendansMaysHouse_Dresser_TopLeft         0x2C5
 #define METATILE_BrendansMaysHouse_Dresser_TopRight        0x2C6
 #define METATILE_BrendansMaysHouse_GreenPoster             0x2C9
-#define METATILE_BrendansMaysHouse_RedPoster               0x2CA
-#define METATILE_BrendansMaysHouse_BluePoster              0x2CB
 #define METATILE_BrendansMaysHouse_LongPoster_Left         0x2CC
 #define METATILE_BrendansMaysHouse_LongPoster_Right        0x2CD
-#define METATILE_BrendansMaysHouse_SeaPoster_Left          0x2CE
-#define METATILE_BrendansMaysHouse_SeaPoster_Right         0x2CF
-#define METATILE_BrendansMaysHouse_SkyPoster_Left          0x2D0
-#define METATILE_BrendansMaysHouse_SkyPoster_Right         0x2D1
 #define METATILE_BrendansMaysHouse_MayPC_Off               0x259
 #define METATILE_BrendansMaysHouse_MayPC_On                0x27E
 #define METATILE_BrendansMaysHouse_MovingBox_Closed        0x268
 #define METATILE_BrendansMaysHouse_MovingBox_Open          0x270
 #define METATILE_BrendansMaysHouse_MovingBox_TwoFlapsOpen  0x2C4
+#define METATILE_BrendansMaysHouse_RedPoster               0x2CA
+#define METATILE_BrendansMaysHouse_SeaPoster_Left          0x2CE
+#define METATILE_BrendansMaysHouse_SeaPoster_Right         0x2CF
+#define METATILE_BrendansMaysHouse_SkyPoster_Left          0x2D0
+#define METATILE_BrendansMaysHouse_SkyPoster_Right         0x2D1
 
 // gTileset_Building
 #define METATILE_Building_PC_Off  0x004

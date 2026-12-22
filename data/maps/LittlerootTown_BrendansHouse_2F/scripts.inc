@@ -409,6 +409,7 @@ PlayersHouse_2F_EventScript_Blackjack::
 	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
 	waitstate
 	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
+	playse SE_BANG
 	msgbox PlayersHouse_2F_Text_BlackjackBroke, MSGBOX_DEFAULT
 PlayersHouse_2F_EventScript_LeaveArcade:
 	return
@@ -417,7 +418,7 @@ PlayersHouse_2F_Text_PlayBlackjack:
 	.string "Play blackjack for Pokédollars?$"
 
 PlayersHouse_2F_Text_BlackjackBroke:
-	.string "Oops, looks like the game broke.$"
+	.string "Oops, looks like the game crashed.$"
 
 PlayersHouse_2F_EventScript_BlackjackOutOfOrder::
 	msgbox PlayersHouse_2F_Text_BlackjackOutOfOrder, MSGBOX_DEFAULT
