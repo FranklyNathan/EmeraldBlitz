@@ -10162,8 +10162,31 @@ static const u8 sElevationToSubspriteTableNum[] = {
     1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 0, 0, 1,
 };
 
+static bool8 IsBrendansMaysHouseBoxStackTransition(struct ObjectEvent *objEvent)
+{
+    if (gMapHeader.mapLayout->secondaryTileset != &gTileset_BrendansMaysHouse)
+        return FALSE;
+
+    // Stepping off the raised box-stack surface onto the BoxStackTop tile.
+    if (objEvent->previousElevation == 4
+     && objEvent->currentElevation == 0
+     && MapGridGetMetatileIdAt(objEvent->currentCoords.x, objEvent->currentCoords.y) == METATILE_BrendansMaysHouse_BoxStackTop)
+        return TRUE;
+
+    // Stepping up from the BoxStackTop tile onto the raised box-stack surface (and while
+    // still on that surface after coming from the stack top).
+    if (objEvent->previousElevation == 4
+     && objEvent->currentElevation == 4
+     && MapGridGetMetatileIdAt(objEvent->previousCoords.x, objEvent->previousCoords.y) == METATILE_BrendansMaysHouse_BoxStackTop)
+        return TRUE;
+
+    return FALSE;
+}
+
 static void UpdateObjectEventElevationAndPriority(struct ObjectEvent *objEvent, struct Sprite *sprite)
 {
+    struct ObjectEvent *originalObjEvent = objEvent;
+
     if (objEvent->fixedPriority)
         return;
 
@@ -10181,10 +10204,9 @@ static void UpdateObjectEventElevationAndPriority(struct ObjectEvent *objEvent, 
 
     // The box tops are passable from both the raised furniture and the floor.
     // Draw behind them even when the transition tile retains the furniture's elevation.
-    if (objEvent->previousElevation == 4
-     && objEvent->currentElevation == 0
-     && gMapHeader.mapLayout->secondaryTileset == &gTileset_BrendansMaysHouse
-     && MapGridGetMetatileIdAt(objEvent->currentCoords.x, objEvent->currentCoords.y) == METATILE_BrendansMaysHouse_BoxStackTop)
+    // Use the original event for this check: followers swap to the player during elevation
+    // transitions, which would otherwise miss the follower's own box-stack tile.
+    if (IsBrendansMaysHouseBoxStackTransition(originalObjEvent))
         InitObjectPriorityByElevation(sprite, 3);
     else
         InitObjectPriorityByElevation(sprite, objEvent->previousElevation);
@@ -10241,6 +10263,8 @@ void SetObjectSubpriorityByElevation(u8 elevation, struct Sprite *sprite, u8 sub
 
 static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sprite *sprite)
 {
+    struct ObjectEvent *originalObjEvent = objEvent;
+
     if (objEvent->fixedPriority)
         return;
 
@@ -10265,6 +10289,15 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
             sprite->subpriority = 0;
             return;
         }
+    }
+
+    // The box tops are passable from both the raised furniture and the floor.
+    // Use the original event for this check: followers swap to the player during elevation
+    // transitions, which would otherwise miss the follower's own box-stack tile.
+    if (IsBrendansMaysHouseBoxStackTransition(originalObjEvent))
+    {
+        SetObjectSubpriorityByElevation(3, sprite, 1);
+        return;
     }
 
     // If transitioning between elevations, use the player's elevation

@@ -5166,3 +5166,8 @@ void SetBedroomPoster(void)
     if (sPosterTiles[poster][1] != 0)
         MapGridSetMetatileIdAt(x + 1, MAP_OFFSET, sPosterTiles[poster][1] | MAPGRID_IMPASSABLE);
 }
+
+void PlayBGMFromScriptResult(void)
+{
+    PlayBGM(gSpecialVar_Result);
+}

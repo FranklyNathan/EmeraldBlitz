@@ -493,10 +493,10 @@ BattleScript_EffectAttackUpUserAlly_TryAllyBlocked:
 
 BattleScript_EffectTeatime::
 	attackcanceler
-	jumpifteanoberry BattleScript_ButItFailed
-@ at least one battler is affected
 	attackanimation
 	waitanimation
+	jumpifteanoberry BattleScript_ButItFailed
+@ at least one battler is affected
 	setbyte gBattlerTarget, 0
 BattleScript_TeatimeLoop:
 	jumpifelectricabilityaffected BS_TARGET, ABILITY_LIGHTNING_ROD, BattleScript_Teatimerod

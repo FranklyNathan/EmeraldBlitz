@@ -113,7 +113,7 @@ static void Task_SoftboiledRestoreHealth(u8 taskId)
                 FlagSet(FLAG_SKIDDO_USED_MILK_DRINK);
             else if (userSpecies == SPECIES_GOGOAT)
                 FlagSet(FLAG_SKIDDO_USED_MILK_DRINK);
-            else if (userSpecies == SPECIES_SMEARGLE)
+            else if (userSpecies == SPECIES_SMEARGLE || userSpecies == SPECIES_SMEARGLE_DECORATOR)
                 FlagSet(FLAG_SMEARGLE_USED_MILK_DRINK);
             else if (userSpecies == SPECIES_MILTANK)
                 FlagSet(FLAG_MILTANK_USED_MILK_DRINK);

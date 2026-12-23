@@ -753,3 +753,156 @@ PlayersHouse_2F_Text_AhYesItWas:
 	.string "but I'm sure you'll catch up with him\l"
 	.string "later!$"
 
+
+PlayersHouse_2F_EventScript_Radio::
+	lock
+	msgbox PlayersHouse_2F_Text_WhatSongWouldYouLike, MSGBOX_DEFAULT
+	dynmultipush PlayersHouse_2F_Text_MusicDefault, MUS_LITTLEROOT
+	dynmultipush PlayersHouse_2F_Text_MusicOldale, MUS_OLDALE
+	dynmultipush PlayersHouse_2F_Text_MusicPetalburg, MUS_PETALBURG
+	dynmultipush PlayersHouse_2F_Text_MusicDewford, MUS_DEWFORD
+	dynmultipush PlayersHouse_2F_Text_MusicSlateport, MUS_SLATEPORT
+	dynmultipush PlayersHouse_2F_Text_MusicRustboro, MUS_RUSTBORO
+	dynmultipush PlayersHouse_2F_Text_MusicVerdanturf, MUS_VERDANTURF
+	dynmultipush PlayersHouse_2F_Text_MusicFallarbor, MUS_FALLARBOR
+	dynmultipush PlayersHouse_2F_Text_MusicFortree, MUS_FORTREE
+	dynmultipush PlayersHouse_2F_Text_MusicLilycove, MUS_LILYCOVE
+	dynmultipush PlayersHouse_2F_Text_MusicSootopolis, MUS_SOOTOPOLIS
+	dynmultipush PlayersHouse_2F_Text_MusicEverGrande, MUS_EVER_GRANDE
+	dynmultipush PlayersHouse_2F_Text_MusicRoute101, MUS_ROUTE101
+	dynmultipush PlayersHouse_2F_Text_MusicRoute104, MUS_ROUTE104
+	dynmultipush PlayersHouse_2F_Text_MusicRoute110, MUS_ROUTE110
+	dynmultipush PlayersHouse_2F_Text_MusicRoute113, MUS_ROUTE113
+	dynmultipush PlayersHouse_2F_Text_MusicRoute119, MUS_ROUTE119
+	dynmultipush PlayersHouse_2F_Text_MusicRoute120, MUS_ROUTE120
+	dynmultipush PlayersHouse_2F_Text_MusicRoute122, MUS_ROUTE122
+	dynmultipush PlayersHouse_2F_Text_MusicSurf, MUS_SURF
+	dynmultipush PlayersHouse_2F_Text_MusicCycling, MUS_CYCLING
+	dynmultipush PlayersHouse_2F_Text_MusicDive, MUS_UNDERWATER
+	dynmultipush PlayersHouse_2F_Text_MusicPokeCenter, MUS_POKE_CENTER
+	dynmultipush PlayersHouse_2F_Text_MusicPokeMart, MUS_POKE_MART
+	dynmultipush PlayersHouse_2F_Text_MusicGym, MUS_GYM
+	dynmultipush PlayersHouse_2F_Text_MusicBirchLab, MUS_BIRCH_LAB
+	dynmultipush PlayersHouse_2F_Text_MusicPetalburgWoods, MUS_PETALBURG_WOODS
+	dynmultipush PlayersHouse_2F_Text_MusicCaveOfOrigin, MUS_CAVE_OF_ORIGIN
+	dynmultipush PlayersHouse_2F_Text_MusicMtPyre, MUS_MT_PYRE
+	dynmultipush PlayersHouse_2F_Text_MusicAbandonedShip, MUS_ABANDONED_SHIP
+	dynmultipush PlayersHouse_2F_Text_MusicSafariZone, MUS_SAFARI_ZONE
+	dynmultipush PlayersHouse_2F_Text_MusicVictoryRoad, MUS_VICTORY_ROAD
+	dynmultipush PlayersHouse_2F_Text_MusicAquaMagmaHideout, MUS_AQUA_MAGMA_HIDEOUT
+	dynmultipush PlayersHouse_2F_Text_MusicContestLobby, MUS_CONTEST_LOBBY
+	dynmultipush PlayersHouse_2F_Text_MusicGameCorner, MUS_GAME_CORNER
+	dynmultipush PlayersHouse_2F_Text_MusicTrickHouse, MUS_TRICK_HOUSE
+	dynmultipush PlayersHouse_2F_Text_MusicDesert, MUS_DESERT
+	dynmultipush PlayersHouse_2F_Text_MusicMtChimney, MUS_MT_CHIMNEY
+	dynmultipush PlayersHouse_2F_Text_MusicMtPyreExterior, MUS_MT_PYRE_EXTERIOR
+	dynmultipush PlayersHouse_2F_Text_MusicOceanicMuseum, MUS_OCEANIC_MUSEUM
+	dynmultipush PlayersHouse_2F_Text_MusicCancel, MULTI_B_PRESSED
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, NULL
+	switch VAR_RESULT
+	case MULTI_B_PRESSED, PlayersHouse_2F_EventScript_RadioEnd
+	special PlayBGMFromScriptResult
+PlayersHouse_2F_EventScript_RadioEnd:
+	release
+	end
+
+PlayersHouse_2F_Text_WhatSongWouldYouLike:
+	.string "What song would you like to hear?$"
+
+PlayersHouse_2F_Text_MusicDefault:
+	.string "DEFAULT$"
+PlayersHouse_2F_Text_MusicOldale:
+	.string "OLDALE TOWN$"
+PlayersHouse_2F_Text_MusicPetalburg:
+	.string "PETALBURG CITY$"
+PlayersHouse_2F_Text_MusicDewford:
+	.string "DEWFORD TOWN$"
+PlayersHouse_2F_Text_MusicSlateport:
+	.string "SLATEPORT CITY$"
+PlayersHouse_2F_Text_MusicRustboro:
+	.string "RUSTBORO CITY$"
+PlayersHouse_2F_Text_MusicVerdanturf:
+	.string "VERDANTURF TOWN$"
+PlayersHouse_2F_Text_MusicFallarbor:
+	.string "FALLARBOR TOWN$"
+PlayersHouse_2F_Text_MusicFortree:
+	.string "FORTREE CITY$"
+PlayersHouse_2F_Text_MusicLilycove:
+	.string "LILYCOVE CITY$"
+PlayersHouse_2F_Text_MusicSootopolis:
+	.string "SOOTOPOLIS CITY$"
+PlayersHouse_2F_Text_MusicEverGrande:
+	.string "EVER GRANDE CITY$"
+PlayersHouse_2F_Text_MusicRoute101:
+	.string "ROUTE 101$"
+PlayersHouse_2F_Text_MusicRoute104:
+	.string "ROUTE 104$"
+PlayersHouse_2F_Text_MusicRoute110:
+	.string "ROUTE 110$"
+PlayersHouse_2F_Text_MusicRoute113:
+	.string "ROUTE 113$"
+PlayersHouse_2F_Text_MusicRoute119:
+	.string "ROUTE 119$"
+PlayersHouse_2F_Text_MusicRoute120:
+	.string "ROUTE 120$"
+PlayersHouse_2F_Text_MusicRoute122:
+	.string "ROUTE 122$"
+PlayersHouse_2F_Text_MusicSurf:
+	.string "SURF$"
+PlayersHouse_2F_Text_MusicCycling:
+	.string "CYCLING$"
+PlayersHouse_2F_Text_MusicDive:
+	.string "DIVE$"
+PlayersHouse_2F_Text_MusicPokeCenter:
+	.string "POKéMON CENTER$"
+PlayersHouse_2F_Text_MusicPokeMart:
+	.string "POKé MART$"
+PlayersHouse_2F_Text_MusicGym:
+	.string "GYM$"
+PlayersHouse_2F_Text_MusicBirchLab:
+	.string "PROF. BIRCH'S LAB$"
+PlayersHouse_2F_Text_MusicPetalburgWoods:
+	.string "PETALBURG WOODS$"
+PlayersHouse_2F_Text_MusicCaveOfOrigin:
+	.string "CAVE OF ORIGIN$"
+PlayersHouse_2F_Text_MusicMtPyre:
+	.string "MT. PYRE$"
+PlayersHouse_2F_Text_MusicAbandonedShip:
+	.string "ABANDONED SHIP$"
+PlayersHouse_2F_Text_MusicSafariZone:
+	.string "SAFARI ZONE$"
+PlayersHouse_2F_Text_MusicVictoryRoad:
+	.string "VICTORY ROAD$"
+PlayersHouse_2F_Text_MusicAquaMagmaHideout:
+	.string "AQUA/MAGMA HIDEOUT$"
+PlayersHouse_2F_Text_MusicBattleFrontier:
+	.string "BATTLE FRONTIER$"
+PlayersHouse_2F_Text_MusicContestLobby:
+	.string "CONTEST LOBBY$"
+PlayersHouse_2F_Text_MusicGameCorner:
+	.string "GAME CORNER$"
+PlayersHouse_2F_Text_MusicTrickHouse:
+	.string "TRICK HOUSE$"
+PlayersHouse_2F_Text_MusicDesert:
+	.string "ROUTE 111 DESERT$"
+PlayersHouse_2F_Text_MusicMtChimney:
+	.string "MT. CHIMNEY$"
+PlayersHouse_2F_Text_MusicMtPyreExterior:
+	.string "MT. PYRE EXTERIOR$"
+PlayersHouse_2F_Text_MusicOceanicMuseum:
+	.string "OCEANIC MUSEUM$"
+PlayersHouse_2F_Text_MusicCancel:
+	.string "CANCEL$"
+
+PlayersHouse_2F_EventScript_Notebook::
+	msgbox PlayersHouse_2F_Text_NotebookNotes, MSGBOX_SIGN
+	end
+
+PlayersHouse_2F_Text_NotebookNotes:
+	.string "A collection of notes are scrawled\n"
+	.string "on the page:\p"
+	.string "Ability Patches, Energy Guru,\n"
+	.string "Move Relearner, Day Care…\p"
+	.string "Something about remembering to\n"
+	.string "buy berries?\p"
+	.string "…Probably nothing important.$"

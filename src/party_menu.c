@@ -4284,7 +4284,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             used = FlagGet(FLAG_SKIDDO_USED_MILK_DRINK);
         else if (species == SPECIES_GOGOAT)
             used = FlagGet(FLAG_SKIDDO_USED_MILK_DRINK);
-        else if (species == SPECIES_SMEARGLE)
+        else if (species == SPECIES_SMEARGLE || species == SPECIES_SMEARGLE_DECORATOR)
             used = FlagGet(FLAG_SMEARGLE_USED_MILK_DRINK);
         else if (species == SPECIES_MILTANK)
             used = FlagGet(FLAG_MILTANK_USED_MILK_DRINK);    

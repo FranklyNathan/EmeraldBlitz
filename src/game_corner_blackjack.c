@@ -40,7 +40,7 @@ static const u8 sText_YouWin[] = _("You win!");
 static const u8 sText_Push[] = _("PUSH!");
 static const u8 sText_BlackJack[] = _("BLACKJACK!");
 static const u8 sText_Betting[] = _("Bet: ¥{STR_VAR_1}.");
-static const u8 sText_NoBetting[] = _("Bet: ¥0.");
+static const u8 sText_NoBetting[] = _("Bet: ¥00.");
 static const u8 sText_NoMoney[] = _("You need more money.");
 
 enum
@@ -2834,6 +2834,8 @@ static void AButton(void)
 					sBlackJack->bet = (sBlackJack->bet + 10);
 					bet = sBlackJack->bet;
 					num = CountDigits(sBlackJack->bet);
+					if (num == 0)
+						num = 2;
 					SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 					ConvertUIntToDecimalStringN(gStringVar1, bet, STR_CONV_MODE_LEADING_ZEROS, num);
 					gStringVar4[0] = '\0';
@@ -2878,6 +2880,8 @@ static void AButton(void)
 					sBlackJack->bet = (sBlackJack->bet - 10);
 					bet = sBlackJack->bet;
 					num = CountDigits(sBlackJack->bet);
+					if (num == 0)
+						num = 2;
 					SetCreditDigits(GetMoney(&gSaveBlock1Ptr->money));
 					ConvertUIntToDecimalStringN(gStringVar1, bet, STR_CONV_MODE_LEADING_ZEROS, num);
 					gStringVar4[0] = '\0';
