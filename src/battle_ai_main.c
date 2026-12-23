@@ -1127,6 +1127,34 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     }
 }
 
+static bool32 AI_BattlerCanHaveAbility(u32 battler, enum Ability ability)
+{
+    u32 i;
+    bool32 speciesHasAbility = FALSE;
+    enum Ability recordedAbility;
+
+    for (i = 0; i < NUM_ABILITY_SLOTS; i++)
+    {
+        if (GetSpeciesAbility(gBattleMons[battler].species, i) == ability)
+        {
+            speciesHasAbility = TRUE;
+            break;
+        }
+    }
+
+    if (!speciesHasAbility)
+        return FALSE;
+
+    recordedAbility = gAiPartyData->mons[GetBattlerSide(battler)][gBattlerPartyIndexes[battler]].ability;
+    if (recordedAbility != ABILITY_NONE)
+        return recordedAbility == ability;
+
+    if (IsAiBattlerAware(battler))
+        return gAiLogicData->abilities[battler] == ability;
+
+    return TRUE;
+}
+
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
 static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
@@ -3098,6 +3126,11 @@ static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
             ADJUST_SCORE(-10);
         if (!ShouldPoison(battlerAtk, battlerDef))
             ADJUST_SCORE(-5);
+        if (nonVolatileStatus == MOVE_EFFECT_TOXIC
+         && !(gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
+         && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
+          || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
+            ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_SLEEP:
         if (!AI_CanPutToSleep(battlerAtk, battlerDef, abilityDef, move, aiData->partnerMove))
@@ -3116,6 +3149,9 @@ static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
             ADJUST_SCORE(-10);
         if (!ShouldBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
             ADJUST_SCORE(-5);
+        if (!(gBattleMons[battlerDef].status1 & STATUS1_BURN)
+         && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
+            ADJUST_SCORE(-10);
         break;
     }
 
@@ -5176,6 +5212,18 @@ static s32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move, stru
     case EFFECT_BESTOW:
         switch (aiData->holdEffects[battlerAtk])
         {
+        case HOLD_EFFECT_CURE_STATUS:
+            if (aiData->items[battlerAtk] == ITEM_LUM_BERRY)
+            {
+                if ((gBattleMons[battlerDef].status1 & STATUS1_BURN)
+                 && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
+                    ADJUST_SCORE(PERFECT_EFFECT);
+                if ((gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
+                 && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
+                  || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
+                    ADJUST_SCORE(PERFECT_EFFECT);
+            }
+            break;
         case HOLD_EFFECT_CHOICE_SCARF:
             ADJUST_SCORE(DECENT_EFFECT); // assume its beneficial
             break;
@@ -5609,6 +5657,17 @@ static s32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move, stru
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_FLING:
+        if (CanFling(battlerAtk) && aiData->holdEffects[battlerAtk] == HOLD_EFFECT_CURE_STATUS
+         && aiData->items[battlerAtk] == ITEM_LUM_BERRY)
+        {
+            if ((gBattleMons[battlerDef].status1 & STATUS1_BURN)
+             && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
+                ADJUST_SCORE(PERFECT_EFFECT);
+            if ((gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
+             && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
+              || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
+                ADJUST_SCORE(PERFECT_EFFECT);
+        }
         /* TODO
         switch (gFlingTable[aiData->items[battlerAtk]].effect)
         {

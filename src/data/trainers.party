@@ -14580,7 +14580,7 @@ Ability: Intimidate
 - Fire Fang
 - Rock Tomb
 - Howl
-- Bite
+- Extremespeed
 
 Probopass (F) @ Sitrus Berry
 Level: 29
@@ -14627,10 +14627,10 @@ Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Intimidate
-- Crunch
-- Rock Tomb
-- Howl
 - Fire Fang
+- Rock Tomb
+- Crunch
+- Extremespeed
 
 Probopass (F) @ Sitrus Berry
 Level: 32
@@ -14687,10 +14687,10 @@ Level: 33
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Intimidate
-- Crunch
-- Rock Tomb
-- Howl
 - Fire Fang
+- Rock Tomb
+- Crunch
+- Extremespeed
 
 Probopass (F) @ Sitrus Berry
 Level: 35
@@ -14747,10 +14747,10 @@ Level: 40
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Intimidate
-- Crunch
-- Rock Tomb
-- Play Rough
 - Fire Fang
+- Rock Tomb
+- Crunch
+- Play Rough
 
 Probopass (F) @ Sitrus Berry
 Level: 42
@@ -14807,10 +14807,10 @@ Level: 46
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Intimidate
-- Crunch
+- Fire Fang
 - Rock Tomb
+- Crunch
 - Play Rough
-- Flare Blitz
 
 Probopass (F) @ Sitrus Berry
 Level: 48
@@ -16242,18 +16242,8 @@ Ability: Cursed Body
 - Will O Wisp
 - Sunny Day
 
-Slugma (F) 
+Numel (F) 
 Level: 24
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: Serious
-Ability: Flame Body
-- Overheat
-- Smog
-- Light Screen
-- Sunny Day
-
-Camerupt (F) 
-Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Magma Armor
@@ -16261,6 +16251,16 @@ Ability: Magma Armor
 - Scorching Sands
 - Sunny Day
 - Amnesia
+
+Magcargo (F) 
+Level: 26
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: Serious
+Ability: Flame Body
+- Overheat
+- Ancient Power
+- Light Screen
+- Sunny Day
 
 Torkoal (F) @ White Herb
 Level: 29
@@ -16292,16 +16292,6 @@ Ability: Cursed Body
 - Will O Wisp
 - Sunny Day
 
-Slugma (F)
-Level: 28
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: Serious
-Ability: Flame Body
-- Overheat
-- Body Slam
-- Light Screen
-- Sunny Day
-
 Camerupt (F) 
 Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -16311,6 +16301,16 @@ Ability: Magma Armor
 - Scorching Sands
 - Sunny Day
 - Take Down
+
+Magcargo (F)
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: Serious
+Ability: Flame Body
+- Overheat
+- Ancient Power
+- Light Screen
+- Sunny Day
 
 Torkoal (F) @ White Herb
 Level: 32
@@ -16408,8 +16408,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Flame Body
 - Overheat
-- Rock Slide
-- Incinerate
+- Ancient Power
+- Earth Power
 - Sunny Day
 
 Ninetales (F)
@@ -16428,7 +16428,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Magma Armor
 - Overheat
-- Earth Power
+- Earthquake
 - Sunny Day
 - Rock Slide
 
@@ -16468,7 +16468,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Flame Body
 - Overheat
-- Rock Slide
+- Ancient Power
 - Earth Power
 - Sunny Day
 
@@ -18413,15 +18413,15 @@ Ability: Blaze
 - Smokescreen
 - Flamethrower
 
-Sableye (F)
+Sableye (F) @ Lum Berry
 Level: 53
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Keen Eye
+Ability: Prankster
 - Shadow Ball
 - Fake Out
 - Foul Play
-- Thief
+- Trick
 
 Banette (F)
 Level: 53
@@ -18429,9 +18429,9 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Cursed Body
 - Phantom Force
-- Spite
 - Will O Wisp
 - Feint Attack
+- Vacuum Wave
 
 Dusknoir (F) @ Sitrus Berry
 Level: 55
@@ -18500,7 +18500,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Infiltrator
 - Cross Poison
-- Aerial Ace
+- Dual Wingbeat
 - Leech Life
 - Haze
 
@@ -18624,7 +18624,7 @@ Ability: Synchronize
 - Shadow Ball
 - Psychic
 - Draining Kiss
-- Calm Mind
+- Vacuum Wave
 
 === TRAINER_DRAKE ===
 Name: DRAKE
@@ -18698,14 +18698,14 @@ Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 Mugshot: Yellow
 
-Dugtrio-Alola (M)
+Dugtrio-Alola (M) @ Lum Berry
 Level: 52
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Tangling Hair
 - Earthquake
 - Tri Attack
-- Dig
+- Fling
 - Iron Head
 
 Swampert (M)
