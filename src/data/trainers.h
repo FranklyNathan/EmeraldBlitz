@@ -46704,7 +46704,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 18309
                 MOVE_FOUL_PLAY,
-                MOVE_SPIRIT_SHACKLE,
+                MOVE_SPIRIT_BREAK,
                 MOVE_SUCKER_PUNCH,
                 MOVE_TORMENT,
             },
@@ -46800,7 +46800,7 @@ F_TRAINER_FEMALE |
 #line 18350
                 MOVE_EARTH_POWER,
                 MOVE_GIGA_DRAIN,
-                MOVE_HEX,
+                MOVE_SLUDGE_BOMB,
                 MOVE_SPORE,
             },
             },
@@ -47012,7 +47012,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 18441
                 MOVE_SHADOW_SNEAK,
-                MOVE_ICE_PUNCH,
+                MOVE_DOUBLE_EDGE,
                 MOVE_FIRE_PUNCH,
                 MOVE_THUNDER_PUNCH,
             },
