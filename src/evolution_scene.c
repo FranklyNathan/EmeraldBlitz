@@ -596,6 +596,25 @@ static void CreateShedinja(u32 preEvoSpecies, u32 postEvoSpecies, struct Pokemon
     }
 }
 
+// Give the evolved mon its signature held item if it isn't holding one
+// (e.g. Cubone -> Marowak gets a Thick Club, Galarian Farfetch'd -> Sirfetch'd gets a Leek)
+static void GiveEvolutionHeldItem(u32 preEvoSpecies, u32 postEvoSpecies, struct Pokemon *mon)
+{
+    u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    u16 itemToGive = ITEM_NONE;
+
+    if (item != ITEM_NONE)
+        return;
+
+    if ((preEvoSpecies == SPECIES_CUBONE && (postEvoSpecies == SPECIES_MAROWAK || postEvoSpecies == SPECIES_MAROWAK_ALOLA)))
+        itemToGive = ITEM_THICK_CLUB;
+    else if (preEvoSpecies == SPECIES_FARFETCHD_GALAR && postEvoSpecies == SPECIES_SIRFETCHD)
+        itemToGive = ITEM_LEEK;
+
+    if (itemToGive != ITEM_NONE)
+        SetMonData(mon, MON_DATA_HELD_ITEM, &itemToGive);
+}
+
 // States for the main switch in Task_EvolutionScene
 enum {
     EVOSTATE_FADE_IN,
@@ -759,6 +778,8 @@ static void Task_EvolutionScene(u8 taskId)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_SEEN);
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(gTasks[taskId].tPostEvoSpecies), FLAG_SET_CAUGHT);
         IncrementGameStat(GAME_STAT_EVOLVED_POKEMON);
+        if (!gTasks[taskId].tEvoWasStopped)
+            GiveEvolutionHeldItem(gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies, mon);
         break;
     }
     case EVOSTATE_TRY_LEARN_MOVE:

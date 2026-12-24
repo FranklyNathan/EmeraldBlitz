@@ -15262,15 +15262,15 @@ Ability: Guts
 - Bullet Punch
 - Bulk Up
 
-Farfetch'd-Galar (M)
+Clobbopus (M)
 Level: 12
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
-- Brutal Swing
-- Peck
+Ability: Technician
 - Rock Smash
-- Roost
+- Knock Off
+- Feint
+- Bulk Up
 
 Makuhita (M) @ Oran Berry
 Level: 15
@@ -15312,15 +15312,15 @@ Ability: Pure Power
 - Reflect
 - Bulk Up
 
-Farfetch'd-Galar (M)
+Clobbopus (M)
 Level: 17
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
-- Brutal Swing
-- Peck
+Ability: Technician
 - Rock Smash
-- Roost
+- Knock Off
+- Feint
+- Bulk Up
 
 Makuhita (M) @ Oran Berry
 Level: 19
@@ -15362,15 +15362,15 @@ Ability: Pure Power
 - Reflect
 - Bulk Up
 
-Farfetch'd-Galar (M)
+Clobbopus (M)
 Level: 23
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
-- Brutal Swing
-- Peck
+Ability: Technician
 - Rock Smash
-- Roost
+- Knock Off
+- Waterfall
+- Bulk Up
 
 Hariyama (M) @ Oran Berry
 Level: 24
@@ -15412,15 +15412,15 @@ Ability: Pure Power
 - Reflect
 - Bulk Up
 
-Farfetch'd-Galar (M)
+Clobbopus (M)
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
-- Brutal Swing
-- Fury Cutter
+Ability: Technician
 - Rock Smash
-- Roost
+- Knock Off
+- Waterfall
+- Bulk Up
 
 Hariyama (M) @ Sitrus Berry
 Level: 29
@@ -15462,15 +15462,15 @@ Ability: Pure Power
 - Reflect
 - Bulk Up
 
-Sirfetch'd (M) @ Leek
+Grapploct (M)
 Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
-- Brutal Swing
-- Fury Cutter
+Ability: Technician
 - Rock Smash
-- Iron Defense
+- Brutal Swing
+- Whirlpool
+- Bulk Up
 
 Hariyama (M) @ Sitrus Berry
 Level: 32
@@ -15522,15 +15522,15 @@ Ability: Blaze
 - Flame Charge
 - Peck
 
-Sirfetch'd (M) @ Leek
+Grapploct (M)
 Level: 33
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
+Ability: Technician
+- Storm Throw
 - Brutal Swing
-- Fury Cutter
-- Rock Smash
-- Iron Defense
+- Whirlpool
+- Bulk Up
 
 Hariyama (M) @ Sitrus Berry
 Level: 35
@@ -15582,15 +15582,15 @@ Ability: Blaze
 - Blaze Kick
 - Focus Energy
 
-Sirfetch'd (M) @ Leek
+Grapploct (M)
 Level: 41
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
+Ability: Technician
+- Storm Throw
 - Sucker Punch
-- Fury Cutter
-- Rock Smash
-- Iron Defense
+- Whirlpool
+- Bulk Up
 
 Hariyama (M) @ Sitrus Berry
 Level: 42
@@ -15642,15 +15642,15 @@ Ability: Blaze
 - Blaze Kick
 - Focus Energy
 
-Sirfetch'd (M) @ Leek
+Grapploct (M)
 Level: 46
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Steadfast
+Ability: Technician
+- Storm Throw
 - Sucker Punch
-- Fury Cutter
-- Brick Break
-- Leaf Blade
+- Whirlpool
+- Bulk Up
 
 Hariyama (M) @ Sitrus Berry
 Level: 48
@@ -16132,16 +16132,6 @@ Items: Super Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Slugma (F) 
-Level: 16
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: Serious
-Ability: Flame Body
-- Yawn
-- Smog
-- Incinerate
-- Rock Throw
-
 Vulpix (F) 
 Level: 16
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -16151,6 +16141,16 @@ Ability: Flash Fire
 - Feint Attack
 - Quick Attack
 - Fire Spin
+
+Slugma (F) 
+Level: 16
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: Serious
+Ability: Flame Body
+- Yawn
+- Smog
+- Incinerate
+- Rock Throw
 
 Numel (F) 
 Level: 17
@@ -16182,6 +16182,16 @@ Items: Super Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
+Vulpix (F) 
+Level: 21
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Nature: Serious
+Ability: Flash Fire
+- Will O Wisp
+- Feint Attack
+- Overheat
+- Sunny Day
+
 Slugma (F) 
 Level: 22
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
@@ -16191,16 +16201,6 @@ Ability: Flame Body
 - Smog
 - Yawn
 - Sunny Day
-
-Vulpix (F) 
-Level: 21
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Nature: Serious
-Ability: Flash Fire
-- Will O Wisp
-- Feint Attack
-- Overheat
-- Fire Spin
 
 Numel (F) 
 Level: 23
@@ -16232,18 +16232,18 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Marowak-Alola (F) 
-Level: 26
+Vulpix (F) 
+Level: 24
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Cursed Body
-- Overheat
-- Shadow Punch
+Ability: Flash Fire
 - Will O Wisp
+- Hex
+- Overheat
 - Sunny Day
 
-Numel (F) 
-Level: 24
+Camerupt (F) 
+Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Magma Armor
@@ -16282,14 +16282,14 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Marowak-Alola (F) @ Thick Club
-Level: 30
+Vulpix (F) 
+Level: 28
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Cursed Body
-- Overheat
-- Shadow Punch
+Ability: Flash Fire
 - Will O Wisp
+- Hex
+- Overheat
 - Sunny Day
 
 Camerupt (F) 
@@ -16303,7 +16303,7 @@ Ability: Magma Armor
 - Take Down
 
 Magcargo (F)
-Level: 28
+Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Flame Body
@@ -16332,14 +16332,14 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Marowak-Alola (F) @ Thick Club
+Heatmor (F)
 Level: 33
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Cursed Body
+Ability: White Smoke
 - Overheat
-- Shadow Bone
-- Perish Song
+- Fire Punch
+- Giga Drain
 - Sunny Day
 
 Magcargo (F)
@@ -16357,10 +16357,10 @@ Level: 32
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Drought
-- Overheat
-- Feint Attack
-- Hex
 - Will O Wisp
+- Hex
+- Overheat
+- Solar Beam
 
 Camerupt (F)
 Level: 33
@@ -16392,14 +16392,14 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Marowak-Alola (F) @ Thick Club
+Heatmor (F)
 Level: 41
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Cursed Body
+Ability: White Smoke
 - Overheat
-- Shadow Bone
-- Perish Song
+- Fire Lash
+- Giga Drain
 - Sunny Day
 
 Magcargo (F)
@@ -16417,10 +16417,10 @@ Level: 40
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Drought
+- Will O Wisp
+- Hex
 - Overheat
 - Solar Beam
-- Hex
-- Will O Wisp
 
 Camerupt (F)
 Level: 40
@@ -16452,15 +16452,15 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / Smart Switching
 
-Marowak-Alola (F) @ Thick Club
+Heatmor (F)
 Level: 46
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Cursed Body
+Ability: White Smoke
 - Overheat
-- Shadow Bone
-- Perish Song
-- Bone Rush
+- Fire Lash
+- Giga Drain
+- Sunny Day
 
 Magcargo (F)
 Level: 43
@@ -16477,10 +16477,10 @@ Level: 44
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Drought
+- Will O Wisp
+- Hex
 - Overheat
 - Solar Beam
-- Hex
-- Will O Wisp
 
 Camerupt (F)
 Level: 46
@@ -16522,13 +16522,13 @@ Ability: Illusion
 - Copycat
 - Torment
 
-Zigzagoon-Galar (M)
+Zigzagoon (M)
 Level: 12
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Snarl
-- Lick
+- Thief
+- Pin Missile
 - Facade
 - Sand Attack
 
@@ -16572,15 +16572,15 @@ Ability: Illusion
 - Copycat
 - Torment
 
-Zigzagoon-Galar (M)
+Zigzagoon (M)
 Level: 17
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Snarl
-- Lick
-- Facade
+- Thief
 - Pin Missile
+- Facade
+- Sand Attack
 
 Vigoroth (M) @ Quick Claw
 Level: 19
@@ -16622,13 +16622,13 @@ Ability: Illusion
 - Copycat
 - Torment
 
-Linoone-Galar (M)
+Linoone (M)
 Level: 22
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Snarl
-- Lick
+- Thief
+- Pin Missile
 - Facade
 - Hone Claws
 
@@ -16672,13 +16672,13 @@ Ability: Illusion
 - Copycat
 - Torment
 
-Linoone-Galar (M)
+Linoone (M)
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Snarl
-- Lick
+- Thief
+- Pin Missile
 - Facade
 - Hone Claws
 
@@ -16722,15 +16722,15 @@ Ability: Illusion
 - Torment
 - Nasty Plot
 
-Linoone-Galar (M)
+Linoone (M)
 Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Night Slash
-- Snarl
+- Thief
+- Play Rough
 - Facade
-- Headbutt
+- Hone Claws
 
 Slaking (M) @ Sitrus Berry
 Level: 32
@@ -16842,15 +16842,15 @@ Ability: Soundproof
 - Hyper Voice
 - Thunder Fang
 
-Obstagoon (M)
+Linoone (M)
 Level: 40
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Guts
-- Night Slash
-- Obstruct
+Ability: Quick Feet
+- Thief
+- Play Rough
 - Facade
-- Submission
+- Seed Bomb
 
 Slaking (M) @ Kings Rock
 Level: 42
@@ -16902,15 +16902,15 @@ Ability: Soundproof
 - Boomburst
 - Thunder Fang
 
-Obstagoon (M)
+Linoone (M)
 Level: 46
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Guts
-- Night Slash
-- Obstruct
+Ability: Quick Feet
+- Thief
+- Play Rough
 - Facade
-- Submission
+- Seed Bomb
 
 Slaking (M) @ Kings Rock
 Level: 48
@@ -18281,15 +18281,15 @@ Ability: Sand Veil
 - Needle Arm
 - Spiky Shield
 
-Samurott-Hisui (M)
+Obstagoon (M) @ Lum Berry
 Level: 54
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Torrent
+Ability: Defiant
 - Night Slash
-- Aqua Tail
-- Megahorn
-- Aqua Jet
+- Obstruct
+- Take Down
+- Switcheroo
 
 Crawdaunt (M)
 Level: 53
@@ -18307,7 +18307,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Prankster
 - Foul Play
-- Play Rough
+- Spirit Shackle
 - Sucker Punch
 - Torment
 
@@ -18342,15 +18342,15 @@ Ability: Chlorophyll
 - Whirlwind
 - Double Team
 
-Decidueye-Hisui (M)
+Toedscruel (M)
 Level: 54
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Overgrow
-- Leaf Blade
-- Aerial Ace
-- Feather Dance
-- Triple Arrows
+Ability: Mycelium Might
+- Earth Power
+- Giga Drain
+- Hex
+- Spore
 
 Sceptile (M)
 Level: 53
@@ -18403,15 +18403,15 @@ Ability: Pressure
 - Will O Wisp
 - Earthquake
 
-Typhlosion-Hisui (F)
+Marowak-Alola (F) @ Thick Club
 Level: 54
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
-Ability: Blaze
-- Shadow Ball
-- Eruption
-- Smokescreen
-- Flamethrower
+Ability: Cursed Body
+- Bone Rush
+- Shadow Bone
+- Flare Blitz
+- Perish Song
 
 Sableye (F) @ Lum Berry
 Level: 53
@@ -18624,7 +18624,7 @@ Ability: Synchronize
 - Shadow Ball
 - Psychic
 - Draining Kiss
-- Vacuum Wave
+- Calm Mind
 
 === TRAINER_DRAKE ===
 Name: DRAKE

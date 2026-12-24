@@ -39681,13 +39681,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15265
-            .species = SPECIES_FARFETCHD_GALAR,
+            .species = SPECIES_CLOBBOPUS,
 #line 15265
             .gender = TRAINER_MON_MALE,
 #line 15267
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15269
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15266
             .lvl = 12,
 #line 15268
@@ -39695,10 +39695,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15270
-                MOVE_BRUTAL_SWING,
-                MOVE_PECK,
                 MOVE_ROCK_SMASH,
-                MOVE_ROOST,
+                MOVE_KNOCK_OFF,
+                MOVE_FEINT,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -39796,13 +39796,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15315
-            .species = SPECIES_FARFETCHD_GALAR,
+            .species = SPECIES_CLOBBOPUS,
 #line 15315
             .gender = TRAINER_MON_MALE,
 #line 15317
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15319
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15316
             .lvl = 17,
 #line 15318
@@ -39810,10 +39810,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15320
-                MOVE_BRUTAL_SWING,
-                MOVE_PECK,
                 MOVE_ROCK_SMASH,
-                MOVE_ROOST,
+                MOVE_KNOCK_OFF,
+                MOVE_FEINT,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -39911,13 +39911,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15365
-            .species = SPECIES_FARFETCHD_GALAR,
+            .species = SPECIES_CLOBBOPUS,
 #line 15365
             .gender = TRAINER_MON_MALE,
 #line 15367
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15369
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15366
             .lvl = 23,
 #line 15368
@@ -39925,10 +39925,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15370
-                MOVE_BRUTAL_SWING,
-                MOVE_PECK,
                 MOVE_ROCK_SMASH,
-                MOVE_ROOST,
+                MOVE_KNOCK_OFF,
+                MOVE_WATERFALL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -40026,13 +40026,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15415
-            .species = SPECIES_FARFETCHD_GALAR,
+            .species = SPECIES_CLOBBOPUS,
 #line 15415
             .gender = TRAINER_MON_MALE,
 #line 15417
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15419
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15416
             .lvl = 26,
 #line 15418
@@ -40040,10 +40040,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15420
-                MOVE_BRUTAL_SWING,
-                MOVE_FURY_CUTTER,
                 MOVE_ROCK_SMASH,
-                MOVE_ROOST,
+                MOVE_KNOCK_OFF,
+                MOVE_WATERFALL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -40141,15 +40141,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15465
-            .species = SPECIES_SIRFETCHD,
+            .species = SPECIES_GRAPPLOCT,
 #line 15465
             .gender = TRAINER_MON_MALE,
-#line 15465
-            .heldItem = ITEM_LEEK,
 #line 15467
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15469
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15466
             .lvl = 30,
 #line 15468
@@ -40157,10 +40155,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15470
-                MOVE_BRUTAL_SWING,
-                MOVE_FURY_CUTTER,
                 MOVE_ROCK_SMASH,
-                MOVE_IRON_DEFENSE,
+                MOVE_BRUTAL_SWING,
+                MOVE_WHIRLPOOL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -40280,15 +40278,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15525
-            .species = SPECIES_SIRFETCHD,
+            .species = SPECIES_GRAPPLOCT,
 #line 15525
             .gender = TRAINER_MON_MALE,
-#line 15525
-            .heldItem = ITEM_LEEK,
 #line 15527
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15529
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15526
             .lvl = 33,
 #line 15528
@@ -40296,10 +40292,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15530
+                MOVE_STORM_THROW,
                 MOVE_BRUTAL_SWING,
-                MOVE_FURY_CUTTER,
-                MOVE_ROCK_SMASH,
-                MOVE_IRON_DEFENSE,
+                MOVE_WHIRLPOOL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -40419,15 +40415,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15585
-            .species = SPECIES_SIRFETCHD,
+            .species = SPECIES_GRAPPLOCT,
 #line 15585
             .gender = TRAINER_MON_MALE,
-#line 15585
-            .heldItem = ITEM_LEEK,
 #line 15587
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15589
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15586
             .lvl = 41,
 #line 15588
@@ -40435,10 +40429,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15590
+                MOVE_STORM_THROW,
                 MOVE_SUCKER_PUNCH,
-                MOVE_FURY_CUTTER,
-                MOVE_ROCK_SMASH,
-                MOVE_IRON_DEFENSE,
+                MOVE_WHIRLPOOL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -40558,15 +40552,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 15645
-            .species = SPECIES_SIRFETCHD,
+            .species = SPECIES_GRAPPLOCT,
 #line 15645
             .gender = TRAINER_MON_MALE,
-#line 15645
-            .heldItem = ITEM_LEEK,
 #line 15647
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 15649
-            .ability = ABILITY_STEADFAST,
+            .ability = ABILITY_TECHNICIAN,
 #line 15646
             .lvl = 46,
 #line 15648
@@ -40574,10 +40566,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15650
+                MOVE_STORM_THROW,
                 MOVE_SUCKER_PUNCH,
-                MOVE_FURY_CUTTER,
-                MOVE_BRICK_BREAK,
-                MOVE_LEAF_BLADE,
+                MOVE_WHIRLPOOL,
+                MOVE_BULK_UP,
             },
             },
             {
@@ -41676,13 +41668,13 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16135
-            .species = SPECIES_SLUGMA,
+            .species = SPECIES_VULPIX,
 #line 16135
             .gender = TRAINER_MON_FEMALE,
 #line 16137
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16139
-            .ability = ABILITY_FLAME_BODY,
+            .ability = ABILITY_FLASH_FIRE,
 #line 16136
             .lvl = 16,
 #line 16138
@@ -41690,21 +41682,21 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16140
-                MOVE_YAWN,
-                MOVE_SMOG,
-                MOVE_INCINERATE,
-                MOVE_ROCK_THROW,
+                MOVE_WILL_O_WISP,
+                MOVE_FEINT_ATTACK,
+                MOVE_QUICK_ATTACK,
+                MOVE_FIRE_SPIN,
             },
             },
             {
 #line 16145
-            .species = SPECIES_VULPIX,
+            .species = SPECIES_SLUGMA,
 #line 16145
             .gender = TRAINER_MON_FEMALE,
 #line 16147
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16149
-            .ability = ABILITY_FLASH_FIRE,
+            .ability = ABILITY_FLAME_BODY,
 #line 16146
             .lvl = 16,
 #line 16148
@@ -41712,10 +41704,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16150
-                MOVE_WILL_O_WISP,
-                MOVE_FEINT_ATTACK,
-                MOVE_QUICK_ATTACK,
-                MOVE_FIRE_SPIN,
+                MOVE_YAWN,
+                MOVE_SMOG,
+                MOVE_INCINERATE,
+                MOVE_ROCK_THROW,
             },
             },
             {
@@ -41793,46 +41785,46 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16185
-            .species = SPECIES_SLUGMA,
+            .species = SPECIES_VULPIX,
 #line 16185
             .gender = TRAINER_MON_FEMALE,
 #line 16187
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16189
-            .ability = ABILITY_FLAME_BODY,
+            .ability = ABILITY_FLASH_FIRE,
 #line 16186
-            .lvl = 22,
+            .lvl = 21,
 #line 16188
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16190
-                MOVE_INCINERATE,
-                MOVE_SMOG,
-                MOVE_YAWN,
+                MOVE_WILL_O_WISP,
+                MOVE_FEINT_ATTACK,
+                MOVE_OVERHEAT,
                 MOVE_SUNNY_DAY,
             },
             },
             {
 #line 16195
-            .species = SPECIES_VULPIX,
+            .species = SPECIES_SLUGMA,
 #line 16195
             .gender = TRAINER_MON_FEMALE,
 #line 16197
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16199
-            .ability = ABILITY_FLASH_FIRE,
+            .ability = ABILITY_FLAME_BODY,
 #line 16196
-            .lvl = 21,
+            .lvl = 22,
 #line 16198
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16200
-                MOVE_WILL_O_WISP,
-                MOVE_FEINT_ATTACK,
-                MOVE_OVERHEAT,
-                MOVE_FIRE_SPIN,
+                MOVE_INCINERATE,
+                MOVE_SMOG,
+                MOVE_YAWN,
+                MOVE_SUNNY_DAY,
             },
             },
             {
@@ -41910,29 +41902,29 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16235
-            .species = SPECIES_MAROWAK_ALOLA,
+            .species = SPECIES_VULPIX,
 #line 16235
             .gender = TRAINER_MON_FEMALE,
 #line 16237
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16239
-            .ability = ABILITY_CURSED_BODY,
+            .ability = ABILITY_FLASH_FIRE,
 #line 16236
-            .lvl = 26,
+            .lvl = 24,
 #line 16238
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16240
-                MOVE_OVERHEAT,
-                MOVE_SHADOW_PUNCH,
                 MOVE_WILL_O_WISP,
+                MOVE_HEX,
+                MOVE_OVERHEAT,
                 MOVE_SUNNY_DAY,
             },
             },
             {
 #line 16245
-            .species = SPECIES_NUMEL,
+            .species = SPECIES_CAMERUPT,
 #line 16245
             .gender = TRAINER_MON_FEMALE,
 #line 16247
@@ -41940,7 +41932,7 @@ F_TRAINER_FEMALE |
 #line 16249
             .ability = ABILITY_MAGMA_ARMOR,
 #line 16246
-            .lvl = 24,
+            .lvl = 26,
 #line 16248
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
@@ -42027,25 +42019,23 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16285
-            .species = SPECIES_MAROWAK_ALOLA,
+            .species = SPECIES_VULPIX,
 #line 16285
             .gender = TRAINER_MON_FEMALE,
-#line 16285
-            .heldItem = ITEM_THICK_CLUB,
 #line 16287
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16289
-            .ability = ABILITY_CURSED_BODY,
+            .ability = ABILITY_FLASH_FIRE,
 #line 16286
-            .lvl = 30,
+            .lvl = 28,
 #line 16288
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16290
-                MOVE_OVERHEAT,
-                MOVE_SHADOW_PUNCH,
                 MOVE_WILL_O_WISP,
+                MOVE_HEX,
+                MOVE_OVERHEAT,
                 MOVE_SUNNY_DAY,
             },
             },
@@ -42081,7 +42071,7 @@ F_TRAINER_FEMALE |
 #line 16309
             .ability = ABILITY_FLAME_BODY,
 #line 16306
-            .lvl = 28,
+            .lvl = 30,
 #line 16308
             .nature = NATURE_SERIOUS,
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
@@ -42146,15 +42136,13 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16335
-            .species = SPECIES_MAROWAK_ALOLA,
+            .species = SPECIES_HEATMOR,
 #line 16335
             .gender = TRAINER_MON_FEMALE,
-#line 16335
-            .heldItem = ITEM_THICK_CLUB,
 #line 16337
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16339
-            .ability = ABILITY_CURSED_BODY,
+            .ability = ABILITY_WHITE_SMOKE,
 #line 16336
             .lvl = 33,
 #line 16338
@@ -42163,8 +42151,8 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 16340
                 MOVE_OVERHEAT,
-                MOVE_SHADOW_BONE,
-                MOVE_PERISH_SONG,
+                MOVE_FIRE_PUNCH,
+                MOVE_GIGA_DRAIN,
                 MOVE_SUNNY_DAY,
             },
             },
@@ -42206,10 +42194,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16360
-                MOVE_OVERHEAT,
-                MOVE_FEINT_ATTACK,
-                MOVE_HEX,
                 MOVE_WILL_O_WISP,
+                MOVE_HEX,
+                MOVE_OVERHEAT,
+                MOVE_SOLAR_BEAM,
             },
             },
             {
@@ -42287,15 +42275,13 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16395
-            .species = SPECIES_MAROWAK_ALOLA,
+            .species = SPECIES_HEATMOR,
 #line 16395
             .gender = TRAINER_MON_FEMALE,
-#line 16395
-            .heldItem = ITEM_THICK_CLUB,
 #line 16397
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16399
-            .ability = ABILITY_CURSED_BODY,
+            .ability = ABILITY_WHITE_SMOKE,
 #line 16396
             .lvl = 41,
 #line 16398
@@ -42304,8 +42290,8 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 16400
                 MOVE_OVERHEAT,
-                MOVE_SHADOW_BONE,
-                MOVE_PERISH_SONG,
+                MOVE_FIRE_LASH,
+                MOVE_GIGA_DRAIN,
                 MOVE_SUNNY_DAY,
             },
             },
@@ -42347,10 +42333,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16420
+                MOVE_WILL_O_WISP,
+                MOVE_HEX,
                 MOVE_OVERHEAT,
                 MOVE_SOLAR_BEAM,
-                MOVE_HEX,
-                MOVE_WILL_O_WISP,
             },
             },
             {
@@ -42428,15 +42414,13 @@ F_TRAINER_FEMALE |
         {
             {
 #line 16455
-            .species = SPECIES_MAROWAK_ALOLA,
+            .species = SPECIES_HEATMOR,
 #line 16455
             .gender = TRAINER_MON_FEMALE,
-#line 16455
-            .heldItem = ITEM_THICK_CLUB,
 #line 16457
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16459
-            .ability = ABILITY_CURSED_BODY,
+            .ability = ABILITY_WHITE_SMOKE,
 #line 16456
             .lvl = 46,
 #line 16458
@@ -42445,9 +42429,9 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 16460
                 MOVE_OVERHEAT,
-                MOVE_SHADOW_BONE,
-                MOVE_PERISH_SONG,
-                MOVE_BONE_RUSH,
+                MOVE_FIRE_LASH,
+                MOVE_GIGA_DRAIN,
+                MOVE_SUNNY_DAY,
             },
             },
             {
@@ -42488,10 +42472,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16480
+                MOVE_WILL_O_WISP,
+                MOVE_HEX,
                 MOVE_OVERHEAT,
                 MOVE_SOLAR_BEAM,
-                MOVE_HEX,
-                MOVE_WILL_O_WISP,
             },
             },
             {
@@ -42589,7 +42573,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16525
-            .species = SPECIES_ZIGZAGOON_GALAR,
+            .species = SPECIES_ZIGZAGOON,
 #line 16525
             .gender = TRAINER_MON_MALE,
 #line 16527
@@ -42603,8 +42587,8 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16530
-                MOVE_SNARL,
-                MOVE_LICK,
+                MOVE_THIEF,
+                MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_SAND_ATTACK,
             },
@@ -42704,7 +42688,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16575
-            .species = SPECIES_ZIGZAGOON_GALAR,
+            .species = SPECIES_ZIGZAGOON,
 #line 16575
             .gender = TRAINER_MON_MALE,
 #line 16577
@@ -42718,10 +42702,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16580
-                MOVE_SNARL,
-                MOVE_LICK,
-                MOVE_FACADE,
+                MOVE_THIEF,
                 MOVE_PIN_MISSILE,
+                MOVE_FACADE,
+                MOVE_SAND_ATTACK,
             },
             },
             {
@@ -42819,7 +42803,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16625
-            .species = SPECIES_LINOONE_GALAR,
+            .species = SPECIES_LINOONE,
 #line 16625
             .gender = TRAINER_MON_MALE,
 #line 16627
@@ -42833,8 +42817,8 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16630
-                MOVE_SNARL,
-                MOVE_LICK,
+                MOVE_THIEF,
+                MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_HONE_CLAWS,
             },
@@ -42934,7 +42918,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16675
-            .species = SPECIES_LINOONE_GALAR,
+            .species = SPECIES_LINOONE,
 #line 16675
             .gender = TRAINER_MON_MALE,
 #line 16677
@@ -42948,8 +42932,8 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16680
-                MOVE_SNARL,
-                MOVE_LICK,
+                MOVE_THIEF,
+                MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_HONE_CLAWS,
             },
@@ -43049,7 +43033,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16725
-            .species = SPECIES_LINOONE_GALAR,
+            .species = SPECIES_LINOONE,
 #line 16725
             .gender = TRAINER_MON_MALE,
 #line 16727
@@ -43063,10 +43047,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16730
-                MOVE_NIGHT_SLASH,
-                MOVE_SNARL,
+                MOVE_THIEF,
+                MOVE_PLAY_ROUGH,
                 MOVE_FACADE,
-                MOVE_HEADBUTT,
+                MOVE_HONE_CLAWS,
             },
             },
             {
@@ -43323,13 +43307,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16845
-            .species = SPECIES_OBSTAGOON,
+            .species = SPECIES_LINOONE,
 #line 16845
             .gender = TRAINER_MON_MALE,
 #line 16847
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16849
-            .ability = ABILITY_GUTS,
+            .ability = ABILITY_QUICK_FEET,
 #line 16846
             .lvl = 40,
 #line 16848
@@ -43337,10 +43321,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16850
-                MOVE_NIGHT_SLASH,
-                MOVE_OBSTRUCT,
+                MOVE_THIEF,
+                MOVE_PLAY_ROUGH,
                 MOVE_FACADE,
-                MOVE_SUBMISSION,
+                MOVE_SEED_BOMB,
             },
             },
             {
@@ -43460,13 +43444,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16905
-            .species = SPECIES_OBSTAGOON,
+            .species = SPECIES_LINOONE,
 #line 16905
             .gender = TRAINER_MON_MALE,
 #line 16907
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 16909
-            .ability = ABILITY_GUTS,
+            .ability = ABILITY_QUICK_FEET,
 #line 16906
             .lvl = 46,
 #line 16908
@@ -43474,10 +43458,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16910
-                MOVE_NIGHT_SLASH,
-                MOVE_OBSTRUCT,
+                MOVE_THIEF,
+                MOVE_PLAY_ROUGH,
                 MOVE_FACADE,
-                MOVE_SUBMISSION,
+                MOVE_SEED_BOMB,
             },
             },
             {
@@ -46659,13 +46643,15 @@ F_TRAINER_FEMALE |
             },
             {
 #line 18284
-            .species = SPECIES_SAMUROTT_HISUI,
+            .species = SPECIES_OBSTAGOON,
 #line 18284
             .gender = TRAINER_MON_MALE,
+#line 18284
+            .heldItem = ITEM_LUM_BERRY,
 #line 18286
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 18288
-            .ability = ABILITY_TORRENT,
+            .ability = ABILITY_DEFIANT,
 #line 18285
             .lvl = 54,
 #line 18287
@@ -46674,9 +46660,9 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 18289
                 MOVE_NIGHT_SLASH,
-                MOVE_AQUA_TAIL,
-                MOVE_MEGAHORN,
-                MOVE_AQUA_JET,
+                MOVE_OBSTRUCT,
+                MOVE_TAKE_DOWN,
+                MOVE_SWITCHEROO,
             },
             },
             {
@@ -46718,7 +46704,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 18309
                 MOVE_FOUL_PLAY,
-                MOVE_PLAY_ROUGH,
+                MOVE_SPIRIT_SHACKLE,
                 MOVE_SUCKER_PUNCH,
                 MOVE_TORMENT,
             },
@@ -46798,13 +46784,13 @@ F_TRAINER_FEMALE |
             },
             {
 #line 18345
-            .species = SPECIES_DECIDUEYE_HISUI,
+            .species = SPECIES_TOEDSCRUEL,
 #line 18345
             .gender = TRAINER_MON_MALE,
 #line 18347
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 18349
-            .ability = ABILITY_OVERGROW,
+            .ability = ABILITY_MYCELIUM_MIGHT,
 #line 18346
             .lvl = 54,
 #line 18348
@@ -46812,10 +46798,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 18350
-                MOVE_LEAF_BLADE,
-                MOVE_AERIAL_ACE,
-                MOVE_FEATHER_DANCE,
-                MOVE_TRIPLE_ARROWS,
+                MOVE_EARTH_POWER,
+                MOVE_GIGA_DRAIN,
+                MOVE_HEX,
+                MOVE_SPORE,
             },
             },
             {
@@ -46939,13 +46925,15 @@ F_TRAINER_FEMALE |
             },
             {
 #line 18406
-            .species = SPECIES_TYPHLOSION_HISUI,
+            .species = SPECIES_MAROWAK_ALOLA,
 #line 18406
             .gender = TRAINER_MON_FEMALE,
+#line 18406
+            .heldItem = ITEM_THICK_CLUB,
 #line 18408
             .iv = TRAINER_PARTY_IVS(31, 31, 31, 31, 31, 31),
 #line 18410
-            .ability = ABILITY_BLAZE,
+            .ability = ABILITY_CURSED_BODY,
 #line 18407
             .lvl = 54,
 #line 18409
@@ -46953,10 +46941,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 18411
-                MOVE_SHADOW_BALL,
-                MOVE_ERUPTION,
-                MOVE_SMOKESCREEN,
-                MOVE_FLAMETHROWER,
+                MOVE_BONE_RUSH,
+                MOVE_SHADOW_BONE,
+                MOVE_FLARE_BLITZ,
+                MOVE_PERISH_SONG,
             },
             },
             {
@@ -47449,7 +47437,7 @@ F_TRAINER_FEMALE |
                 MOVE_SHADOW_BALL,
                 MOVE_PSYCHIC,
                 MOVE_DRAINING_KISS,
-                MOVE_VACUUM_WAVE,
+                MOVE_CALM_MIND,
             },
             },
         },

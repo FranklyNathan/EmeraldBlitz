@@ -318,7 +318,12 @@ LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC::
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
 	call PlayersHouse_2F_EventScript_Blackjack
+	goto_if_eq VAR_RESULT, TRUE, LittlerootTown_MaysHouse_2F_EventScript_AfterBlackjackCrash
 	goto LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC
+
+LittlerootTown_MaysHouse_2F_EventScript_AfterBlackjackCrash:
+	releaseall
+	end
 
 LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	setvar VAR_0x8004, PC_LOCATION_MAYS_HOUSE

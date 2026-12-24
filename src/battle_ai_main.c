@@ -3129,7 +3129,8 @@ static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
         if (nonVolatileStatus == MOVE_EFFECT_TOXIC
          && !(gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
          && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
-          || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
+          || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)
+          || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
             ADJUST_SCORE(-10);
         break;
     case MOVE_EFFECT_SLEEP:
@@ -3150,7 +3151,8 @@ static s32 AI_CheckBadMove(u32 battlerAtk, u32 battlerDef, u32 move, s32 score)
         if (!ShouldBurn(battlerAtk, battlerDef, aiData->abilities[battlerDef]))
             ADJUST_SCORE(-5);
         if (!(gBattleMons[battlerDef].status1 & STATUS1_BURN)
-         && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
+         && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS)
+         || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
             ADJUST_SCORE(-10);
         break;
     }
@@ -5216,12 +5218,14 @@ static s32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move, stru
             if (aiData->items[battlerAtk] == ITEM_LUM_BERRY)
             {
                 if ((gBattleMons[battlerDef].status1 & STATUS1_BURN)
-                 && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
-                    ADJUST_SCORE(PERFECT_EFFECT);
+                 && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS)
+                  || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
+                    ADJUST_SCORE(BOOYAH_EFFECT);
                 if ((gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
                  && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
-                  || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
-                    ADJUST_SCORE(PERFECT_EFFECT);
+                  || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)
+                  || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
+                    ADJUST_SCORE(BOOYAH_EFFECT);
             }
             break;
         case HOLD_EFFECT_CHOICE_SCARF:
@@ -5661,11 +5665,13 @@ static s32 AI_CalcMoveEffectScore(u32 battlerAtk, u32 battlerDef, u32 move, stru
          && aiData->items[battlerAtk] == ITEM_LUM_BERRY)
         {
             if ((gBattleMons[battlerDef].status1 & STATUS1_BURN)
-             && AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS))
+             && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_GUTS)
+             || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
                 ADJUST_SCORE(PERFECT_EFFECT);
             if ((gBattleMons[battlerDef].status1 & STATUS1_PSN_ANY)
              && (AI_BattlerCanHaveAbility(battlerDef, ABILITY_TOXIC_BOOST)
-              || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)))
+              || AI_BattlerCanHaveAbility(battlerDef, ABILITY_POISON_HEAL)
+              || AI_BattlerCanHaveAbility(battlerDef, ABILITY_MARVEL_SCALE)))
                 ADJUST_SCORE(PERFECT_EFFECT);
         }
         /* TODO

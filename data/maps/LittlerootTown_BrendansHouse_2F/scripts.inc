@@ -271,7 +271,12 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
 	special DoPCTurnOnEffect
 	playse SE_PC_ON
 	call PlayersHouse_2F_EventScript_Blackjack
+	goto_if_eq VAR_RESULT, TRUE, LittlerootTown_BrendansHouse_2F_EventScript_AfterBlackjackCrash
 	goto LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC
+
+LittlerootTown_BrendansHouse_2F_EventScript_AfterBlackjackCrash:
+	releaseall
+	end
 
 PlayersHouse_2F_EventScript_PaletteCustomization::
 	lockall
@@ -410,7 +415,9 @@ PlayersHouse_2F_EventScript_Blackjack::
 	waitstate
 	goto_if_eq VAR_RESULT, FALSE, PlayersHouse_2F_EventScript_LeaveArcade
 	playse SE_BANG
+	special DoPCTurnOffEffect
 	msgbox PlayersHouse_2F_Text_BlackjackBroke, MSGBOX_DEFAULT
+	setvar VAR_RESULT, TRUE
 PlayersHouse_2F_EventScript_LeaveArcade:
 	return
 
@@ -532,7 +539,7 @@ Common_Text_LookCloserAtMap:
 PlayersHouse_2F_Text_ItsAGameCube:
 	.string "It's a Nintendo GameCube.\p"
 	.string "It's currently playing\n"
-	.string "POKéMON EMERALD BLITZ v1.0.26.$"
+	.string "POKéMON EMERALD BLITZ v1.1.0.$"
 
 PlayersHouse_2F_Text_DustyFossil:
 	.string "{PLAYER} looked under the bed…\p"
