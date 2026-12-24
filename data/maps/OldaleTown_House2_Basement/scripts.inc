@@ -9,9 +9,14 @@ OldaleTown_House2_Basement_OnTransition:
 	setrespawn HEAL_LOCATION_OLDALE_TOWN_HOUSE2_BASEMENT
 	call_if_set FLAG_IN_BASEMENT, OldaleTown_House2_Basement_EventScript_InstantLights
 	special HealPlayerParty
+	call_if_unset FLAG_NATHANS_LAIR_GIFT_ITEMS, OldaleTown_House2_Basement_EventScript_GiveFirstTimeItems
 	setvar VAR_FORCEANIM, 1
 	setflag FLAG_HIDE_BASEMENT_E4_WARP_NPC  @ Set to hide E4 warp NPC. Comment out to show.
 	end
+OldaleTown_House2_Basement_EventScript_GiveFirstTimeItems::
+	setflag FLAG_NATHANS_LAIR_GIFT_ITEMS
+	callnative Script_GiveNathansLairFirstTimeItems
+	return
 
 OldaleTown_House2_Basement_EventScript_InstantLights::
 	setvar VAR_TEMP_0, 1

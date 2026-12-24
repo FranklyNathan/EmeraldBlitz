@@ -1276,7 +1276,7 @@
 #define FLAG_WALLY_IS_CHAMPION                                      0x4A9 // U
 #define FLAG_SYS_SOLO_MODE                                          0x4AA // 
 #define FLAG_IN_BASEMENT                                            0x4AB
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
+#define FLAG_NATHANS_LAIR_GIFT_ITEMS                               0x4AC // Used flag: given starting items in Nathan's Lair
 #define FLAG_HIDE_DEWFORD_TOWN_SCOTT                                0x4AD
 #define FLAG_HIDE_LAVARIDGE_TOWN_SCOTT                              0x4AE
 #define FLAG_HIDE_FORTREE_CITY_SCOTT                                0x4AF

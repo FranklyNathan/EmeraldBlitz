@@ -141,5 +141,7 @@ void UpdateAbilityPopup(u8 battlerId);
 void CategoryIcons_LoadSpritesGfx(void);
 void TryToAddMoveInfoWindow(void);
 void TryToHideMoveInfoWindow(void);
+void TryToAddWillLoafWindow(u8 battler);
+void TryToHideWillLoafWindow(void);
 
 #endif // GUARD_BATTLE_INTERFACE_H

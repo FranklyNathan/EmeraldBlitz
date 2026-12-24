@@ -761,6 +761,7 @@ u8 CreateBattlerHealthboxSprites(u8 battler)
     gBattleStruct->ballSpriteIds[0] = MAX_SPRITES;
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
     gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
+    gBattleStruct->willLoafSpriteId = MAX_SPRITES;
 
     return healthboxLeftSpriteId;
 }
@@ -2614,7 +2615,19 @@ enum
     TAG_ABILITY_POP_UP_PLAYER2,
     TAG_ABILITY_POP_UP_OPPONENT2,
     TAG_LAST_BALL_WINDOW,
+    TAG_WILL_LOAF_WINDOW,
 };
+
+#define MOVE_INFO_WINDOW_TAG 0xE722
+
+static void FreeAbilityPopUpPaletteIfUnused(void)
+{
+    if (GetSpriteTileStartByTag(TAG_ABILITY_POP_UP) == 0xFFFF
+     && GetSpriteTileStartByTag(TAG_LAST_BALL_WINDOW) == 0xFFFF
+     && GetSpriteTileStartByTag(MOVE_INFO_WINDOW_TAG) == 0xFFFF
+     && GetSpriteTileStartByTag(TAG_WILL_LOAF_WINDOW) == 0xFFFF)
+        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+}
 
 static const u32 sAbilityPopUpGfx[] = INCBIN_U32("graphics/battle_interface/ability_pop_up.4bpp");
 static const u16 sAbilityPopUpPalette[] = INCBIN_U16("graphics/battle_interface/ability_pop_up.gbapal");
@@ -2940,7 +2953,7 @@ static void Task_FreeAbilityPopUpGfx(u8 taskId)
             if (IndexOfSpriteTileTag(TAG_ABILITY_POP_UP_PLAYER1 + battler) != 0xFF)
                 FreeSpriteTilesByTag(TAG_ABILITY_POP_UP_PLAYER1 + battler);
         }
-        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+        FreeAbilityPopUpPaletteIfUnused();
         DestroyTask(taskId);
     }
 }
@@ -2981,8 +2994,6 @@ static const struct SpriteTemplate sSpriteTemplate_LastUsedBallWindow =
     .affineAnims = gDummySpriteAffineAnimTable,
     .callback = SpriteCB_LastUsedBallWin
 };
-
-#define MOVE_INFO_WINDOW_TAG 0xE722
 
 static const struct OamData sOamData_MoveInfoWindow =
 {
@@ -3121,8 +3132,7 @@ void TryAddLastUsedBallItemSprites(void)
 static void DestroyLastUsedBallWinGfx(struct Sprite *sprite)
 {
     FreeSpriteTilesByTag(TAG_LAST_BALL_WINDOW);
-    if (GetSpriteTileStartByTag(MOVE_INFO_WINDOW_TAG) == 0xFFFF)
-        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+    FreeAbilityPopUpPaletteIfUnused();
     DestroySprite(sprite);
     gBattleStruct->ballSpriteIds[1] = MAX_SPRITES;
 }
@@ -3159,8 +3169,7 @@ void TryToHideMoveInfoWindow(void)
 static void DestroyMoveInfoWinGfx(struct Sprite *sprite)
 {
     FreeSpriteTilesByTag(MOVE_INFO_WINDOW_TAG);
-    if (GetSpriteTileStartByTag(TAG_LAST_BALL_WINDOW) == 0xFFFF)
-        FreeSpritePaletteByTag(TAG_ABILITY_POP_UP);
+    FreeAbilityPopUpPaletteIfUnused();
     DestroySprite(sprite);
     gBattleStruct->moveInfoSpriteId = MAX_SPRITES;
 }
@@ -3217,6 +3226,107 @@ static void SpriteCB_MoveInfoWin(struct Sprite *sprite)
         if (sprite->x != LAST_BALL_WIN_X_F)
             sprite->x++;
     }
+}
+
+#define WILL_LOAF_WINDOW_X_0 (DISPLAY_WIDTH + 16) // Center coord with OAM top-left at DISPLAY_WIDTH
+#define WILL_LOAF_WINDOW_X_F 225
+#define WILL_LOAF_WINDOW_Y   30
+
+static const u8 ALIGNED(4) sWillLoafWindowGfx[] = INCBIN_U8("graphics/battle_interface/will_loaf.4bpp");
+
+static const struct SpriteSheet sSpriteSheet_WillLoafWindow =
+{
+    sWillLoafWindowGfx, sizeof(sWillLoafWindowGfx), TAG_WILL_LOAF_WINDOW
+};
+
+static void DestroyWillLoafWinGfx(struct Sprite *sprite)
+{
+    FreeSpriteTilesByTag(TAG_WILL_LOAF_WINDOW);
+    FreeAbilityPopUpPaletteIfUnused();
+    DestroySprite(sprite);
+    gBattleStruct->willLoafSpriteId = MAX_SPRITES;
+}
+
+static void SpriteCB_WillLoafWin(struct Sprite *sprite)
+{
+    if (sprite->sHide)
+    {
+        if (sprite->x != WILL_LOAF_WINDOW_X_0)
+            sprite->x++;
+
+        if (sprite->x == WILL_LOAF_WINDOW_X_0)
+            DestroyWillLoafWinGfx(sprite);
+    }
+    else
+    {
+        if (sprite->x != WILL_LOAF_WINDOW_X_F)
+            sprite->x--;
+    }
+}
+
+static const struct OamData sOamData_WillLoafWindow =
+{
+    .y = 0,
+    .affineMode = 0,
+    .objMode = 0,
+    .mosaic = 0,
+    .bpp = 0,
+    .shape = SPRITE_SHAPE(32x32),
+    .x = 0,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x32),
+    .tileNum = 0,
+    .priority = 1,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_WillLoafWindow =
+{
+    .tileTag = TAG_WILL_LOAF_WINDOW,
+    .paletteTag = TAG_ABILITY_POP_UP,
+    .oam = &sOamData_WillLoafWindow,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_WillLoafWin
+};
+
+static bool32 IsAnyOpposingBattlerLoafing(u8 battler)
+{
+    for (u32 i = 0; i < gBattlersCount; i++)
+    {
+        if (!IsBattlerAlly(battler, i) && IsBattlerAlive(i) && IsBattlerLoafing(i))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+void TryToAddWillLoafWindow(u8 battler)
+{
+    if (!IsAnyOpposingBattlerLoafing(battler))
+        return;
+
+    LoadSpritePalette(&sSpritePalette_AbilityPopUp);
+    if (GetSpriteTileStartByTag(TAG_WILL_LOAF_WINDOW) == 0xFFFF)
+        LoadSpriteSheet(&sSpriteSheet_WillLoafWindow);
+
+    if (gBattleStruct->willLoafSpriteId == MAX_SPRITES)
+    {
+        gBattleStruct->willLoafSpriteId = CreateSprite(&sSpriteTemplate_WillLoafWindow,
+                                                       WILL_LOAF_WINDOW_X_0,
+                                                       WILL_LOAF_WINDOW_Y, 6);
+    }
+    if (gBattleStruct->willLoafSpriteId != MAX_SPRITES
+     && gSprites[gBattleStruct->willLoafSpriteId].inUse)
+        gSprites[gBattleStruct->willLoafSpriteId].sHide = FALSE;
+}
+
+void TryToHideWillLoafWindow(void)
+{
+    if (gBattleStruct->willLoafSpriteId != MAX_SPRITES
+     && gSprites[gBattleStruct->willLoafSpriteId].inUse)
+        gSprites[gBattleStruct->willLoafSpriteId].sHide = TRUE;
 }
 
 static void TryHideOrRestoreLastUsedBall(u8 caseId)

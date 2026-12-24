@@ -188,6 +188,21 @@ void ReopenScottTmShop(void)
     ScriptContext_Stop();
 }
 
+void Script_GiveNathansLairFirstTimeItems(void)
+{
+    u32 i;
+
+    AddBagItem(ITEM_ORAN_BERRY, 500);
+    AddBagItem(ITEM_SITRUS_BERRY, 500);
+    AddBagItem(ITEM_LUM_BERRY, 100);
+    AddBagItem(ITEM_ABILITY_PATCH, 100);
+    AddBagItem(ITEM_ABILITY_CAPSULE, 100);
+    for (i = ITEM_TM01; i <= ITEM_TM100; i++)
+        AddBagItem(i, 20);
+    AddBagItem(ITEM_HM03, 1); // Surf
+    ScriptContext_Enable();
+}
+
 void Special_ShowDiploma(void)
 {
     SetMainCallback2(CB2_ShowDiploma);
