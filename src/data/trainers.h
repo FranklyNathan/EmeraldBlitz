@@ -39812,7 +39812,7 @@ F_TRAINER_FEMALE |
 #line 15320
                 MOVE_ROCK_SMASH,
                 MOVE_KNOCK_OFF,
-                MOVE_FEINT,
+                MOVE_BRINE,
                 MOVE_BULK_UP,
             },
             },
@@ -39927,7 +39927,7 @@ F_TRAINER_FEMALE |
 #line 15370
                 MOVE_ROCK_SMASH,
                 MOVE_KNOCK_OFF,
-                MOVE_WATERFALL,
+                MOVE_BRINE,
                 MOVE_BULK_UP,
             },
             },
@@ -39949,7 +39949,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15380
-                MOVE_FORCE_PALM,
+                MOVE_SEISMIC_TOSS,
                 MOVE_FAKE_OUT,
                 MOVE_BRINE,
                 MOVE_BULK_UP,
@@ -40064,8 +40064,8 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15430
-                MOVE_FORCE_PALM,
-                MOVE_SMELLING_SALTS,
+                MOVE_SEISMIC_TOSS,
+                MOVE_FAKE_OUT,
                 MOVE_BRINE,
                 MOVE_BULK_UP,
             },
@@ -41800,7 +41800,7 @@ F_TRAINER_FEMALE |
             .moves = {
 #line 16190
                 MOVE_WILL_O_WISP,
-                MOVE_FEINT_ATTACK,
+                MOVE_HEX,
                 MOVE_OVERHEAT,
                 MOVE_SUNNY_DAY,
             },
@@ -42702,7 +42702,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16580
-                MOVE_THIEF,
+                MOVE_REST,
                 MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_SAND_ATTACK,
@@ -42817,7 +42817,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16630
-                MOVE_THIEF,
+                MOVE_REST,
                 MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_HONE_CLAWS,
@@ -42932,7 +42932,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16680
-                MOVE_THIEF,
+                MOVE_REST,
                 MOVE_PIN_MISSILE,
                 MOVE_FACADE,
                 MOVE_HONE_CLAWS,
@@ -43047,7 +43047,7 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16730
-                MOVE_THIEF,
+                MOVE_REST,
                 MOVE_PLAY_ROUGH,
                 MOVE_FACADE,
                 MOVE_HONE_CLAWS,
@@ -43170,7 +43170,7 @@ F_TRAINER_FEMALE |
             },
             {
 #line 16785
-            .species = SPECIES_LINOONE_GALAR,
+            .species = SPECIES_LINOONE,
 #line 16785
             .gender = TRAINER_MON_MALE,
 #line 16787
@@ -43184,10 +43184,10 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 16790
-                MOVE_NIGHT_SLASH,
-                MOVE_SNARL,
+                MOVE_THIEF,
+                MOVE_PLAY_ROUGH,
                 MOVE_FACADE,
-                MOVE_HEADBUTT,
+                MOVE_SEED_BOMB,
             },
             },
             {

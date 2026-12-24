@@ -15319,7 +15319,7 @@ Nature: Serious
 Ability: Technician
 - Rock Smash
 - Knock Off
-- Feint
+- Brine
 - Bulk Up
 
 Makuhita (M) @ Oran Berry
@@ -15369,7 +15369,7 @@ Nature: Serious
 Ability: Technician
 - Rock Smash
 - Knock Off
-- Waterfall
+- Brine
 - Bulk Up
 
 Hariyama (M) @ Oran Berry
@@ -15377,7 +15377,7 @@ Level: 24
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Guts
-- Force Palm
+- Seismic Toss
 - Fake Out
 - Brine
 - Bulk Up
@@ -15427,8 +15427,8 @@ Level: 29
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Guts
-- Force Palm
-- Smelling Salts
+- Seismic Toss
+- Fake Out
 - Brine
 - Bulk Up
 
@@ -16188,7 +16188,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Flash Fire
 - Will O Wisp
-- Feint Attack
+- Hex
 - Overheat
 - Sunny Day
 
@@ -16577,7 +16577,7 @@ Level: 17
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Thief
+- Rest
 - Pin Missile
 - Facade
 - Sand Attack
@@ -16627,7 +16627,7 @@ Level: 22
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Thief
+- Rest
 - Pin Missile
 - Facade
 - Hone Claws
@@ -16677,7 +16677,7 @@ Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Thief
+- Rest
 - Pin Missile
 - Facade
 - Hone Claws
@@ -16727,7 +16727,7 @@ Level: 30
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Thief
+- Rest
 - Play Rough
 - Facade
 - Hone Claws
@@ -16782,15 +16782,15 @@ Ability: Soundproof
 - Disarming Voice
 - Uproar
 
-Linoone-Galar (M)
+Linoone (M)
 Level: 33
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Nature: Serious
 Ability: Quick Feet
-- Night Slash
-- Snarl
+- Thief
+- Play Rough
 - Facade
-- Headbutt
+- Seed Bomb
 
 Slaking (M) @ Sitrus Berry
 Level: 35
