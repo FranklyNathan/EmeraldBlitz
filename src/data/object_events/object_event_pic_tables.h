@@ -832,6 +832,10 @@ static const struct SpriteFrameImage sPicTable_WaterCushion[] = {
     obj_frame_tiles(gObjectEventPic_WaterCushion),
 };
 
+static const struct SpriteFrameImage sPicTable_Radio[] = {
+    obj_frame_tiles(gObjectEventPic_Radio),
+};
+
 static const struct SpriteFrameImage sPicTable_BigSnorlaxDoll[] = {
     obj_frame_tiles(gObjectEventPic_BigSnorlaxDoll),
 };
