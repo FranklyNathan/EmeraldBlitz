@@ -446,3 +446,91 @@ static const union AnimCmd *const sAnims_Kommo_O[] =
     },
 };
 #endif //P_FAMILY_JANGMO_O
+
+#if P_FAMILY_YUNGOOS
+static const union AnimCmd *const sAnims_Gumshoos[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+        ANIMCMD_FRAME(0, 10),
+        ANIMCMD_FRAME(1, 60),
+        ANIMCMD_FRAME(0, 1),
+        ANIMCMD_END,
+    },
+};
+#endif //P_FAMILY_YUNGOOS
+
+#if P_FAMILY_FOMANTIS
+static const union AnimCmd *const sAnims_Lurantis[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+        ANIMCMD_FRAME(0, 5),
+        ANIMCMD_FRAME(1, 35),
+        ANIMCMD_FRAME(0, 1),
+        ANIMCMD_END,
+    },
+};
+#endif //P_FAMILY_FOMANTIS
+
+#if P_FAMILY_MAGEARNA
+static const union AnimCmd *const sAnims_Magearna[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+        ANIMCMD_FRAME(1, 40),
+        ANIMCMD_FRAME(1, 40),
+        ANIMCMD_FRAME(1, 40),
+        ANIMCMD_FRAME(0, 1),
+        ANIMCMD_END,
+    },
+};
+#endif //P_FAMILY_MAGEARNA
+
+#if P_FAMILY_MIMIKYU
+static const union AnimCmd *const sAnims_MimikyuDisguised[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+        ANIMCMD_FRAME(1, 30),
+        ANIMCMD_FRAME(0, 10),
+        ANIMCMD_FRAME(1, 20),
+        ANIMCMD_FRAME(0, 1),
+        ANIMCMD_END,
+    },
+};
+#endif //P_FAMILY_MIMIKYU
+
+#if P_FAMILY_RATTATA
+#if P_ALOLAN_FORMS
+static const union AnimCmd *const sAnims_RaticateAlola[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+            ANIMCMD_FRAME(1, 11),
+            ANIMCMD_FRAME(0, 11),
+            ANIMCMD_FRAME(1, 11),
+            ANIMCMD_FRAME(0, 1),
+	        ANIMCMD_END,
+	},
+};
+#endif //P_ALOLAN_FORMS
+#endif //P_FAMILY_RATTATA
+
+#if P_FAMILY_CUBONE
+#if P_ALOLAN_FORMS
+static const union AnimCmd *const sAnims_MarowakAlola[] =
+{
+    sAnim_GeneralFrame0,
+    (const union AnimCmd[]) {
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 14),
+            ANIMCMD_FRAME(0, 14),
+	        ANIMCMD_END,
+	},
+};
+#endif //P_ALOLAN_FORMS
+#endif //P_FAMILY_CUBONE
