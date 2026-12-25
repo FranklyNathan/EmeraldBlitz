@@ -40157,7 +40157,7 @@ F_TRAINER_FEMALE |
 #line 15470
                 MOVE_ROCK_SMASH,
                 MOVE_BRUTAL_SWING,
-                MOVE_WHIRLPOOL,
+                MOVE_WATERFALL,
                 MOVE_BULK_UP,
             },
             },
@@ -40292,9 +40292,9 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15530
-                MOVE_STORM_THROW,
+                MOVE_CIRCLE_THROW,
                 MOVE_BRUTAL_SWING,
-                MOVE_WHIRLPOOL,
+                MOVE_WATERFALL,
                 MOVE_BULK_UP,
             },
             },
@@ -40429,9 +40429,9 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15590
-                MOVE_STORM_THROW,
+                MOVE_CIRCLE_THROW,
                 MOVE_SUCKER_PUNCH,
-                MOVE_WHIRLPOOL,
+                MOVE_WATERFALL,
                 MOVE_BULK_UP,
             },
             },
@@ -40566,9 +40566,9 @@ F_TRAINER_FEMALE |
             .dynamaxLevel = MAX_DYNAMAX_LEVEL,
             .moves = {
 #line 15650
-                MOVE_STORM_THROW,
+                MOVE_CIRCLE_THROW,
                 MOVE_SUCKER_PUNCH,
-                MOVE_WHIRLPOOL,
+                MOVE_WATERFALL,
                 MOVE_BULK_UP,
             },
             },

@@ -10274,13 +10274,26 @@ void ChooseMonForInBattleItem(void)
     UpdatePartyToBattleOrder();
 }
 
+// TRUE if the mon in this party slot is currently on the field (its battler is active).
+static bool8 IsPartySlotInBattle(u8 slot)
+{
+    u32 i;
+
+    for (i = 0; i < gBattlersCount; i++)
+    {
+        if (IsOnPlayerSide(i) && GetPartyIdFromBattleSlot(slot) == gBattlerPartyIndexes[i])
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *mon)
 {
     if (GetMonData(&gPlayerParty[1], MON_DATA_SPECIES) != SPECIES_NONE && GetMonData(mon, MON_DATA_IS_EGG) == FALSE)
     {
         if (gPartyMenu.action == PARTY_ACTION_SEND_OUT)
             return ACTIONS_SEND_OUT;
-        if (!(gBattleTypeFlags & BATTLE_TYPE_ARENA))
+        if (!(gBattleTypeFlags & BATTLE_TYPE_ARENA) && !IsPartySlotInBattle(gPartyMenu.slotId))
             return ACTIONS_SHIFT;
     }
     return ACTIONS_SUMMARY_ONLY;
